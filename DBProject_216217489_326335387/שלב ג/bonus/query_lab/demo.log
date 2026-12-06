@@ -1,0 +1,67 @@
+Timing is on.
+metformin
+  wardtype   | overdue 
+-------------+---------
+ Neurology   |      14
+ Orthopedics |       9
+ Cardiology  |       9
+(3 rows)
+
+Time: 102.582 ms
+low_stock
+        medname        | quantityinstock | minimumthreshold 
+-----------------------+-----------------+------------------
+ Ketamine 139          |              28 |               35
+ Simvastatin 71        |              28 |               35
+ Hepatitis B Vaccine 1 |              34 |               35
+(3 rows)
+
+Time: 22.959 ms
+anomalies
+  wardtype  | anomalies 
+------------+-----------
+ Cardiology |       366
+ Geriatrics |       360
+ Pediatrics |       290
+(3 rows)
+
+Time: 16.895 ms
+alerts
+  category  | alerts 
+------------+--------
+ Chemistry  |    689
+ Hematology |    414
+ Liver      |    231
+(3 rows)
+
+Time: 40.562 ms
+turnaround
+ priority | hours | results 
+----------+-------+---------
+ STAT     | 22.66 |    2161
+ Urgent   | 32.17 |    4462
+ Routine  | 40.26 |   21024
+(3 rows)
+
+Time: 63.044 ms
+monitoring
+ ingredientname | requirements | completed_pct 
+----------------+--------------+---------------
+ simvastatin    |         1264 |         42.09
+ adalimumab     |         1113 |         36.39
+ epinephrine    |          878 |         39.86
+(3 rows)
+
+Time: 969.107 ms
+   current_user   | current_setting | current_setting 
+------------------+-----------------+-----------------
+ query_lab_reader | on              | 5s
+(1 row)
+
+Time: 2.939 ms
+psql:C:/Users/user6/AppData/Local/Temp/codex-hospital-stage-c-pg/query_lab_demo.sql:23: ERROR:  cannot delete from view "v_lab_results_overview"
+DETAIL:  Views that do not select from a single table or view are not automatically updatable.
+HINT:  To enable deleting from the view, provide an INSTEAD OF DELETE trigger or an unconditional ON DELETE DO INSTEAD rule.
+Time: 5.781 ms
+DELETE SQLSTATE 55000
+ERROR:  cannot execute DELETE in a read-only transaction
