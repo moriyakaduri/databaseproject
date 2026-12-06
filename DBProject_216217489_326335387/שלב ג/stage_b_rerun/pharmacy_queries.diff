@@ -1,0 +1,124 @@
+diff --git a/DBProject_216217489_326335387/שלב ג/source_pharmacy/Queries_pharmacy_stageB.sql b/DBProject_216217489_326335387/שלב ג/stage_b_rerun/PharmacyQueries_Integrated.sql
+index 1f51c7d..a5710de 100644
+--- a/DBProject_216217489_326335387/שלב ג/source_pharmacy/Queries_pharmacy_stageB.sql	
++++ b/DBProject_216217489_326335387/שלב ג/stage_b_rerun/PharmacyQueries_Integrated.sql	
+@@ -5,25 +5,25 @@
+ -- =====================================================================
+ 
+ -- S1 - Form A
+-SELECT p.ID, p.FirstName, p.LastName, w.WardType,
++SELECT p.IDNumber AS ID, p.FirstName, p.LastName, w.WardType, -- INTEGRATION CHANGE
+        COUNT(*) AS prescriptions_count
+ FROM PATIENT p
+ JOIN WARD w          ON p.WardID = w.WardID
+-JOIN PRESCRIPTION pr ON pr.PatientID = p.ID
++JOIN PRESCRIPTION pr ON pr.PatientID = p.PatientID -- INTEGRATION CHANGE
+ JOIN SPECIALMED s    ON s.MedicationCode = pr.MedicationCode
+ WHERE EXTRACT(YEAR FROM pr.DateIssued) = 2026
+-GROUP BY p.ID, p.FirstName, p.LastName, w.WardType
++GROUP BY p.PatientID, p.FirstName, p.LastName, w.WardType -- INTEGRATION CHANGE
+ ORDER BY prescriptions_count DESC, p.LastName;
+ 
+ -- S1 - Form B
+-SELECT p.ID, p.FirstName, p.LastName, w.WardType,
++SELECT p.IDNumber AS ID, p.FirstName, p.LastName, w.WardType, -- INTEGRATION CHANGE
+        COUNT(*) AS prescriptions_count
+ FROM PATIENT p
+ JOIN WARD w          ON p.WardID = w.WardID
+-JOIN PRESCRIPTION pr ON pr.PatientID = p.ID
++JOIN PRESCRIPTION pr ON pr.PatientID = p.PatientID -- INTEGRATION CHANGE
+ WHERE EXTRACT(YEAR FROM pr.DateIssued) = 2026
+   AND pr.MedicationCode IN (SELECT MedicationCode FROM SPECIALMED)
+-GROUP BY p.ID, p.FirstName, p.LastName, w.WardType
++GROUP BY p.PatientID, p.FirstName, p.LastName, w.WardType -- INTEGRATION CHANGE
+ ORDER BY prescriptions_count DESC, p.LastName;
+ 
+ 
+@@ -84,7 +84,7 @@ WHERE NOT EXISTS (
+         WHERE NOT EXISTS (
+                 SELECT 1
+                 FROM PRESCRIPTION pr
+-                JOIN PATIENT p    ON p.ID = pr.PatientID
++                JOIN PATIENT p    ON p.PatientID = pr.PatientID -- INTEGRATION CHANGE
+                 JOIN med_types mt ON mt.MedicationCode = pr.MedicationCode
+                 WHERE p.WardID = w.WardID
+                   AND mt.med_type = t.med_type
+@@ -104,7 +104,7 @@ WITH med_types AS (
+ SELECT w.WardID, w.WardType, w.Floor, w.Capacity
+ FROM WARD w
+ JOIN PATIENT p       ON p.WardID = w.WardID
+-JOIN PRESCRIPTION pr ON pr.PatientID = p.ID
++JOIN PRESCRIPTION pr ON pr.PatientID = p.PatientID -- INTEGRATION CHANGE
+ JOIN med_types mt    ON mt.MedicationCode = pr.MedicationCode
+ WHERE EXTRACT(YEAR  FROM pr.DateIssued) = 2026
+   AND EXTRACT(MONTH FROM pr.DateIssued) = 10
+@@ -122,30 +122,30 @@ ORDER BY w.Floor, w.WardType;
+ -- =====================================================================
+ 
+ -- S4 - Form A
+-SELECT p.ID, p.FirstName, p.LastName, p.Phone
++SELECT p.IDNumber AS ID, p.FirstName, p.LastName, p.Phone -- INTEGRATION CHANGE
+ FROM PATIENT p
+-JOIN PRESCRIPTION pr ON pr.PatientID = p.ID
++JOIN PRESCRIPTION pr ON pr.PatientID = p.PatientID -- INTEGRATION CHANGE
+ JOIN FRIDGEMED f     ON f.MedicationCode = pr.MedicationCode
+ WHERE EXTRACT(YEAR FROM pr.DateIssued) = 2026
+   AND EXTRACT(MONTH FROM pr.DateIssued) <= 6
+ INTERSECT
+-SELECT p.ID, p.FirstName, p.LastName, p.Phone
++SELECT p.IDNumber AS ID, p.FirstName, p.LastName, p.Phone -- INTEGRATION CHANGE
+ FROM PATIENT p
+-JOIN PRESCRIPTION pr ON pr.PatientID = p.ID
++JOIN PRESCRIPTION pr ON pr.PatientID = p.PatientID -- INTEGRATION CHANGE
+ JOIN SPECIALMED s    ON s.MedicationCode = pr.MedicationCode
+ WHERE EXTRACT(YEAR FROM pr.DateIssued) = 2026
+   AND EXTRACT(MONTH FROM pr.DateIssued) <= 6
+ ORDER BY LastName, FirstName;
+ 
+ -- S4 - Form B
+-SELECT p.ID, p.FirstName, p.LastName, p.Phone
++SELECT p.IDNumber AS ID, p.FirstName, p.LastName, p.Phone -- INTEGRATION CHANGE
+ FROM PATIENT p
+-WHERE p.ID IN (SELECT pr.PatientID
++WHERE p.PatientID IN (SELECT pr.PatientID -- INTEGRATION CHANGE
+                FROM PRESCRIPTION pr
+                JOIN FRIDGEMED f ON f.MedicationCode = pr.MedicationCode
+                WHERE EXTRACT(YEAR FROM pr.DateIssued) = 2026
+                  AND EXTRACT(MONTH FROM pr.DateIssued) <= 6)
+-  AND p.ID IN (SELECT pr.PatientID
++  AND p.PatientID IN (SELECT pr.PatientID -- INTEGRATION CHANGE
+                FROM PRESCRIPTION pr
+                JOIN SPECIALMED s ON s.MedicationCode = pr.MedicationCode
+                WHERE EXTRACT(YEAR FROM pr.DateIssued) = 2026
+@@ -185,7 +185,7 @@ SELECT w.WardID, w.WardType,
+        RANK() OVER (ORDER BY COUNT(*) DESC)              AS ward_rank
+ FROM WARD w
+ JOIN PATIENT p       ON p.WardID = w.WardID
+-JOIN PRESCRIPTION pr ON pr.PatientID = p.ID
++JOIN PRESCRIPTION pr ON pr.PatientID = p.PatientID -- INTEGRATION CHANGE
+ WHERE EXTRACT(YEAR  FROM pr.DateIssued) = 2026
+   AND EXTRACT(MONTH FROM pr.DateIssued) = 10
+ GROUP BY w.WardID, w.WardType
+@@ -198,11 +198,11 @@ ORDER BY ward_rank, w.WardType;
+ --     patients and number of Emergency prescriptions issued in days 1-15 of March 2026
+ -- =====================================================================
+ SELECT w.WardID, w.WardType, w.Floor,
+-       COUNT(DISTINCT p.ID)         AS patients_count,
++       COUNT(DISTINCT p.PatientID)         AS patients_count, -- INTEGRATION CHANGE
+        COUNT(pr.PrescriptionCode)   AS emergency_prescriptions
+ FROM WARD w
+ LEFT JOIN PATIENT p       ON p.WardID = w.WardID
+-LEFT JOIN PRESCRIPTION pr ON pr.PatientID = p.ID
++LEFT JOIN PRESCRIPTION pr ON pr.PatientID = p.PatientID -- INTEGRATION CHANGE
+                          AND pr.UrgencyStatus = 'Emergency'
+                          AND EXTRACT(YEAR FROM pr.DateIssued) = 2026
+                          AND EXTRACT(MONTH FROM pr.DateIssued) = 3
+@@ -228,7 +228,7 @@ SELECT w.WardID, w.WardType,
+              / COUNT(*), 1) AS completion_percent
+ FROM DISPENSING d
+ JOIN PRESCRIPTION pr ON pr.DispenseID = d.DispenseID
+-JOIN PATIENT p       ON p.ID = pr.PatientID
++JOIN PATIENT p       ON p.PatientID = pr.PatientID -- INTEGRATION CHANGE
+ JOIN WARD w          ON w.WardID = p.WardID
+ WHERE EXTRACT(YEAR  FROM d.DispenseDate) = 2026
+   AND EXTRACT(MONTH FROM d.DispenseDate) = 10
