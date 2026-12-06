@@ -1,0 +1,167 @@
+Source counts
+     table_name      | rows  
+---------------------+-------
+ pharmacy.dispensing | 20000
+(1 row)
+
+   table_name    | rows 
+-----------------+------
+ pharmacy.doctor |  500
+(1 row)
+
+     table_name      | rows 
+---------------------+------
+ pharmacy.drawn_from |  500
+(1 row)
+
+     table_name     | rows 
+--------------------+------
+ pharmacy.fridgemed |  150
+(1 row)
+
+     table_name      | rows 
+---------------------+------
+ pharmacy.medication |  500
+(1 row)
+
+      table_name       | rows 
+-----------------------+------
+ pharmacy.medwarehouse |  500
+(1 row)
+
+    table_name    | rows 
+------------------+------
+ pharmacy.patient |  500
+(1 row)
+
+      table_name       | rows  
+-----------------------+-------
+ pharmacy.prescription | 20000
+(1 row)
+
+     table_name      | rows 
+---------------------+------
+ pharmacy.regularmed |  200
+(1 row)
+
+     table_name      | rows 
+---------------------+------
+ pharmacy.specialmed |  150
+(1 row)
+
+  table_name   | rows 
+---------------+------
+ pharmacy.ward |   20
+(1 row)
+
+  table_name   | rows 
+---------------+------
+ public.doctor |  500
+(1 row)
+
+   table_name    | rows 
+-----------------+------
+ public.labalert | 3157
+(1 row)
+
+      table_name      | rows 
+----------------------+------
+ public.labtechnician |  500
+(1 row)
+
+   table_name   | rows  
+----------------+-------
+ public.labtest | 30000
+(1 row)
+
+   table_name   | rows 
+----------------+------
+ public.patient | 3000
+(1 row)
+
+    table_name    | rows 
+------------------+------
+ public.testorder | 5000
+(1 row)
+
+    table_name     | rows  
+-------------------+-------
+ public.testresult | 24000
+(1 row)
+
+   table_name    | rows 
+-----------------+------
+ public.testtype |  500
+(1 row)
+
+ patient_national_id_overlap 
+-----------------------------
+                           0
+(1 row)
+
+ patient_demographic_overlap 
+-----------------------------
+                           0
+(1 row)
+
+ doctor_license_overlap 
+------------------------
+                      0
+(1 row)
+
+ doctor_name_overlap 
+---------------------
+                   0
+(1 row)
+
+ licensenum | count 
+------------+-------
+ LIC-13698  |     2
+ LIC-33415  |     2
+(2 rows)
+
+ surplus_emails | repeated_email_values 
+----------------+-----------------------
+            210 |                   142
+(1 row)
+
+ head_number_matches 
+---------------------
+                   0
+(1 row)
+
+ wardid |   wardtype   | floor 
+--------+--------------+-------
+     17 | Laboratories |    -2
+(1 row)
+
+ linked_dispensings | date_anomalies 
+--------------------+----------------
+               9895 |           4998
+(1 row)
+
+ prescriptions_after_reference_date 
+------------------------------------
+                               1675
+(1 row)
+
+ warehouse_rows_referenced 
+---------------------------
+                       298
+(1 row)
+
+ dispensing_rows_unreferenced 
+------------------------------
+                        12150
+(1 row)
+
+ most_prescriptions_per_dispensing 
+-----------------------------------
+                                 5
+(1 row)
+
+ uncategorized | overlaps 
+---------------+----------
+             0 |        0
+(1 row)
+

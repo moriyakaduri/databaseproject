@@ -1,0 +1,2 @@
+source_pharmacy/*_original.sql -text
+source_pharmacy/*_stageB.sql -text
