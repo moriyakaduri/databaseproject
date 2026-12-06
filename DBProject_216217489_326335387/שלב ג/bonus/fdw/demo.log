@@ -1,0 +1,40 @@
+CREATE EXTENSION
+CREATE SCHEMA
+CREATE SERVER
+CREATE USER MAPPING
+DROP FOREIGN TABLE
+psql:bonus/fdw/Demo.sql:9: NOTICE:  foreign table "patient" does not exist, skipping
+IMPORT FOREIGN SCHEMA
+ national_id_overlap 
+---------------------
+                   0
+(1 row)
+
+                                                                 QUERY PLAN                                                                  
+---------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=262.78..262.79 rows=1 width=8) (actual time=4.677..4.680 rows=1 loops=1)
+   Output: count(*)
+   ->  Hash Join  (cost=207.50..259.58 rows=1280 width=0) (actual time=4.672..4.675 rows=0 loops=1)
+         Inner Unique: true
+         Hash Cond: (btrim((p.id)::text) = (l.idnumber)::text)
+         ->  Foreign Scan on pharmacy_remote.patient p  (cost=100.00..148.40 rows=1280 width=40) (actual time=1.443..3.290 rows=500 loops=1)
+               Output: p.id, p.firstname, p.lastname, p.dateofbirth, p.gender, p.phone, p.address, p.wardid
+               Remote SQL: SELECT id FROM public.patient
+         ->  Hash  (cost=70.00..70.00 rows=3000 width=36) (actual time=0.646..0.647 rows=3000 loops=1)
+               Output: l.idnumber
+               Buckets: 4096  Batches: 1  Memory Usage: 156kB
+               ->  Seq Scan on public.patient l  (cost=0.00..70.00 rows=3000 width=36) (actual time=0.028..0.289 rows=3000 loops=1)
+                     Output: l.idnumber
+ Planning Time: 0.951 ms
+ Execution Time: 6.358 ms
+(15 rows)
+
+                                                        QUERY PLAN                                                        
+--------------------------------------------------------------------------------------------------------------------------
+ Foreign Scan on pharmacy_remote.patient  (cost=100.00..126.12 rows=6 width=40) (actual time=1.435..1.436 rows=0 loops=1)
+   Output: id
+   Remote SQL: SELECT id FROM public.patient WHERE ((id = '000000000'))
+ Planning Time: 0.113 ms
+ Execution Time: 1.909 ms
+(5 rows)
+
