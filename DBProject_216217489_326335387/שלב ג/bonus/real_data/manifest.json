@@ -1,0 +1,625 @@
+[
+  {
+    "url": "https://api.fda.gov/drug/label.json?search=openfda.generic_name%3A%22acetaminophen%22&limit=1",
+    "retrieved_at": "2026-12-06T10:42:03.687576+00:00",
+    "file": "raw/fda_acetaminophen.json",
+    "status": 200,
+    "sha256": "bbf5ed49bc862d931a63cd5589f8a1580d336f16d2e0555d4ea85d0efd8acb43"
+  },
+  {
+    "url": "https://api.fda.gov/drug/label.json?search=openfda.generic_name%3A%22adalimumab%22&limit=1",
+    "retrieved_at": "2026-12-06T10:42:03.687576+00:00",
+    "file": "raw/fda_adalimumab.json",
+    "status": 200,
+    "sha256": "d9096191155584a0602f9a14120b23ddee82a96777e5c8dfbe297e4fa0d44845"
+  },
+  {
+    "url": "https://api.fda.gov/drug/label.json?search=openfda.generic_name%3A%22amoxicillin%22&limit=1",
+    "retrieved_at": "2026-12-06T10:42:04.718145+00:00",
+    "file": "raw/fda_amoxicillin.json",
+    "status": 200,
+    "sha256": "35708f11736628c2cc01cee4b24fef9ff07ba1d955a067615612b26f9154d1ca"
+  },
+  {
+    "url": "https://api.fda.gov/drug/label.json?search=openfda.generic_name%3A%22aspirin%22&limit=1",
+    "retrieved_at": "2026-12-06T10:42:03.687576+00:00",
+    "file": "raw/fda_aspirin.json",
+    "status": 200,
+    "sha256": "bb4363ec750412d68ee8ad658b5e7aadc59e8763d9f93c8b3d5057d39593f027"
+  },
+  {
+    "url": "https://api.fda.gov/drug/label.json?search=openfda.generic_name%3A%22calcitonin%22&limit=1",
+    "retrieved_at": "2026-12-06T10:42:05.419832+00:00",
+    "file": "raw/fda_calcitonin.json",
+    "status": 200,
+    "sha256": "a1643184bdeacce868316662050891612108d0f115be08b16601feb895627f0c"
+  },
+  {
+    "url": "https://api.fda.gov/drug/label.json?search=openfda.generic_name%3A%22epinephrine%22&limit=1",
+    "retrieved_at": "2026-12-06T10:42:05.587646+00:00",
+    "file": "raw/fda_epinephrine.json",
+    "status": 200,
+    "sha256": "4ffa2e5e96990c73142fb7174c84e195e759184650b5b66bddd82626ac04aa64"
+  },
+  {
+    "url": "https://api.fda.gov/drug/label.json?search=openfda.generic_name%3A%22ibuprofen%22&limit=1",
+    "retrieved_at": "2026-12-06T10:42:03.687576+00:00",
+    "file": "raw/fda_ibuprofen.json",
+    "status": 200,
+    "sha256": "a283f1079e4e0f27325711626e23dbeeb6c2883f6df96ad18992f1bccbe374ae"
+  },
+  {
+    "url": "https://api.fda.gov/drug/label.json?search=openfda.generic_name%3A%22infliximab%22&limit=1",
+    "retrieved_at": "2026-12-06T10:42:04.701070+00:00",
+    "file": "raw/fda_infliximab.json",
+    "status": 200,
+    "sha256": "aa14eaa677f32a4725c2e99f4c514d523f7fd036f328e054136b6526b9ae368c"
+  },
+  {
+    "url": "https://api.fda.gov/drug/label.json?search=openfda.generic_name%3A%22insulin+glargine%22&limit=1",
+    "retrieved_at": "2026-12-06T10:42:03.687576+00:00",
+    "file": "raw/fda_insulin_glargine.json",
+    "status": 200,
+    "sha256": "097580719cfe34d1280a156d1779116e63962d2fe166c2535ae94994bf112b35"
+  },
+  {
+    "url": "https://api.fda.gov/drug/label.json?search=openfda.generic_name%3A%22metamizole%22&limit=1",
+    "retrieved_at": "2026-12-06T10:42:04.733827+00:00",
+    "file": "raw/fda_metamizole.json",
+    "status": 404,
+    "sha256": "57b1e7534d003e4246182162fd2469cdf038de39405056f44fc006715e5496da"
+  },
+  {
+    "url": "https://api.fda.gov/drug/label.json?search=openfda.generic_name%3A%22metformin%22&limit=1",
+    "retrieved_at": "2026-12-06T10:42:03.685560+00:00",
+    "file": "raw/fda_metformin.json",
+    "status": 200,
+    "sha256": "e0604258fe4f7848df7179b6eabc7451dd5b9a1277da636ea946ba299855b057"
+  },
+  {
+    "url": "https://api.fda.gov/drug/label.json?search=openfda.generic_name%3A%22semaglutide%22&limit=1",
+    "retrieved_at": "2026-12-06T10:42:03.687576+00:00",
+    "file": "raw/fda_semaglutide.json",
+    "status": 200,
+    "sha256": "69209187eef90740ca20df8798a0e5c1ccd9e34da98fad42a512b40f7439e004"
+  },
+  {
+    "url": "https://api.fda.gov/drug/label.json?search=openfda.generic_name%3A%22simvastatin%22&limit=1",
+    "retrieved_at": "2026-12-06T10:42:03.687576+00:00",
+    "file": "raw/fda_simvastatin.json",
+    "status": 200,
+    "sha256": "02c7f846f393a212e82d68322bfb7cdd41fd554309c8dd8e9e793e846577c3de"
+  },
+  {
+    "url": "https://clinicaltables.nlm.nih.gov/api/loinc_items/v3/search?terms=13457-7&df=LOINC_NUM%2CLONG_COMMON_NAME",
+    "retrieved_at": "2026-12-06T10:42:01.840619+00:00",
+    "file": "raw/loinc_LDL.json",
+    "status": 200,
+    "sha256": "cc751cbad87da323fcc932c5a738884306b7a5494107aca2baa3d3138e47b607"
+  },
+  {
+    "url": "https://clinicaltables.nlm.nih.gov/api/loinc_items/v3/search?terms=1742-6&df=LOINC_NUM%2CLONG_COMMON_NAME",
+    "retrieved_at": "2026-12-06T10:42:01.834669+00:00",
+    "file": "raw/loinc_ALT.json",
+    "status": 200,
+    "sha256": "822848ef801f1b8e081342327689355200635d0705c2f3d22786c29cb7cd0da2"
+  },
+  {
+    "url": "https://clinicaltables.nlm.nih.gov/api/loinc_items/v3/search?terms=17861-6&df=LOINC_NUM%2CLONG_COMMON_NAME",
+    "retrieved_at": "2026-12-06T10:42:00.732282+00:00",
+    "file": "raw/loinc_CA.json",
+    "status": 200,
+    "sha256": "ac08843b1aa383a79e0b80b6008bae31e419c8903d6177e4490c850cf793278e"
+  },
+  {
+    "url": "https://clinicaltables.nlm.nih.gov/api/loinc_items/v3/search?terms=1920-8&df=LOINC_NUM%2CLONG_COMMON_NAME",
+    "retrieved_at": "2026-12-06T10:42:01.834669+00:00",
+    "file": "raw/loinc_AST.json",
+    "status": 200,
+    "sha256": "02b92d99b8fb7c697006c3b74c10ca2ef94bd5d4ac6ef9df4e7ddc56be2493da"
+  },
+  {
+    "url": "https://clinicaltables.nlm.nih.gov/api/loinc_items/v3/search?terms=1988-5&df=LOINC_NUM%2CLONG_COMMON_NAME",
+    "retrieved_at": "2026-12-06T10:42:01.836069+00:00",
+    "file": "raw/loinc_CRP.json",
+    "status": 200,
+    "sha256": "bb671924b8d220261d81837fecd12a6070b3442cbf5abefbfd6b121531c37541"
+  },
+  {
+    "url": "https://clinicaltables.nlm.nih.gov/api/loinc_items/v3/search?terms=2085-9&df=LOINC_NUM%2CLONG_COMMON_NAME",
+    "retrieved_at": "2026-12-06T10:42:01.836069+00:00",
+    "file": "raw/loinc_HDL.json",
+    "status": 200,
+    "sha256": "d9157c3fa80740a086c75b6fbea63b32fb877d60d8128f5ceb6afb0921eaf249"
+  },
+  {
+    "url": "https://clinicaltables.nlm.nih.gov/api/loinc_items/v3/search?terms=2093-3&df=LOINC_NUM%2CLONG_COMMON_NAME",
+    "retrieved_at": "2026-12-06T10:42:01.836069+00:00",
+    "file": "raw/loinc_CHOL.json",
+    "status": 200,
+    "sha256": "0ff6169160c03ef29d08a16d7a3e6913583ff55ba770b5552c8dbc10e329e485"
+  },
+  {
+    "url": "https://clinicaltables.nlm.nih.gov/api/loinc_items/v3/search?terms=2160-0&df=LOINC_NUM%2CLONG_COMMON_NAME",
+    "retrieved_at": "2026-12-06T10:42:00.729936+00:00",
+    "file": "raw/loinc_CREA.json",
+    "status": 200,
+    "sha256": "c4c78df78ed3d8aa4ab1f73b3f7956e7d11eac37a847fcefc70c004d48f5ad2e"
+  },
+  {
+    "url": "https://clinicaltables.nlm.nih.gov/api/loinc_items/v3/search?terms=2345-7&df=LOINC_NUM%2CLONG_COMMON_NAME",
+    "retrieved_at": "2026-12-06T10:42:00.729936+00:00",
+    "file": "raw/loinc_GLU.json",
+    "status": 200,
+    "sha256": "3766b8d77cf59455e8e3b4401ef81033ccebdd8c8b73986e6ab65e66af8ab28b"
+  },
+  {
+    "url": "https://clinicaltables.nlm.nih.gov/api/loinc_items/v3/search?terms=2571-8&df=LOINC_NUM%2CLONG_COMMON_NAME",
+    "retrieved_at": "2026-12-06T10:42:01.841572+00:00",
+    "file": "raw/loinc_TRIG.json",
+    "status": 200,
+    "sha256": "0b858a946f15dc590b58c22fd88a81636a9f5971e164ac3bab827aa5a94f0e9c"
+  },
+  {
+    "url": "https://clinicaltables.nlm.nih.gov/api/loinc_items/v3/search?terms=2823-3&df=LOINC_NUM%2CLONG_COMMON_NAME",
+    "retrieved_at": "2026-12-06T10:42:00.732282+00:00",
+    "file": "raw/loinc_K.json",
+    "status": 200,
+    "sha256": "cc61631d9b241116647c594a00720a29e7a16be087a16db17f81dbb4abb5efec"
+  },
+  {
+    "url": "https://clinicaltables.nlm.nih.gov/api/loinc_items/v3/search?terms=2951-2&df=LOINC_NUM%2CLONG_COMMON_NAME",
+    "retrieved_at": "2026-12-06T10:42:00.729936+00:00",
+    "file": "raw/loinc_NA.json",
+    "status": 200,
+    "sha256": "add8c77d2598446a98e1e2b3dfcd2e44d5b83228e5883e08b107dcedc6bd2adb"
+  },
+  {
+    "url": "https://clinicaltables.nlm.nih.gov/api/loinc_items/v3/search?terms=3016-3&df=LOINC_NUM%2CLONG_COMMON_NAME",
+    "retrieved_at": "2026-12-06T10:42:01.843839+00:00",
+    "file": "raw/loinc_TSH.json",
+    "status": 200,
+    "sha256": "16aac47bbd0fac5a56afebb3d4748fc4cf2fd0e772e52b14c38885bb1723b632"
+  },
+  {
+    "url": "https://clinicaltables.nlm.nih.gov/api/loinc_items/v3/search?terms=4548-4&df=LOINC_NUM%2CLONG_COMMON_NAME",
+    "retrieved_at": "2026-12-06T10:42:02.756926+00:00",
+    "file": "raw/loinc_HBA1C.json",
+    "status": 200,
+    "sha256": "e0a0e492adc9be83662e8c3c7b5957a977b63a8cb960fab290c8b58f212289b5"
+  },
+  {
+    "url": "https://clinicaltables.nlm.nih.gov/api/loinc_items/v3/search?terms=62292-8&df=LOINC_NUM%2CLONG_COMMON_NAME",
+    "retrieved_at": "2026-12-06T10:42:02.756926+00:00",
+    "file": "raw/loinc_VITD.json",
+    "status": 200,
+    "sha256": "520bcfda8248c7cbc607a45cc40b7e6c0be261fcf8fe61fcc04e2523f8c048de"
+  },
+  {
+    "url": "https://clinicaltables.nlm.nih.gov/api/loinc_items/v3/search?terms=630-4&df=LOINC_NUM%2CLONG_COMMON_NAME",
+    "retrieved_at": "2026-12-06T10:42:02.756926+00:00",
+    "file": "raw/loinc_UCULT.json",
+    "status": 200,
+    "sha256": "aa29ae979756ed871f9ed2e57c2aaadaf487a6f93617b26be1175768d6ce4de2"
+  },
+  {
+    "url": "https://clinicaltables.nlm.nih.gov/api/loinc_items/v3/search?terms=6690-2&df=LOINC_NUM%2CLONG_COMMON_NAME",
+    "retrieved_at": "2026-12-06T10:42:00.729936+00:00",
+    "file": "raw/loinc_WBC.json",
+    "status": 200,
+    "sha256": "4b4d9d7d6172c6a5515c3b7026bfadea3a764240d15e4fc638c6452eee9a3aac"
+  },
+  {
+    "url": "https://clinicaltables.nlm.nih.gov/api/loinc_items/v3/search?terms=718-7&df=LOINC_NUM%2CLONG_COMMON_NAME",
+    "retrieved_at": "2026-12-06T10:42:00.729936+00:00",
+    "file": "raw/loinc_HGB.json",
+    "status": 200,
+    "sha256": "19e7fde3060f3259960449db348d2895219a5527fd8d1feb82fdba7f1dad2f85"
+  },
+  {
+    "url": "https://clinicaltables.nlm.nih.gov/api/loinc_items/v3/search?terms=777-3&df=LOINC_NUM%2CLONG_COMMON_NAME",
+    "retrieved_at": "2026-12-06T10:42:00.729936+00:00",
+    "file": "raw/loinc_PLT.json",
+    "status": 200,
+    "sha256": "e90eda8b63e6c1ec862c2a7832ab758570272bdb9b2b7999fe78b18094233e1d"
+  },
+  {
+    "url": "https://clinicaltables.nlm.nih.gov/api/loinc_items/v3/search?terms=882-1&df=LOINC_NUM%2CLONG_COMMON_NAME",
+    "retrieved_at": "2026-12-06T10:42:02.756926+00:00",
+    "file": "raw/loinc_BTYPE.json",
+    "status": 200,
+    "sha256": "f2951e14de641777255576afb403052675d587f790a4d4197f429a8977cecc11"
+  },
+  {
+    "url": "https://rxnav.nlm.nih.gov/REST/rxclass/class/byRxcui.json?rxcui=1191&relaSource=ATC",
+    "retrieved_at": "2026-12-06T10:41:54.099823+00:00",
+    "file": "raw/atc_aspirin.json",
+    "status": 200,
+    "sha256": "84f9d8932b620546b478376f898111f9a9ce54f2ef54714b2313752c7292a830"
+  },
+  {
+    "url": "https://rxnav.nlm.nih.gov/REST/rxclass/class/byRxcui.json?rxcui=1311287&relaSource=ATC",
+    "retrieved_at": "2026-12-06T10:41:54.098427+00:00",
+    "file": "raw/atc_calcitonin.json",
+    "status": 200,
+    "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+  },
+  {
+    "url": "https://rxnav.nlm.nih.gov/REST/rxclass/class/byRxcui.json?rxcui=161&relaSource=ATC",
+    "retrieved_at": "2026-12-06T10:41:54.099823+00:00",
+    "file": "raw/atc_acetaminophen.json",
+    "status": 200,
+    "sha256": "b8c07115b39810cdfd74226a6c8591f9f85fa765b44f9bf269d63e9c4bc5e00f"
+  },
+  {
+    "url": "https://rxnav.nlm.nih.gov/REST/rxclass/class/byRxcui.json?rxcui=17767&relaSource=ATC",
+    "retrieved_at": "2026-12-06T10:41:54.663873+00:00",
+    "file": "raw/atc_amlodipine.json",
+    "status": 200,
+    "sha256": "b9fae79f3986946d7395cbf4e6e814ff9bf3c49b9c25d3abdf4dcfb1c61eef28"
+  },
+  {
+    "url": "https://rxnav.nlm.nih.gov/REST/rxclass/class/byRxcui.json?rxcui=191831&relaSource=ATC",
+    "retrieved_at": "2026-12-06T10:41:55.956167+00:00",
+    "file": "raw/atc_infliximab.json",
+    "status": 200,
+    "sha256": "9cad8a7e430f02efbffed69a7dcb97ffce364e699497198c8ecaa5fa60db8e3d"
+  },
+  {
+    "url": "https://rxnav.nlm.nih.gov/REST/rxclass/class/byRxcui.json?rxcui=1991302&relaSource=ATC",
+    "retrieved_at": "2026-12-06T10:41:59.575782+00:00",
+    "file": "raw/atc_semaglutide.json",
+    "status": 200,
+    "sha256": "0b1a7cb22ee2bc38950428b5e8bd64e6755cb05f726deb5b6a4f79a9c29df2ad"
+  },
+  {
+    "url": "https://rxnav.nlm.nih.gov/REST/rxclass/class/byRxcui.json?rxcui=20610&relaSource=ATC",
+    "retrieved_at": "2026-12-06T10:41:54.096865+00:00",
+    "file": "raw/atc_cetirizine.json",
+    "status": 200,
+    "sha256": "f4faece3f133073ac7485b5cd649d2dfd517d983ff8c68ca648f8b81f79299a3"
+  },
+  {
+    "url": "https://rxnav.nlm.nih.gov/REST/rxclass/class/byRxcui.json?rxcui=224905&relaSource=ATC",
+    "retrieved_at": "2026-12-06T10:41:59.630993+00:00",
+    "file": "raw/atc_trastuzumab.json",
+    "status": 200,
+    "sha256": "a1059a0fef4b355e7d7d13944e959ab4b5d1415c3f001ac3af0ffb65c9318cf6"
+  },
+  {
+    "url": "https://rxnav.nlm.nih.gov/REST/rxclass/class/byRxcui.json?rxcui=274783&relaSource=ATC",
+    "retrieved_at": "2026-12-06T10:41:55.963246+00:00",
+    "file": "raw/atc_insulin_glargine.json",
+    "status": 200,
+    "sha256": "5a5240defebe5b3841cd6a5864f3d6ef37d73f69263d237c64a146c0dd68ce00"
+  },
+  {
+    "url": "https://rxnav.nlm.nih.gov/REST/rxclass/class/byRxcui.json?rxcui=28889&relaSource=ATC",
+    "retrieved_at": "2026-12-06T10:41:56.500321+00:00",
+    "file": "raw/atc_loratadine.json",
+    "status": 200,
+    "sha256": "bae81a2d88f1af93c73379373b4db62a8dc4b030fe5041725566fd1557e3f596"
+  },
+  {
+    "url": "https://rxnav.nlm.nih.gov/REST/rxclass/class/byRxcui.json?rxcui=327361&relaSource=ATC",
+    "retrieved_at": "2026-12-06T10:41:54.650848+00:00",
+    "file": "raw/atc_adalimumab.json",
+    "status": 200,
+    "sha256": "aa1aa872d44e7e6f907be5421fd0dafd0e3d84a538e428ef580b3ff64b12a143"
+  },
+  {
+    "url": "https://rxnav.nlm.nih.gov/REST/rxclass/class/byRxcui.json?rxcui=3322&relaSource=ATC",
+    "retrieved_at": "2026-12-06T10:41:54.098427+00:00",
+    "file": "raw/atc_diazepam.json",
+    "status": 200,
+    "sha256": "866a7338b2a9b1f2d78c73af0775f3a87b5f3814f5f25be63b26947804697221"
+  },
+  {
+    "url": "https://rxnav.nlm.nih.gov/REST/rxclass/class/byRxcui.json?rxcui=3523&relaSource=ATC",
+    "retrieved_at": "2026-12-06T10:41:57.755154+00:00",
+    "file": "raw/atc_metamizole.json",
+    "status": 200,
+    "sha256": "9dcd965a28e5972d76e7342538e01ee7cf3ff49077e005a77564887e1da9a0a5"
+  },
+  {
+    "url": "https://rxnav.nlm.nih.gov/REST/rxclass/class/byRxcui.json?rxcui=36567&relaSource=ATC",
+    "retrieved_at": "2026-12-06T10:41:59.592823+00:00",
+    "file": "raw/atc_simvastatin.json",
+    "status": 200,
+    "sha256": "e24004d904a2ea5a2df1406c2ffe9eaa027d20563b08b674ab5cef742f34f68f"
+  },
+  {
+    "url": "https://rxnav.nlm.nih.gov/REST/rxclass/class/byRxcui.json?rxcui=3992&relaSource=ATC",
+    "retrieved_at": "2026-12-06T10:41:55.922193+00:00",
+    "file": "raw/atc_epinephrine.json",
+    "status": 200,
+    "sha256": "4b8fcb304138bed4830df511eacc0ca62cd3e046196332e807ef35ecad837b72"
+  },
+  {
+    "url": "https://rxnav.nlm.nih.gov/REST/rxclass/class/byRxcui.json?rxcui=40790&relaSource=ATC",
+    "retrieved_at": "2026-12-06T10:41:59.572251+00:00",
+    "file": "raw/atc_pantoprazole.json",
+    "status": 200,
+    "sha256": "333dd5f1cd834ae6e4272a843ac73edb4e7a258eb44aec4f668b55acfa4234c4"
+  },
+  {
+    "url": "https://rxnav.nlm.nih.gov/REST/rxclass/class/byRxcui.json?rxcui=4337&relaSource=ATC",
+    "retrieved_at": "2026-12-06T10:41:56.935137+00:00",
+    "file": "raw/atc_fentanyl.json",
+    "status": 200,
+    "sha256": "b116c6e8c96bba5f59321a52eec18470b108d6f8030510c489cf2162ef4a175e"
+  },
+  {
+    "url": "https://rxnav.nlm.nih.gov/REST/rxclass/class/byRxcui.json?rxcui=5640&relaSource=ATC",
+    "retrieved_at": "2026-12-06T10:41:55.956167+00:00",
+    "file": "raw/atc_ibuprofen.json",
+    "status": 200,
+    "sha256": "057b0be854d099ff17e1482ac0cdbc424a752deb5e8f1c50eee2d82ea7c7b29a"
+  },
+  {
+    "url": "https://rxnav.nlm.nih.gov/REST/rxclass/class/byRxcui.json?rxcui=6130&relaSource=ATC",
+    "retrieved_at": "2026-12-06T10:41:56.477481+00:00",
+    "file": "raw/atc_ketamine.json",
+    "status": 200,
+    "sha256": "3f466e3a4f8e37c687eec28d12effbfde85f913bbeff1bb11ae39fda9c7029e1"
+  },
+  {
+    "url": "https://rxnav.nlm.nih.gov/REST/rxclass/class/byRxcui.json?rxcui=6470&relaSource=ATC",
+    "retrieved_at": "2026-12-06T10:41:57.747012+00:00",
+    "file": "raw/atc_lorazepam.json",
+    "status": 200,
+    "sha256": "1e504ca0e1454937570e9533d93bbd74b7f75bb30586ac1974d5fcd3e20bb5dd"
+  },
+  {
+    "url": "https://rxnav.nlm.nih.gov/REST/rxclass/class/byRxcui.json?rxcui=6809&relaSource=ATC",
+    "retrieved_at": "2026-12-06T10:41:57.778618+00:00",
+    "file": "raw/atc_metformin.json",
+    "status": 200,
+    "sha256": "6e25c15ea20ef2fab5e0967d24d51bedbb72a36e4f3d3036a4afcb374dbff01c"
+  },
+  {
+    "url": "https://rxnav.nlm.nih.gov/REST/rxclass/class/byRxcui.json?rxcui=6813&relaSource=ATC",
+    "retrieved_at": "2026-12-06T10:41:57.821613+00:00",
+    "file": "raw/atc_methadone.json",
+    "status": 200,
+    "sha256": "38c0c857d406211cc5ff0fc640cc496aa102a80b9439fdc0154a7e74bb51ea7e"
+  },
+  {
+    "url": "https://rxnav.nlm.nih.gov/REST/rxclass/class/byRxcui.json?rxcui=6901&relaSource=ATC",
+    "retrieved_at": "2026-12-06T10:41:57.831122+00:00",
+    "file": "raw/atc_methylphenidate.json",
+    "status": 200,
+    "sha256": "9c11fc6983d174457e3abc18d27a7eae7c902c4880eddda1ff55663083558e7c"
+  },
+  {
+    "url": "https://rxnav.nlm.nih.gov/REST/rxclass/class/byRxcui.json?rxcui=7052&relaSource=ATC",
+    "retrieved_at": "2026-12-06T10:41:58.290686+00:00",
+    "file": "raw/atc_morphine.json",
+    "status": 200,
+    "sha256": "5322e5fe18b50520ea5f67b982263de3a2935a65b772c27504b3f00ada8fcade"
+  },
+  {
+    "url": "https://rxnav.nlm.nih.gov/REST/rxclass/class/byRxcui.json?rxcui=723&relaSource=ATC",
+    "retrieved_at": "2026-12-06T10:41:54.098427+00:00",
+    "file": "raw/atc_amoxicillin.json",
+    "status": 200,
+    "sha256": "c76d893360648217c34296bf96796011b35ab92dd157ba4a22e468e517ecd477"
+  },
+  {
+    "url": "https://rxnav.nlm.nih.gov/REST/rxclass/class/byRxcui.json?rxcui=7646&relaSource=ATC",
+    "retrieved_at": "2026-12-06T10:41:58.338695+00:00",
+    "file": "raw/atc_omeprazole.json",
+    "status": 200,
+    "sha256": "876beab3096cd58383a0d98e5260a07919165fe5c39a193609ac6f81a3502651"
+  },
+  {
+    "url": "https://rxnav.nlm.nih.gov/REST/rxclass/class/byRxcui.json?rxcui=7804&relaSource=ATC",
+    "retrieved_at": "2026-12-06T10:41:58.798220+00:00",
+    "file": "raw/atc_oxycodone.json",
+    "status": 200,
+    "sha256": "8e0cea368e1d3d15076e7c51ba714da09e36caebd6bf965119f92070775babcf"
+  },
+  {
+    "url": "https://rxnav.nlm.nih.gov/REST/rxclass/class/byRxcui.json?rxcui=797752&relaSource=ATC",
+    "retrieved_at": "2026-12-06T10:41:55.932752+00:00",
+    "file": "raw/atc_hepatitis_b_vaccine.json",
+    "status": 200,
+    "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+  },
+  {
+    "url": "https://rxnav.nlm.nih.gov/REST/rxcui.json?name=acetaminophen",
+    "retrieved_at": "2026-12-06T10:41:52.682357+00:00",
+    "file": "raw/rx_acetaminophen.json",
+    "status": 200,
+    "sha256": "4fcb2dfd57a601fca2fbd0b332384016341fe7f3f273144cff106e0db17baf11"
+  },
+  {
+    "url": "https://rxnav.nlm.nih.gov/REST/rxcui.json?name=adalimumab",
+    "retrieved_at": "2026-12-06T10:41:52.682357+00:00",
+    "file": "raw/rx_adalimumab.json",
+    "status": 200,
+    "sha256": "669b495e4b9ae0f23c3500b11e31285a323982d113c8b271616fe4b65bcd353c"
+  },
+  {
+    "url": "https://rxnav.nlm.nih.gov/REST/rxcui.json?name=amlodipine",
+    "retrieved_at": "2026-12-06T10:41:52.682357+00:00",
+    "file": "raw/rx_amlodipine.json",
+    "status": 200,
+    "sha256": "f9724876fd58b88f2e289ad69b38d6d2831b79220dfcc7e233dc8a43549f694a"
+  },
+  {
+    "url": "https://rxnav.nlm.nih.gov/REST/rxcui.json?name=amoxicillin",
+    "retrieved_at": "2026-12-06T10:41:52.682357+00:00",
+    "file": "raw/rx_amoxicillin.json",
+    "status": 200,
+    "sha256": "ccf220e62eb300dbdfde534c797877e3141d9d30750f52824f9ed388ea9fcc8a"
+  },
+  {
+    "url": "https://rxnav.nlm.nih.gov/REST/rxcui.json?name=aspirin",
+    "retrieved_at": "2026-12-06T10:41:52.682357+00:00",
+    "file": "raw/rx_aspirin.json",
+    "status": 200,
+    "sha256": "8ffe7bc27be0850f21718354f7a8d94aa26f4331ba9f9f7e27b9314e3434a329"
+  },
+  {
+    "url": "https://rxnav.nlm.nih.gov/REST/rxcui.json?name=calcitonin",
+    "retrieved_at": "2026-12-06T10:41:52.694194+00:00",
+    "file": "raw/rx_calcitonin.json",
+    "status": 200,
+    "sha256": "987341c7996a6d719700570d702c7219837ed750add1bfa6c7138a7c7dfea135"
+  },
+  {
+    "url": "https://rxnav.nlm.nih.gov/REST/rxcui.json?name=cetirizine",
+    "retrieved_at": "2026-12-06T10:41:52.694194+00:00",
+    "file": "raw/rx_cetirizine.json",
+    "status": 200,
+    "sha256": "d2c1da255c97133c4b2b5c29ed030a40c530553b7109c8d4ee3e0b4c0d944507"
+  },
+  {
+    "url": "https://rxnav.nlm.nih.gov/REST/rxcui.json?name=diazepam",
+    "retrieved_at": "2026-12-06T10:41:52.694194+00:00",
+    "file": "raw/rx_diazepam.json",
+    "status": 200,
+    "sha256": "14ebdb346b384dac297dbca5e5ae3abec7e37c197376beb0828351b74ae3f536"
+  },
+  {
+    "url": "https://rxnav.nlm.nih.gov/REST/rxcui.json?name=dipyrone",
+    "retrieved_at": "2026-12-06T10:41:56.860634+00:00",
+    "file": "raw/rx_metamizole.json",
+    "status": 200,
+    "sha256": "1d9e90a7323cd457d66fc7280a678c3633dde158a2eaafaae301f6041f079207"
+  },
+  {
+    "url": "https://rxnav.nlm.nih.gov/REST/rxcui.json?name=epinephrine",
+    "retrieved_at": "2026-12-06T10:41:55.012899+00:00",
+    "file": "raw/rx_epinephrine.json",
+    "status": 200,
+    "sha256": "91d038d25893baa4211087c7de31bc17ae2efc5a249c66496c6563b8b042d784"
+  },
+  {
+    "url": "https://rxnav.nlm.nih.gov/REST/rxcui.json?name=fentanyl",
+    "retrieved_at": "2026-12-06T10:41:55.030477+00:00",
+    "file": "raw/rx_fentanyl.json",
+    "status": 200,
+    "sha256": "4cab4364ea4a57449941cd00ec023b4a32a7518e9ee99e11625b1ab4a338b013"
+  },
+  {
+    "url": "https://rxnav.nlm.nih.gov/REST/rxcui.json?name=hepatitis+b+vaccine",
+    "retrieved_at": "2026-12-06T10:41:55.032501+00:00",
+    "file": "raw/rx_hepatitis_b_vaccine.json",
+    "status": 200,
+    "sha256": "50d7b953b93e698bbae68bda06d12d945258af48af9d5e053325bdcf28ed0041"
+  },
+  {
+    "url": "https://rxnav.nlm.nih.gov/REST/rxcui.json?name=ibuprofen",
+    "retrieved_at": "2026-12-06T10:41:55.048204+00:00",
+    "file": "raw/rx_ibuprofen.json",
+    "status": 200,
+    "sha256": "8cd9603cdb4de13529d38cde10da6a9c72769eec45ef0392ee9a185bbfdf15a4"
+  },
+  {
+    "url": "https://rxnav.nlm.nih.gov/REST/rxcui.json?name=infliximab",
+    "retrieved_at": "2026-12-06T10:41:55.052059+00:00",
+    "file": "raw/rx_infliximab.json",
+    "status": 200,
+    "sha256": "65fe3c1038009aa6d132005265cb408909e828116fe2810396797373cb98ea8f"
+  },
+  {
+    "url": "https://rxnav.nlm.nih.gov/REST/rxcui.json?name=insulin+glargine",
+    "retrieved_at": "2026-12-06T10:41:55.068771+00:00",
+    "file": "raw/rx_insulin_glargine.json",
+    "status": 200,
+    "sha256": "5ecf6895bcb76c98325bae701949f6a3de97e48d97473bb0b7a1d14cafa8da38"
+  },
+  {
+    "url": "https://rxnav.nlm.nih.gov/REST/rxcui.json?name=ketamine",
+    "retrieved_at": "2026-12-06T10:41:55.577502+00:00",
+    "file": "raw/rx_ketamine.json",
+    "status": 200,
+    "sha256": "bc4556ec0a285450bed181eab8af9daeef4dd3fba9579933cb10431148b81da4"
+  },
+  {
+    "url": "https://rxnav.nlm.nih.gov/REST/rxcui.json?name=loratadine",
+    "retrieved_at": "2026-12-06T10:41:55.605345+00:00",
+    "file": "raw/rx_loratadine.json",
+    "status": 200,
+    "sha256": "e0e56ed0a4bad7d3f4cf24cc710623413b889b5ea8ad4b07ea988ffd7be37126"
+  },
+  {
+    "url": "https://rxnav.nlm.nih.gov/REST/rxcui.json?name=lorazepam",
+    "retrieved_at": "2026-12-06T10:41:56.852734+00:00",
+    "file": "raw/rx_lorazepam.json",
+    "status": 200,
+    "sha256": "49c09860028881987ae7a46eea07f655603600f8931bbe6313cdce064d218f49"
+  },
+  {
+    "url": "https://rxnav.nlm.nih.gov/REST/rxcui.json?name=metformin",
+    "retrieved_at": "2026-12-06T10:41:56.884490+00:00",
+    "file": "raw/rx_metformin.json",
+    "status": 200,
+    "sha256": "ad160c1b563717e9c52cab033911e4f175cbd0ffbc892f485ac488d346ee86ce"
+  },
+  {
+    "url": "https://rxnav.nlm.nih.gov/REST/rxcui.json?name=methadone",
+    "retrieved_at": "2026-12-06T10:41:56.911332+00:00",
+    "file": "raw/rx_methadone.json",
+    "status": 200,
+    "sha256": "a3a7a2ae605c1217de4dee8470fa0aa625b0a913533c702eb8c988ffb3c82573"
+  },
+  {
+    "url": "https://rxnav.nlm.nih.gov/REST/rxcui.json?name=methylphenidate",
+    "retrieved_at": "2026-12-06T10:41:56.911332+00:00",
+    "file": "raw/rx_methylphenidate.json",
+    "status": 200,
+    "sha256": "6dc2713ebd7c525bdf8c0298ba30d2e933a03d0ef49275aa557760176b714017"
+  },
+  {
+    "url": "https://rxnav.nlm.nih.gov/REST/rxcui.json?name=morphine",
+    "retrieved_at": "2026-12-06T10:41:57.380108+00:00",
+    "file": "raw/rx_morphine.json",
+    "status": 200,
+    "sha256": "3951244924b09e324af6fc25dfdc3a48b171de5c39a3522e549fc8c8d6011552"
+  },
+  {
+    "url": "https://rxnav.nlm.nih.gov/REST/rxcui.json?name=omeprazole",
+    "retrieved_at": "2026-12-06T10:41:57.427660+00:00",
+    "file": "raw/rx_omeprazole.json",
+    "status": 200,
+    "sha256": "77b823c2042c7b8765708349bd5136136a461a5211fbafd488a0e3dfab99ae8b"
+  },
+  {
+    "url": "https://rxnav.nlm.nih.gov/REST/rxcui.json?name=oxycodone",
+    "retrieved_at": "2026-12-06T10:41:57.870692+00:00",
+    "file": "raw/rx_oxycodone.json",
+    "status": 200,
+    "sha256": "c58134e86ca727c6d4b884a5ee884090bf40de0163622c380432f40a70e5dfdd"
+  },
+  {
+    "url": "https://rxnav.nlm.nih.gov/REST/rxcui.json?name=pantoprazole",
+    "retrieved_at": "2026-12-06T10:41:58.664424+00:00",
+    "file": "raw/rx_pantoprazole.json",
+    "status": 200,
+    "sha256": "d59a4d8b2bca241aeb7a4f517057d889c637335336c4a37a861f62a6fe8f6d7c"
+  },
+  {
+    "url": "https://rxnav.nlm.nih.gov/REST/rxcui.json?name=semaglutide",
+    "retrieved_at": "2026-12-06T10:41:58.667026+00:00",
+    "file": "raw/rx_semaglutide.json",
+    "status": 200,
+    "sha256": "531f60a776afa9b8f299192f5fcfc785301b1b3e9625e18b4340c4d65f9a1d26"
+  },
+  {
+    "url": "https://rxnav.nlm.nih.gov/REST/rxcui.json?name=simvastatin",
+    "retrieved_at": "2026-12-06T10:41:58.698834+00:00",
+    "file": "raw/rx_simvastatin.json",
+    "status": 200,
+    "sha256": "b32d016b13924312e00d05094baa34eea30264514e2a81482c7b951a9d7ccdc1"
+  },
+  {
+    "url": "https://rxnav.nlm.nih.gov/REST/rxcui.json?name=trastuzumab",
+    "retrieved_at": "2026-12-06T10:41:58.721221+00:00",
+    "file": "raw/rx_trastuzumab.json",
+    "status": 200,
+    "sha256": "22c97bdee9f7020b0a31ad0bc63884df8b3f5a8d419db8540bdcd5c59189b69f"
+  }
+]

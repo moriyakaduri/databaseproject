@@ -1,0 +1,21 @@
+Local code,Candidate LOINC,Exact result
+GLU,2345-7,Glucose [Mass/volume] in Serum or Plasma
+HGB,718-7,Hemoglobin [Mass/volume] in Blood
+WBC,6690-2,Leukocytes [#/volume] in Blood by Automated count
+PLT,777-3,Platelets [#/volume] in Blood by Automated count
+CREA,2160-0,Creatinine [Mass/volume] in Serum or Plasma
+NA,2951-2,Sodium [Moles/volume] in Serum or Plasma
+K,2823-3,Potassium [Moles/volume] in Serum or Plasma
+CA,17861-6,Calcium [Mass/volume] in Serum or Plasma
+ALT,1742-6,Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma
+AST,1920-8,Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma
+CRP,1988-5,C reactive protein [Mass/volume] in Serum or Plasma
+CHOL,2093-3,Cholesterol [Mass/volume] in Serum or Plasma
+HDL,2085-9,Cholesterol in HDL [Mass/volume] in Serum or Plasma
+LDL,13457-7,Cholesterol in LDL [Mass/volume] in Serum or Plasma by calculation
+TRIG,2571-8,Triglyceride [Mass/volume] in Serum or Plasma
+TSH,3016-3,Thyrotropin [Units/volume] in Serum or Plasma
+VITD,62292-8,25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Mass/volume] in Serum or Plasma
+HBA1C,4548-4,Hemoglobin A1c/Hemoglobin.total in Blood
+UCULT,630-4,Bacteria identified in Urine by Culture
+BTYPE,882-1,ABO and Rh group [Type] in Blood
