@@ -1,0 +1,29 @@
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+GRANT
+REVOKE
+GRANT
+GRANT
+GRANT
+CREATE VIEW
+GRANT
+SET
+ resultid | testcode 
+----------+----------
+        1 | TRIG
+(1 row)
+
+ prescription_access | pharmacy_view_access 
+---------------------+----------------------
+ f                   | f
+(1 row)
+
+psql:bonus/security/Demo.sql:7: ERROR:  permission denied for table prescription
+Denied SQLSTATE 42501 (expected 42501)
+RESET
+BEGIN
+psql:bonus/security/Demo.sql:15: ERROR:  new row violates check option for view "v_open_lab_alerts"
+CHECK OPTION SQLSTATE 44000 (expected 44000)
+DETAIL:  Failing row contains (1, Medium, Demo alert: abnormal result for lab test #7. Review required., 2026-01-05 11:27:00, Resolved, null, 6).
+ROLLBACK
