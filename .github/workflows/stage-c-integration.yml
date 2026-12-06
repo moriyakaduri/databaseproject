@@ -1,0 +1,41 @@
+name: Stage C integration
+on:
+  push:
+    paths:
+      - 'DBProject_216217489_326335387/שלב ג/**'
+      - '.github/workflows/stage-c-integration.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: DBProject_216217489_326335387/שלב ג
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare isolated test configuration
+        run: |
+          cp .env.example .env
+          sed -i 's/^POSTGRES_PASSWORD=$/POSTGRES_PASSWORD=stage-c-ci-local-only/;s/^PGADMIN_DEFAULT_PASSWORD=$/PGADMIN_DEFAULT_PASSWORD=stage-c-ci-web-only/' .env
+      - name: Rebuild from both backups, verify, and replay Stage B
+        shell: pwsh
+        run: |
+          ./stage-c.ps1 rebuild
+          ./stage-c.ps1 verify
+          ./stage-c.ps1 replay
+          ./stage-c.ps1 restore-test
+      - name: Compare final fingerprints with submission
+        shell: pwsh
+        run: |
+          ./stage-c.ps1 fingerprint -Machine ci
+          $expected = (Get-Content -LiteralPath 'audit/fingerprint_moriya.txt') -join "`n"
+          $actual = (Get-Content -LiteralPath 'build/fingerprint_ci.txt') -join "`n"
+          if ($actual -cne $expected) { throw 'CI fingerprint differs from the submission.' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage-c-verification
+          path: DBProject_216217489_326335387/שלב ג/build/*.log
