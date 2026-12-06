@@ -36,7 +36,7 @@ jobs:
         shell: pwsh
         run: |
           ./stage-c.ps1 fingerprint -Machine ci
-          $expected = (Get-Content -LiteralPath 'audit/fingerprint_moriya.txt') -join "`n"
+          $expected = (Get-Content -LiteralPath 'audit/fingerprint_noa.txt') -join "`n"
           $actual = (Get-Content -LiteralPath 'build/fingerprint_ci.txt') -join "`n"
           if ($actual -cne $expected) { throw 'CI fingerprint differs from the submission.' }
       - uses: actions/upload-artifact@v4

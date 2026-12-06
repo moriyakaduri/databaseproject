@@ -1,6 +1,6 @@
 # צילומי שלב ג׳
 
-צילומי pgAdmin 4 9.19 הופקו ב־6.12.2026 על PostgreSQL 16.16 מקומי, בפורט 55433. המבטים ושש השאילתות הורצו ב־Query Tool על `hospital_integrated`. ביסוס המספרים וה־SQL המלא מופיעים ב־[דוח הפלטים](../audit/views_output.md) וב־[ViewQueries.sql](../ViewQueries.sql).
+צילומי pgAdmin 4 9.19 הופקו מטעם נועה במחשב שלה ב־6.12.2026 על PostgreSQL 16.16 מקומי, בפורט 55433. המבטים ושש השאילתות הורצו ב־Query Tool על `hospital_integrated`. ביסוס המספרים וה־SQL המלא מופיעים ב־[דוח הפלטים](../audit/views_output.md) וב־[ViewQueries.sql](../ViewQueries.sql).
 
 | רכיב | צילום המבט | שאילתה ראשונה | שאילתה שנייה |
 |---|---|---|---|

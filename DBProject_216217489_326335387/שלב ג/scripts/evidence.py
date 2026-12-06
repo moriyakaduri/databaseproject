@@ -63,7 +63,7 @@ for line in (AUDIT/'source_measurements.log').read_text(encoding='utf-8-sig').sp
         side, item, quantity = row.groups()
         source[side][item] = int(quantity)
 counts = []
-for line in (AUDIT/'fingerprint_moriya.txt').read_text(encoding='utf-8-sig').splitlines():
+for line in (AUDIT/'fingerprint_noa.txt').read_text(encoding='utf-8-sig').splitlines():
     name, quantity, _ = line.split('|')
     counts.append((name, source['public'].get(name,'—'), source['pharmacy'].get(name,'—'), quantity))
 (AUDIT/'counts.md').write_text('# ספירות השחזור והאינטגרציה\n\n' +
