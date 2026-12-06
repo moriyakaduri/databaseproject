@@ -1,5 +1,7 @@
 # שלב ג׳ — אינטגרציה ומבטים
 
+[![Stage C integration](https://github.com/moriyakaduri/databaseproject/actions/workflows/stage-c-integration.yml/badge.svg?branch=main)](https://github.com/moriyakaduri/databaseproject/actions/workflows/stage-c-integration.yml)
+
 **שלב ג = Stage C** · Hospital Laboratory Information System × Hospital Pharmacy Management System  
 **מגישות:** נועה מנוסה (216217489), מוריה כדורי (326335387)  
 **אגף בית המרקחת שהתקבל:** הודיה אריאל ועטרה שחל, DBProject_214803868_325247682  
