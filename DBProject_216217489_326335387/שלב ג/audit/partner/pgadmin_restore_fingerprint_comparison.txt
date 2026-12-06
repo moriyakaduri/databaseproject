@@ -1,0 +1,4 @@
+stage_c_restore_pgadmin (restored with pgAdmin) vs hospital_integrated (rebuilt) on Moriya's computer
+tables: 19
+differences: 0
+RESULT: MATCH - all 19 business tables are identical

@@ -1,0 +1,369 @@
+29.5.3
+ set_config 
+------------
+ 
+(1 row)
+
+ALTER SCHEMA
+ set_config 
+------------
+ 
+(1 row)
+
+Source counts
+     table_name      | rows  
+---------------------+-------
+ pharmacy.dispensing | 20000
+(1 row)
+
+   table_name    | rows 
+-----------------+------
+ pharmacy.doctor |  500
+(1 row)
+
+     table_name      | rows 
+---------------------+------
+ pharmacy.drawn_from |  500
+(1 row)
+
+     table_name     | rows 
+--------------------+------
+ pharmacy.fridgemed |  150
+(1 row)
+
+     table_name      | rows 
+---------------------+------
+ pharmacy.medication |  500
+(1 row)
+
+      table_name       | rows 
+-----------------------+------
+ pharmacy.medwarehouse |  500
+(1 row)
+
+    table_name    | rows 
+------------------+------
+ pharmacy.patient |  500
+(1 row)
+
+      table_name       | rows  
+-----------------------+-------
+ pharmacy.prescription | 20000
+(1 row)
+
+     table_name      | rows 
+---------------------+------
+ pharmacy.regularmed |  200
+(1 row)
+
+     table_name      | rows 
+---------------------+------
+ pharmacy.specialmed |  150
+(1 row)
+
+  table_name   | rows 
+---------------+------
+ pharmacy.ward |   20
+(1 row)
+
+  table_name   | rows 
+---------------+------
+ public.doctor |  500
+(1 row)
+
+   table_name    | rows 
+-----------------+------
+ public.labalert | 3157
+(1 row)
+
+      table_name      | rows 
+----------------------+------
+ public.labtechnician |  500
+(1 row)
+
+   table_name   | rows  
+----------------+-------
+ public.labtest | 30000
+(1 row)
+
+   table_name   | rows 
+----------------+------
+ public.patient | 3000
+(1 row)
+
+    table_name    | rows 
+------------------+------
+ public.testorder | 5000
+(1 row)
+
+    table_name     | rows  
+-------------------+-------
+ public.testresult | 24000
+(1 row)
+
+   table_name    | rows 
+-----------------+------
+ public.testtype |  500
+(1 row)
+
+ patient_national_id_overlap 
+-----------------------------
+                           0
+(1 row)
+
+ patient_demographic_overlap 
+-----------------------------
+                           0
+(1 row)
+
+ doctor_license_overlap 
+------------------------
+                      0
+(1 row)
+
+ doctor_name_overlap 
+---------------------
+                   0
+(1 row)
+
+ licensenum | count 
+------------+-------
+ LIC-13698  |     2
+ LIC-33415  |     2
+(2 rows)
+
+ surplus_emails | repeated_email_values 
+----------------+-----------------------
+            210 |                   142
+(1 row)
+
+ head_number_matches 
+---------------------
+                   0
+(1 row)
+
+ wardid |   wardtype   | floor 
+--------+--------------+-------
+     17 | Laboratories |    -2
+(1 row)
+
+ linked_dispensings | date_anomalies 
+--------------------+----------------
+               9895 |           4998
+(1 row)
+
+ prescriptions_after_reference_date 
+------------------------------------
+                               1675
+(1 row)
+
+ warehouse_rows_referenced 
+---------------------------
+                       298
+(1 row)
+
+ dispensing_rows_unreferenced 
+------------------------------
+                        12150
+(1 row)
+
+ most_prescriptions_per_dispensing 
+-----------------------------------
+                                 5
+(1 row)
+
+ uncategorized | overlaps 
+---------------+----------
+             0 |        0
+(1 row)
+
+BEGIN
+SET
+CREATE SCHEMA
+CREATE TABLE
+CREATE TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+CREATE TABLE
+ALTER TABLE
+UPDATE 0
+INSERT 0 500
+ALTER TABLE
+SELECT 500
+INSERT 0 2
+INSERT 0 500
+ALTER TABLE
+UPDATE 20000
+UPDATE 20000
+ unmapped_patient | unmapped_doctor 
+------------------+-----------------
+                0 |               0
+(1 row)
+
+INSERT 0 1
+ patients_mapped | doctors_mapped 
+-----------------+----------------
+             500 |            500
+(1 row)
+
+INSERT 0 1
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+DROP TABLE
+DROP SCHEMA
+CREATE INDEX
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+CREATE INDEX
+INSERT 0 2
+COMMIT
+BEGIN
+SET
+SELECT 28
+INSERT 0 28
+UPDATE 500
+ALTER TABLE
+CREATE TABLE
+INSERT 0 29
+INSERT 0 29
+CREATE TABLE
+INSERT 0 13
+INSERT 0 1857
+INSERT 0 4177
+INSERT 0 3647
+INSERT 0 725
+INSERT 0 1
+COMMIT
+BEGIN
+UPDATE 1
+UPDATE 1
+UPDATE 1
+UPDATE 1
+UPDATE 1
+UPDATE 1
+UPDATE 1
+UPDATE 1
+UPDATE 1
+UPDATE 1
+UPDATE 1
+UPDATE 1
+UPDATE 1
+UPDATE 1
+UPDATE 1
+UPDATE 1
+UPDATE 1
+UPDATE 1
+UPDATE 1
+UPDATE 1
+UPDATE 1
+UPDATE 1
+UPDATE 1
+UPDATE 1
+UPDATE 1
+UPDATE 1
+UPDATE 1
+UPDATE 1
+UPDATE 1
+UPDATE 1
+UPDATE 1
+UPDATE 1
+UPDATE 1
+UPDATE 1
+UPDATE 1
+UPDATE 1
+UPDATE 1
+UPDATE 1
+UPDATE 1
+UPDATE 1
+UPDATE 1
+UPDATE 1
+UPDATE 1
+UPDATE 1
+UPDATE 1
+UPDATE 1
+UPDATE 1
+UPDATE 1
+COMMIT
+CREATE VIEW
+COMMENT
+CREATE VIEW
+CREATE VIEW
+COMMENT
+CREATE VIEW
+CREATE VIEW
+COMMENT
+Checking restored records, staged-schema cleanup and view coverage
+CREATE TABLE
+INSERT 0 31
+          check_name          | ok 
+------------------------------+----
+ pharmacy schema removed      | t
+ patients                     | t
+ doctors                      | t
+ pharmacy patients            | t
+ pharmacy doctors             | t
+ prescriptions                | t
+ dispensing                   | t
+ drawn_from                   | t
+ fridgemed                    | t
+ specialmed                   | t
+ regularmed                   | t
+ ward                         | t
+ medwarehouse                 | t
+ medication                   | t
+ testtype                     | t
+ labtechnician                | t
+ testorder                    | t
+ labtest                      | t
+ testresult                   | t
+ labalert                     | t
+ ingredient catalog           | t
+ monitoring rules             | t
+ public RxNorm identifiers    | t
+ public LOINC mappings        | t
+ foreign keys                 | t
+ laboratory view              | t
+ pharmacy view                | t
+ monitoring view              | t
+ license conflicts            | t
+ monitoring subject           | t
+ scheduled tests lack results | t
+(31 rows)
+
+ verification 
+--------------
+ PASS
+(1 row)
+
+activeingredient|28|26c40e26d99f1a36292266f9c959a533
+dispensing|20000|db42f1b53089011b942a91d138f55df5
+doctor|1000|6f10c0f14e363ba9bd847c086c29f5a5
+drawn_from|500|7a860ff98f68476873a17b9bce1b43a9
+fridgemed|150|6e6760337dc00f4b48e375842540e463
+labalert|3882|a2ea618061509de48b72a40ac4a89f82
+labtechnician|500|6cf0cafd4301383c3c835757209a62a9
+labtest|34177|b042cf803e7015bb99e9efab8370265c
+medication|500|9fe59f6f6cc2e2a79e159aadebc4427d
+medwarehouse|500|ef5803338ed7644219d7d56b2dc4dc72
+monitoringrule|29|a383a846430f3ff4e471952b43b973b5
+patient|3500|ebac72210a852878e774e1bd9be1176a
+prescription|20000|049989d2f01e2744db4bdbd0b4d655ce
+regularmed|200|9fe1bc698b2fdb119ae599ec0885782d
+specialmed|150|c6717151072a45ea456dc2127b7ba116
+testorder|6857|cd821016cb391f570b382031a123acea
+testresult|27647|831ba025eb4d8abeeb29d41274f898b7
+testtype|500|934fd4b00738f81a322b1cd5e31e6405
+ward|20|3780335d3b4e32490b2852c83f4bba2b

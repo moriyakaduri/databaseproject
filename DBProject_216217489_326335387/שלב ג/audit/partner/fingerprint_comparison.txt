@@ -1,0 +1,5 @@
+Compare-Object (fingerprint_moriya.txt) (audit/fingerprint_noa.txt)
+tables on Moriya's computer: 19
+tables on Noa's computer:    19
+differences: 0
+RESULT: MATCH - all 19 business tables are identical (row count + md5)

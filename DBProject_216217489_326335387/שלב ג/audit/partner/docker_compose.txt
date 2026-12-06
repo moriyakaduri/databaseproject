@@ -1,0 +1,20 @@
+# docker version
+Client 29.5.3 / Server 29.5.3 (linux/amd64)
+
+# docker compose version
+Docker Compose version v5.1.4
+
+# docker compose ps
+NAME                         IMAGE            STATUS                        PORTS
+hospital_stage_c-db-1        postgres:16.16   Up About a minute (healthy)   127.0.0.1:55433->5432/tcp
+hospital_stage_c-pgadmin-1   dpage/pgadmin4   Up 1 second                   127.0.0.1:18081->80/tcp
+
+# docker compose images
+CONTAINER                    REPOSITORY          TAG                 PLATFORM            IMAGE ID            SIZE                CREATED
+hospital_stage_c-db-1        postgres            16.16               linux/amd64         ce8115080264        166MB               12 days ago
+hospital_stage_c-pgadmin-1   dpage/pgadmin4      latest              linux/amd64         c332c5f6dfba        185MB               2 months ago
+
+# databases
+hospital_integrated
+stage_c_lab_baseline
+stage_c_restore_test
