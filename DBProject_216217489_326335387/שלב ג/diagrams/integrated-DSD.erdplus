@@ -1,0 +1,2163 @@
+{
+  "diagramType": 2,
+  "name": "integrated-DSD",
+  "folder": null,
+  "id": "a548753e-9926-5a94-8bdd-f74200d15ef2",
+  "updatedAtTimestamp": 1796515200000,
+  "data": {
+    "nodes": [
+      {
+        "id": "3c16b49e-bdac-5ec8-ac8b-e8626e0f6503",
+        "type": "Table",
+        "position": {
+          "x": 565,
+          "y": 950
+        },
+        "data": {
+          "isConnectable": false,
+          "isSelected": false,
+          "label": "ACTIVEINGREDIENT",
+          "columns": [
+            {
+              "id": "357faa6a-788d-59e6-8bd7-81ac98ed70fa",
+              "name": "ingredientid",
+              "position": 0,
+              "type": "INT",
+              "isPrimaryKey": true,
+              "isUnique": false,
+              "isOptional": false
+            },
+            {
+              "id": "73b386ce-a2cf-54ac-b7dc-ddd620174520",
+              "name": "ingredientname",
+              "position": 1,
+              "type": "VARCHAR(n)",
+              "size": "80",
+              "isPrimaryKey": false,
+              "isUnique": true,
+              "isOptional": false
+            },
+            {
+              "id": "f1554d06-a7b8-5fc5-9294-4d9ec1696b7c",
+              "name": "rxcui",
+              "position": 2,
+              "type": "VARCHAR(n)",
+              "size": "20",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": true
+            },
+            {
+              "id": "66e49ae6-0321-5fb4-8243-1251e350cdc4",
+              "name": "atccode",
+              "position": 3,
+              "type": "VARCHAR(n)",
+              "size": "10",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": true
+            },
+            {
+              "id": "ef4c8167-81cf-5bde-a0f3-83ad5f68609f",
+              "name": "atcclassname",
+              "position": 4,
+              "type": "VARCHAR(n)",
+              "size": "150",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": true
+            },
+            {
+              "id": "2e22f3db-7d6c-5975-bf65-eb15cfd89aee",
+              "name": "datasource",
+              "position": 5,
+              "type": "VARCHAR(n)",
+              "size": "60",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": false
+            },
+            {
+              "id": "f6b0a6b0-3514-5b1a-b015-896644c5229d",
+              "name": "retrievedon",
+              "position": 6,
+              "type": "DATE",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": false
+            }
+          ],
+          "numberOfGroups": 0
+        }
+      },
+      {
+        "id": "78a39eaa-2dd7-5e8b-85be-be777037beff",
+        "type": "Table",
+        "position": {
+          "x": 1005,
+          "y": 1670
+        },
+        "data": {
+          "isConnectable": false,
+          "isSelected": false,
+          "label": "DISPENSING",
+          "columns": [
+            {
+              "id": "b4c7bb91-d6fc-5ae6-b803-93fd69b45335",
+              "name": "dispenseid",
+              "position": 0,
+              "type": "INT",
+              "isPrimaryKey": true,
+              "isUnique": false,
+              "isOptional": false
+            },
+            {
+              "id": "846256fb-e1db-5d55-b274-580850798aa5",
+              "name": "pharmacistname",
+              "position": 1,
+              "type": "VARCHAR(n)",
+              "size": "50",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": false
+            },
+            {
+              "id": "8704e13f-fdca-5196-a1eb-ced5453ca75e",
+              "name": "dispensedate",
+              "position": 2,
+              "type": "DATE",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": false
+            },
+            {
+              "id": "4fb1515f-8d0a-53eb-8bba-60e4e39646a9",
+              "name": "quantitydispensed",
+              "position": 3,
+              "type": "INT",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": false
+            },
+            {
+              "id": "76324578-a52a-5b61-a6dd-10ec6f8017e5",
+              "name": "dispensestatus",
+              "position": 4,
+              "type": "VARCHAR(n)",
+              "size": "20",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": false
+            }
+          ],
+          "numberOfGroups": 0
+        }
+      },
+      {
+        "id": "14cd0fbb-bf52-5587-95dc-8629445580ba",
+        "type": "Table",
+        "position": {
+          "x": 1445,
+          "y": 590
+        },
+        "data": {
+          "isConnectable": false,
+          "isSelected": false,
+          "label": "DOCTOR",
+          "columns": [
+            {
+              "id": "68f25f1a-63bd-5b52-b126-8c5fc38aaddd",
+              "name": "doctorid",
+              "position": 0,
+              "type": "INT",
+              "isPrimaryKey": true,
+              "isUnique": false,
+              "isOptional": false
+            },
+            {
+              "id": "58a10fd5-2c79-5799-85a6-10cdb0eef88b",
+              "name": "licensenumber",
+              "position": 1,
+              "type": "VARCHAR(n)",
+              "size": "20",
+              "isPrimaryKey": false,
+              "isUnique": true,
+              "isOptional": false
+            },
+            {
+              "id": "656a49c1-cfe0-5ffb-9d53-ad5f4da0a6a5",
+              "name": "firstname",
+              "position": 2,
+              "type": "VARCHAR(n)",
+              "size": "50",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": false
+            },
+            {
+              "id": "0efd134c-f417-50cb-845a-6176ac13510c",
+              "name": "lastname",
+              "position": 3,
+              "type": "VARCHAR(n)",
+              "size": "50",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": false
+            },
+            {
+              "id": "727f153e-91a4-5a3b-8696-637eee6d5507",
+              "name": "specialty",
+              "position": 4,
+              "type": "VARCHAR(n)",
+              "size": "60",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": false
+            },
+            {
+              "id": "ebb9127c-fecb-5712-a252-2f0ad52f0989",
+              "name": "phone",
+              "position": 5,
+              "type": "VARCHAR(n)",
+              "size": "15",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": true
+            },
+            {
+              "id": "2a3f7521-9a72-57a5-9b01-b125285bb401",
+              "name": "nationalid",
+              "position": 6,
+              "type": "Custom",
+              "size": "CHARACTER(9)",
+              "isPrimaryKey": false,
+              "isUnique": true,
+              "isOptional": true
+            },
+            {
+              "id": "b2c33564-431c-5fe6-a218-f164880cf27f",
+              "name": "email",
+              "position": 7,
+              "type": "VARCHAR(n)",
+              "size": "100",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": true
+            }
+          ],
+          "numberOfGroups": 0
+        }
+      },
+      {
+        "id": "37cb2a1f-e22c-54ce-b775-79361dc7a1c0",
+        "type": "Table",
+        "position": {
+          "x": 565,
+          "y": 1670
+        },
+        "data": {
+          "isConnectable": false,
+          "isSelected": false,
+          "label": "DRAWN_FROM",
+          "columns": [
+            {
+              "id": "13b6a02b-07ea-5fa5-ab42-d86ebae42a2f",
+              "name": "dispenseid",
+              "position": 0,
+              "type": "INT",
+              "isPrimaryKey": true,
+              "isUnique": false,
+              "isOptional": false,
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "e6d51d8c-56f4-5cb4-bb51-4f99fc1c4b77",
+                "sourceTableId": "78a39eaa-2dd7-5e8b-85be-be777037beff",
+                "columns": [
+                  {
+                    "id": "fk_b4c7bb91-d6fc-5ae6-b803-93fd69b45335",
+                    "name": "dispenseid",
+                    "type": "INT"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "89f7ed7b-59a5-54f3-b3be-18c6732164ad",
+              "name": "inventoryid",
+              "position": 1,
+              "type": "INT",
+              "isPrimaryKey": true,
+              "isUnique": false,
+              "isOptional": false,
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "92b81d73-f182-50c3-ba07-84e274c02be4",
+                "sourceTableId": "4e524e3f-ed79-5903-b6db-5956221edfeb",
+                "columns": [
+                  {
+                    "id": "fk_fa586950-1705-530d-9837-d9956dfdb0ee",
+                    "name": "inventoryid",
+                    "type": "INT"
+                  }
+                ]
+              }
+            }
+          ],
+          "numberOfGroups": 0
+        }
+      },
+      {
+        "id": "9816ffc3-72ec-5014-98f2-a5eb26982e4e",
+        "type": "Table",
+        "position": {
+          "x": 565,
+          "y": 1310
+        },
+        "data": {
+          "isConnectable": false,
+          "isSelected": false,
+          "label": "FRIDGEMED",
+          "columns": [
+            {
+              "id": "1c1dba02-5e1e-5035-9e27-4254d6f00182",
+              "name": "medicationcode",
+              "position": 0,
+              "type": "INT",
+              "isPrimaryKey": true,
+              "isUnique": false,
+              "isOptional": false,
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "98be8af5-9033-53c2-98d8-22bcb6354962",
+                "sourceTableId": "dccbdb59-40ea-57d2-b655-e4a9da6e2e79",
+                "columns": [
+                  {
+                    "id": "fk_71302813-6f18-5059-a01d-ae2d2c4cbf93",
+                    "name": "medicationcode",
+                    "type": "INT"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "47e1df52-0b82-5826-b91a-c5e700f34614",
+              "name": "temprange",
+              "position": 1,
+              "type": "VARCHAR(n)",
+              "size": "20",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": false
+            },
+            {
+              "id": "0d5ac4e5-cd6f-558a-bc0b-c502091c7e01",
+              "name": "fridgeid",
+              "position": 2,
+              "type": "VARCHAR(n)",
+              "size": "20",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": false
+            }
+          ],
+          "numberOfGroups": 0
+        }
+      },
+      {
+        "id": "93b871eb-8897-5beb-a2ce-3598d105be59",
+        "type": "Table",
+        "position": {
+          "x": 1445,
+          "y": 230
+        },
+        "data": {
+          "isConnectable": false,
+          "isSelected": false,
+          "label": "LABALERT",
+          "columns": [
+            {
+              "id": "8e9a3005-0785-5253-9834-a8b95e6df05e",
+              "name": "alertid",
+              "position": 0,
+              "type": "INT",
+              "isPrimaryKey": true,
+              "isUnique": false,
+              "isOptional": false
+            },
+            {
+              "id": "567d663a-e0e3-536b-8007-c1863d673a92",
+              "name": "severity",
+              "position": 1,
+              "type": "VARCHAR(n)",
+              "size": "20",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": false
+            },
+            {
+              "id": "e8f79825-625d-5ec5-baba-1a77c6195a55",
+              "name": "message",
+              "position": 2,
+              "type": "Custom",
+              "size": "TEXT",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": false
+            },
+            {
+              "id": "33d722c2-9beb-59de-b40b-fffd328eaa49",
+              "name": "createdat",
+              "position": 3,
+              "type": "Custom",
+              "size": "TIMESTAMP WITHOUT TIME ZONE",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": false
+            },
+            {
+              "id": "46aedece-bbc5-5ac6-b8d8-4bc86334fd62",
+              "name": "status",
+              "position": 4,
+              "type": "VARCHAR(n)",
+              "size": "30",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": false
+            },
+            {
+              "id": "a75e2099-3c6b-53ec-ba84-4703a391f70d",
+              "name": "acknowledgedat",
+              "position": 5,
+              "type": "Custom",
+              "size": "TIMESTAMP WITHOUT TIME ZONE",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": true
+            },
+            {
+              "id": "481678ed-7b49-5357-949f-ca628a558f4a",
+              "name": "resultid",
+              "position": 6,
+              "type": "INT",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": false,
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "48066134-631a-5257-a42e-7b986e54a8ba",
+                "sourceTableId": "0a8da550-9b73-5877-a26e-28987222accf",
+                "columns": [
+                  {
+                    "id": "fk_3dadb593-290d-5d32-877f-d4f2f851b8eb",
+                    "name": "resultid",
+                    "type": "INT"
+                  }
+                ]
+              }
+            }
+          ],
+          "numberOfGroups": 0
+        }
+      },
+      {
+        "id": "101844c5-283f-5696-b7ba-9f91564682bc",
+        "type": "Table",
+        "position": {
+          "x": 125,
+          "y": 230
+        },
+        "data": {
+          "isConnectable": false,
+          "isSelected": false,
+          "label": "LABTECHNICIAN",
+          "columns": [
+            {
+              "id": "1816662f-b168-53f0-91e3-14bcf50767aa",
+              "name": "technicianid",
+              "position": 0,
+              "type": "INT",
+              "isPrimaryKey": true,
+              "isUnique": false,
+              "isOptional": false
+            },
+            {
+              "id": "85ea571f-86f0-570a-9be2-3fa26948823c",
+              "name": "firstname",
+              "position": 1,
+              "type": "VARCHAR(n)",
+              "size": "50",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": false
+            },
+            {
+              "id": "7dd06709-8f1a-5bd5-92f1-113b33c81c7f",
+              "name": "lastname",
+              "position": 2,
+              "type": "VARCHAR(n)",
+              "size": "50",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": false
+            },
+            {
+              "id": "fcfe5282-7192-57bd-82d7-7a2c143d7d10",
+              "name": "certificationnumber",
+              "position": 3,
+              "type": "VARCHAR(n)",
+              "size": "30",
+              "isPrimaryKey": false,
+              "isUnique": true,
+              "isOptional": false
+            },
+            {
+              "id": "0410b1cb-b68b-5a8a-bfb6-3d58e0cdf867",
+              "name": "certificationexpireson",
+              "position": 4,
+              "type": "DATE",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": false
+            },
+            {
+              "id": "7d386452-5131-586a-99aa-4ceaab8f09cf",
+              "name": "phone",
+              "position": 5,
+              "type": "VARCHAR(n)",
+              "size": "15",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": true
+            }
+          ],
+          "numberOfGroups": 0
+        }
+      },
+      {
+        "id": "a5b3c03f-142a-5ea9-8022-0b7348c63c42",
+        "type": "Table",
+        "position": {
+          "x": 565,
+          "y": 230
+        },
+        "data": {
+          "isConnectable": false,
+          "isSelected": false,
+          "label": "LABTEST",
+          "columns": [
+            {
+              "id": "2ee561be-238e-5ff6-b853-1d7134df4347",
+              "name": "labtestid",
+              "position": 0,
+              "type": "INT",
+              "isPrimaryKey": true,
+              "isUnique": false,
+              "isOptional": false
+            },
+            {
+              "id": "cd3b5be9-4b53-5252-a7a7-bad07155e1a5",
+              "name": "status",
+              "position": 1,
+              "type": "VARCHAR(n)",
+              "size": "30",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": false
+            },
+            {
+              "id": "c08ba63b-0512-51ea-8482-cc74209d6e55",
+              "name": "performedlocation",
+              "position": 2,
+              "type": "VARCHAR(n)",
+              "size": "100",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": true
+            },
+            {
+              "id": "ebcbeb31-d2bb-56f3-b3de-e9d86f52e262",
+              "name": "scheduledat",
+              "position": 3,
+              "type": "Custom",
+              "size": "TIMESTAMP WITHOUT TIME ZONE",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": true
+            },
+            {
+              "id": "520cf9d4-0750-509a-80c2-654ea3dc7f14",
+              "name": "startedat",
+              "position": 4,
+              "type": "Custom",
+              "size": "TIMESTAMP WITHOUT TIME ZONE",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": true
+            },
+            {
+              "id": "a997d919-f96a-558a-93eb-77bc2e1b7296",
+              "name": "completedat",
+              "position": 5,
+              "type": "Custom",
+              "size": "TIMESTAMP WITHOUT TIME ZONE",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": true
+            },
+            {
+              "id": "0886292f-2546-5b0a-8e03-e684abdc4232",
+              "name": "orderid",
+              "position": 6,
+              "type": "INT",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": false,
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "282681ae-86f0-5fa6-9c37-2cc7c017cca6",
+                "sourceTableId": "c7be2326-e2d1-5ad9-b57c-39c7bbbec6c6",
+                "columns": [
+                  {
+                    "id": "fk_a28aed03-fb6c-5207-a0f4-5ab42324c9fd",
+                    "name": "orderid",
+                    "type": "INT"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "99a879b6-96c1-58d8-8ae4-f1c99af230cf",
+              "name": "testtypeid",
+              "position": 7,
+              "type": "INT",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": false,
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "ee7695b4-6dc2-50dc-9b7f-a243853dd180",
+                "sourceTableId": "d9778ca8-0dc0-511a-9790-d437f8f06af8",
+                "columns": [
+                  {
+                    "id": "fk_546676b2-9082-5248-b9bf-7d01c2e156a7",
+                    "name": "testtypeid",
+                    "type": "INT"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "6ec0412d-b280-5a85-8708-0cdf53276808",
+              "name": "technicianid",
+              "position": 8,
+              "type": "INT",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": true,
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "a4f1bec9-9d10-55bc-8626-259515472fb8",
+                "sourceTableId": "101844c5-283f-5696-b7ba-9f91564682bc",
+                "columns": [
+                  {
+                    "id": "fk_1816662f-b168-53f0-91e3-14bcf50767aa",
+                    "name": "technicianid",
+                    "type": "INT"
+                  }
+                ]
+              }
+            }
+          ],
+          "numberOfGroups": 0
+        }
+      },
+      {
+        "id": "dccbdb59-40ea-57d2-b655-e4a9da6e2e79",
+        "type": "Table",
+        "position": {
+          "x": 1005,
+          "y": 1310
+        },
+        "data": {
+          "isConnectable": false,
+          "isSelected": false,
+          "label": "MEDICATION",
+          "columns": [
+            {
+              "id": "71302813-6f18-5059-a01d-ae2d2c4cbf93",
+              "name": "medicationcode",
+              "position": 0,
+              "type": "INT",
+              "isPrimaryKey": true,
+              "isUnique": false,
+              "isOptional": false
+            },
+            {
+              "id": "ae354d5f-e35e-546e-88b0-8188ddee1270",
+              "name": "medname",
+              "position": 1,
+              "type": "VARCHAR(n)",
+              "size": "50",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": false
+            },
+            {
+              "id": "21b7db6c-9256-5288-8860-287657bd488d",
+              "name": "dosage",
+              "position": 2,
+              "type": "VARCHAR(n)",
+              "size": "50",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": false
+            },
+            {
+              "id": "1d5cdd04-da28-55e1-80fc-94871b722458",
+              "name": "form",
+              "position": 3,
+              "type": "VARCHAR(n)",
+              "size": "50",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": false
+            },
+            {
+              "id": "135f5fe4-11ca-5dbd-bdad-22f33902dd28",
+              "name": "storagelocation",
+              "position": 4,
+              "type": "VARCHAR(n)",
+              "size": "50",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": false
+            },
+            {
+              "id": "e759ec10-98f4-59e3-9b87-86eda99ac3cf",
+              "name": "inventoryid",
+              "position": 5,
+              "type": "INT",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": false,
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "cad88829-e42a-5c80-a80c-050847ea479a",
+                "sourceTableId": "4e524e3f-ed79-5903-b6db-5956221edfeb",
+                "columns": [
+                  {
+                    "id": "fk_fa586950-1705-530d-9837-d9956dfdb0ee",
+                    "name": "inventoryid",
+                    "type": "INT"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "bbae03d9-7646-585c-a594-3e6b1043880d",
+              "name": "ingredientid",
+              "position": 6,
+              "type": "INT",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": false,
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "784fe50c-844f-5b97-9a26-e7901cf79644",
+                "sourceTableId": "3c16b49e-bdac-5ec8-ac8b-e8626e0f6503",
+                "columns": [
+                  {
+                    "id": "fk_357faa6a-788d-59e6-8bd7-81ac98ed70fa",
+                    "name": "ingredientid",
+                    "type": "INT"
+                  }
+                ]
+              }
+            }
+          ],
+          "numberOfGroups": 0
+        }
+      },
+      {
+        "id": "4e524e3f-ed79-5903-b6db-5956221edfeb",
+        "type": "Table",
+        "position": {
+          "x": 125,
+          "y": 1670
+        },
+        "data": {
+          "isConnectable": false,
+          "isSelected": false,
+          "label": "MEDWAREHOUSE",
+          "columns": [
+            {
+              "id": "fa586950-1705-530d-9837-d9956dfdb0ee",
+              "name": "inventoryid",
+              "position": 0,
+              "type": "INT",
+              "isPrimaryKey": true,
+              "isUnique": false,
+              "isOptional": false
+            },
+            {
+              "id": "3d200cff-2f6f-53b1-9ba2-246adda5d7b9",
+              "name": "quantityinstock",
+              "position": 1,
+              "type": "INT",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": false
+            },
+            {
+              "id": "cab2cb12-7f4e-5708-b02b-763028c2d662",
+              "name": "minimumthreshold",
+              "position": 2,
+              "type": "INT",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": false
+            },
+            {
+              "id": "75fbbef0-5cd3-57d6-86c8-b6ee1d6b17cc",
+              "name": "batchnumber",
+              "position": 3,
+              "type": "VARCHAR(n)",
+              "size": "50",
+              "isPrimaryKey": false,
+              "isUnique": true,
+              "isOptional": false
+            },
+            {
+              "id": "91a6424f-44d2-51f7-8922-f0725208dcf0",
+              "name": "expirationdate",
+              "position": 4,
+              "type": "DATE",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": false
+            }
+          ],
+          "numberOfGroups": 0
+        }
+      },
+      {
+        "id": "1eee489a-b20f-55bf-8dcd-de37fb0237e9",
+        "type": "Table",
+        "position": {
+          "x": 125,
+          "y": 950
+        },
+        "data": {
+          "isConnectable": false,
+          "isSelected": false,
+          "label": "MONITORINGRULE",
+          "columns": [
+            {
+              "id": "47986b38-49f8-55ac-800a-6e88f21060c0",
+              "name": "ingredientid",
+              "position": 0,
+              "type": "INT",
+              "isPrimaryKey": true,
+              "isUnique": false,
+              "isOptional": false,
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "e624d19b-a5fc-5c89-b53b-fadde09e3906",
+                "sourceTableId": "3c16b49e-bdac-5ec8-ac8b-e8626e0f6503",
+                "columns": [
+                  {
+                    "id": "fk_357faa6a-788d-59e6-8bd7-81ac98ed70fa",
+                    "name": "ingredientid",
+                    "type": "INT"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "135d1922-3ea5-5bb8-bb47-9168d479dab6",
+              "name": "testtypeid",
+              "position": 1,
+              "type": "INT",
+              "isPrimaryKey": true,
+              "isUnique": false,
+              "isOptional": false,
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "0d51a01c-d440-545c-89ce-60f4386262df",
+                "sourceTableId": "d9778ca8-0dc0-511a-9790-d437f8f06af8",
+                "columns": [
+                  {
+                    "id": "fk_546676b2-9082-5248-b9bf-7d01c2e156a7",
+                    "name": "testtypeid",
+                    "type": "INT"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "1a9ca3bf-ae30-543d-9d8e-37447303b022",
+              "name": "maxdaysafterprescription",
+              "position": 2,
+              "type": "INT",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": false
+            },
+            {
+              "id": "935dabe9-c163-54c3-8d49-537b38879628",
+              "name": "rationale",
+              "position": 3,
+              "type": "VARCHAR(n)",
+              "size": "250",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": false
+            },
+            {
+              "id": "730f6348-cd8b-5f93-9c62-6160cd0a3ed2",
+              "name": "evidenceurl",
+              "position": 4,
+              "type": "VARCHAR(n)",
+              "size": "300",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": true
+            }
+          ],
+          "numberOfGroups": 0
+        }
+      },
+      {
+        "id": "b34369c9-1797-5103-8b30-cc3842a7e8a3",
+        "type": "Table",
+        "position": {
+          "x": 1005,
+          "y": 590
+        },
+        "data": {
+          "isConnectable": false,
+          "isSelected": false,
+          "label": "PATIENT",
+          "columns": [
+            {
+              "id": "9e11404f-0784-5064-a378-870956493d86",
+              "name": "patientid",
+              "position": 0,
+              "type": "INT",
+              "isPrimaryKey": true,
+              "isUnique": false,
+              "isOptional": false
+            },
+            {
+              "id": "43301458-829c-545b-9e89-408fa8b03aaa",
+              "name": "idnumber",
+              "position": 1,
+              "type": "VARCHAR(n)",
+              "size": "9",
+              "isPrimaryKey": false,
+              "isUnique": true,
+              "isOptional": false
+            },
+            {
+              "id": "9bd25aa0-03d4-57e4-8992-b110e5c929e3",
+              "name": "firstname",
+              "position": 2,
+              "type": "VARCHAR(n)",
+              "size": "50",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": false
+            },
+            {
+              "id": "7e2c8c81-1fb3-582a-8321-296a9621ae9b",
+              "name": "lastname",
+              "position": 3,
+              "type": "VARCHAR(n)",
+              "size": "50",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": false
+            },
+            {
+              "id": "ffd279e8-ab70-58db-af9c-7d7a438234ee",
+              "name": "dateofbirth",
+              "position": 4,
+              "type": "DATE",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": false
+            },
+            {
+              "id": "be03b579-564c-5825-96ec-a12f4ecb3d80",
+              "name": "gender",
+              "position": 5,
+              "type": "VARCHAR(n)",
+              "size": "10",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": true
+            },
+            {
+              "id": "e6505ded-a63e-5869-877c-3c3f6c57a4c0",
+              "name": "phone",
+              "position": 6,
+              "type": "VARCHAR(n)",
+              "size": "15",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": true
+            },
+            {
+              "id": "0b73453e-9800-519b-9f6b-d58fd253def1",
+              "name": "address",
+              "position": 7,
+              "type": "VARCHAR(n)",
+              "size": "150",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": true
+            },
+            {
+              "id": "7fd521bf-36ec-5225-92b4-0eaf5c3c8d3a",
+              "name": "wardid",
+              "position": 8,
+              "type": "INT",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": true,
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "7b209277-7be7-520e-9529-8ef871b7e99e",
+                "sourceTableId": "383777f3-6bd7-50a6-b5cb-7287f79cf1c1",
+                "columns": [
+                  {
+                    "id": "fk_b40498f0-25ad-5a16-8498-1a3eb0ca8d53",
+                    "name": "wardid",
+                    "type": "INT"
+                  }
+                ]
+              }
+            }
+          ],
+          "numberOfGroups": 0
+        }
+      },
+      {
+        "id": "31cd83b3-b3b1-542d-b88d-d80427980ef1",
+        "type": "Table",
+        "position": {
+          "x": 1005,
+          "y": 950
+        },
+        "data": {
+          "isConnectable": false,
+          "isSelected": false,
+          "label": "PRESCRIPTION",
+          "columns": [
+            {
+              "id": "583affe8-02c0-5d8d-a485-2b8dda5b8fec",
+              "name": "prescriptioncode",
+              "position": 0,
+              "type": "INT",
+              "isPrimaryKey": true,
+              "isUnique": false,
+              "isOptional": false
+            },
+            {
+              "id": "e800fcad-2e90-5f3e-91d9-7dd1104c4260",
+              "name": "dateissued",
+              "position": 1,
+              "type": "DATE",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": false
+            },
+            {
+              "id": "82778dc6-1c60-5962-96f1-05f916c282da",
+              "name": "doseinstructions",
+              "position": 2,
+              "type": "VARCHAR(n)",
+              "size": "255",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": false
+            },
+            {
+              "id": "8c339dd5-b559-51be-8ee8-d91763c995a2",
+              "name": "quantityrequested",
+              "position": 3,
+              "type": "INT",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": false
+            },
+            {
+              "id": "6ed68b91-f169-5910-b2cf-dad6ae0ecb8c",
+              "name": "urgencystatus",
+              "position": 4,
+              "type": "VARCHAR(n)",
+              "size": "20",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": false
+            },
+            {
+              "id": "70c7546f-d7d4-52ae-aa88-6809426e0f05",
+              "name": "status",
+              "position": 5,
+              "type": "VARCHAR(n)",
+              "size": "20",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": false
+            },
+            {
+              "id": "99b569a9-aac6-5582-bccb-fb4c00dbe37b",
+              "name": "dispenseid",
+              "position": 6,
+              "type": "INT",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": true,
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "b1203f59-5be3-5c1b-830f-f35c868311d7",
+                "sourceTableId": "78a39eaa-2dd7-5e8b-85be-be777037beff",
+                "columns": [
+                  {
+                    "id": "fk_b4c7bb91-d6fc-5ae6-b803-93fd69b45335",
+                    "name": "dispenseid",
+                    "type": "INT"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "2a378a97-7957-5b27-b385-dc13dec3b3a1",
+              "name": "medicationcode",
+              "position": 7,
+              "type": "INT",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": false,
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "e34f6e63-2800-5ffb-9098-622dca92323e",
+                "sourceTableId": "dccbdb59-40ea-57d2-b655-e4a9da6e2e79",
+                "columns": [
+                  {
+                    "id": "fk_71302813-6f18-5059-a01d-ae2d2c4cbf93",
+                    "name": "medicationcode",
+                    "type": "INT"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "cc3f5379-8eee-5cfd-bede-bfd9a021a0ac",
+              "name": "patientid",
+              "position": 8,
+              "type": "INT",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": false,
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "63d0b1d2-5d27-570b-9f21-1cc240fd5593",
+                "sourceTableId": "b34369c9-1797-5103-8b30-cc3842a7e8a3",
+                "columns": [
+                  {
+                    "id": "fk_9e11404f-0784-5064-a378-870956493d86",
+                    "name": "patientid",
+                    "type": "INT"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "fbbe34b0-af3f-57ef-a112-ab8251f67330",
+              "name": "doctorid",
+              "position": 9,
+              "type": "INT",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": false,
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "cae4bd39-de20-5214-91e4-7f72fca6af8b",
+                "sourceTableId": "14cd0fbb-bf52-5587-95dc-8629445580ba",
+                "columns": [
+                  {
+                    "id": "fk_68f25f1a-63bd-5b52-b126-8c5fc38aaddd",
+                    "name": "doctorid",
+                    "type": "INT"
+                  }
+                ]
+              }
+            }
+          ],
+          "numberOfGroups": 0
+        }
+      },
+      {
+        "id": "b8c72e3f-556b-5a05-988e-8906d735702e",
+        "type": "Table",
+        "position": {
+          "x": 125,
+          "y": 1310
+        },
+        "data": {
+          "isConnectable": false,
+          "isSelected": false,
+          "label": "REGULARMED",
+          "columns": [
+            {
+              "id": "2e30f49a-d471-5241-bead-8ab12404d5c2",
+              "name": "medicationcode",
+              "position": 0,
+              "type": "INT",
+              "isPrimaryKey": true,
+              "isUnique": false,
+              "isOptional": false,
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "027463f4-2f93-5671-b731-c3927e24eddf",
+                "sourceTableId": "dccbdb59-40ea-57d2-b655-e4a9da6e2e79",
+                "columns": [
+                  {
+                    "id": "fk_71302813-6f18-5059-a01d-ae2d2c4cbf93",
+                    "name": "medicationcode",
+                    "type": "INT"
+                  }
+                ]
+              }
+            }
+          ],
+          "numberOfGroups": 0
+        }
+      },
+      {
+        "id": "6fdcfb39-01f9-5550-87f0-e2e66e39cc26",
+        "type": "Table",
+        "position": {
+          "x": 1445,
+          "y": 1310
+        },
+        "data": {
+          "isConnectable": false,
+          "isSelected": false,
+          "label": "SPECIALMED",
+          "columns": [
+            {
+              "id": "2d2b6fea-3fea-53f0-8952-93b8ffcb2144",
+              "name": "medicationcode",
+              "position": 0,
+              "type": "INT",
+              "isPrimaryKey": true,
+              "isUnique": false,
+              "isOptional": false,
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "bb4a47af-4ec1-57a2-a029-f64c4ade9326",
+                "sourceTableId": "dccbdb59-40ea-57d2-b655-e4a9da6e2e79",
+                "columns": [
+                  {
+                    "id": "fk_71302813-6f18-5059-a01d-ae2d2c4cbf93",
+                    "name": "medicationcode",
+                    "type": "INT"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "d5d0829f-0ada-5907-968e-2bfa36853349",
+              "name": "safecode",
+              "position": 1,
+              "type": "VARCHAR(n)",
+              "size": "50",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": false
+            }
+          ],
+          "numberOfGroups": 0
+        }
+      },
+      {
+        "id": "c7be2326-e2d1-5ad9-b57c-39c7bbbec6c6",
+        "type": "Table",
+        "position": {
+          "x": 565,
+          "y": 590
+        },
+        "data": {
+          "isConnectable": false,
+          "isSelected": false,
+          "label": "TESTORDER",
+          "columns": [
+            {
+              "id": "a28aed03-fb6c-5207-a0f4-5ab42324c9fd",
+              "name": "orderid",
+              "position": 0,
+              "type": "INT",
+              "isPrimaryKey": true,
+              "isUnique": false,
+              "isOptional": false
+            },
+            {
+              "id": "bc05b784-e342-5419-b46e-54658bef3e37",
+              "name": "orderedat",
+              "position": 1,
+              "type": "Custom",
+              "size": "TIMESTAMP WITHOUT TIME ZONE",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": false
+            },
+            {
+              "id": "ad2dc32b-c4fa-5075-bc40-0fdaea1f83b8",
+              "name": "priority",
+              "position": 2,
+              "type": "VARCHAR(n)",
+              "size": "20",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": false
+            },
+            {
+              "id": "41682b7f-2c1e-583a-8b09-08ab43c6f75b",
+              "name": "notes",
+              "position": 3,
+              "type": "Custom",
+              "size": "TEXT",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": true
+            },
+            {
+              "id": "4d36ac6b-e833-5571-9347-43c0165e9e38",
+              "name": "patientid",
+              "position": 4,
+              "type": "INT",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": false,
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "85a43d94-c9c2-5766-8008-bf4f56829e29",
+                "sourceTableId": "b34369c9-1797-5103-8b30-cc3842a7e8a3",
+                "columns": [
+                  {
+                    "id": "fk_9e11404f-0784-5064-a378-870956493d86",
+                    "name": "patientid",
+                    "type": "INT"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "11731d23-d8be-5995-a9e1-257f12124d68",
+              "name": "doctorid",
+              "position": 5,
+              "type": "INT",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": false,
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "b5078d58-1e59-5fca-8bd5-f18d4c7a08fe",
+                "sourceTableId": "14cd0fbb-bf52-5587-95dc-8629445580ba",
+                "columns": [
+                  {
+                    "id": "fk_68f25f1a-63bd-5b52-b126-8c5fc38aaddd",
+                    "name": "doctorid",
+                    "type": "INT"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "a2e430a4-f995-568b-8485-a793de10a38c",
+              "name": "prescriptioncode",
+              "position": 6,
+              "type": "INT",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": true,
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "062a12db-9c9c-5ea0-8a12-fa89992c028c",
+                "sourceTableId": "31cd83b3-b3b1-542d-b88d-d80427980ef1",
+                "columns": [
+                  {
+                    "id": "fk_583affe8-02c0-5d8d-a485-2b8dda5b8fec",
+                    "name": "prescriptioncode",
+                    "type": "INT"
+                  }
+                ]
+              }
+            }
+          ],
+          "numberOfGroups": 0
+        }
+      },
+      {
+        "id": "0a8da550-9b73-5877-a26e-28987222accf",
+        "type": "Table",
+        "position": {
+          "x": 1005,
+          "y": 230
+        },
+        "data": {
+          "isConnectable": false,
+          "isSelected": false,
+          "label": "TESTRESULT",
+          "columns": [
+            {
+              "id": "3dadb593-290d-5d32-877f-d4f2f851b8eb",
+              "name": "resultid",
+              "position": 0,
+              "type": "INT",
+              "isPrimaryKey": true,
+              "isUnique": false,
+              "isOptional": false
+            },
+            {
+              "id": "1859f9ab-48d2-5546-819a-432d4706d1aa",
+              "name": "numericvalue",
+              "position": 1,
+              "type": "Custom",
+              "size": "NUMERIC(12,3)",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": true
+            },
+            {
+              "id": "783ebbf7-3272-50e0-ba5e-78f074abbf0b",
+              "name": "textvalue",
+              "position": 2,
+              "type": "Custom",
+              "size": "TEXT",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": true
+            },
+            {
+              "id": "3b1aaff3-8501-5393-9520-c19f4bdff8f6",
+              "name": "unit",
+              "position": 3,
+              "type": "VARCHAR(n)",
+              "size": "30",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": true
+            },
+            {
+              "id": "42997a32-0746-5c67-af65-ed08a2418e71",
+              "name": "resultedat",
+              "position": 4,
+              "type": "Custom",
+              "size": "TIMESTAMP WITHOUT TIME ZONE",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": false
+            },
+            {
+              "id": "dea1bc20-e68f-5f44-828f-0de1c010b305",
+              "name": "isabnormal",
+              "position": 5,
+              "type": "Custom",
+              "size": "BOOLEAN",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": false
+            },
+            {
+              "id": "22fa5097-c7ea-50a4-9eb2-5698f8fcc2d6",
+              "name": "labtestid",
+              "position": 6,
+              "type": "INT",
+              "isPrimaryKey": false,
+              "isUnique": true,
+              "isOptional": false,
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "c12cb35a-8683-54f6-a825-ef8fca5b1c3d",
+                "sourceTableId": "a5b3c03f-142a-5ea9-8022-0b7348c63c42",
+                "columns": [
+                  {
+                    "id": "fk_2ee561be-238e-5ff6-b853-1d7134df4347",
+                    "name": "labtestid",
+                    "type": "INT"
+                  }
+                ]
+              }
+            }
+          ],
+          "numberOfGroups": 0
+        }
+      },
+      {
+        "id": "d9778ca8-0dc0-511a-9790-d437f8f06af8",
+        "type": "Table",
+        "position": {
+          "x": 125,
+          "y": 590
+        },
+        "data": {
+          "isConnectable": false,
+          "isSelected": false,
+          "label": "TESTTYPE",
+          "columns": [
+            {
+              "id": "546676b2-9082-5248-b9bf-7d01c2e156a7",
+              "name": "testtypeid",
+              "position": 0,
+              "type": "INT",
+              "isPrimaryKey": true,
+              "isUnique": false,
+              "isOptional": false
+            },
+            {
+              "id": "e6f12d9d-f5d1-51f7-9436-5fa9eac3e0f7",
+              "name": "testcode",
+              "position": 1,
+              "type": "VARCHAR(n)",
+              "size": "30",
+              "isPrimaryKey": false,
+              "isUnique": true,
+              "isOptional": false
+            },
+            {
+              "id": "04d4a5a8-6297-5a27-99c6-316aa23fbe72",
+              "name": "testname",
+              "position": 2,
+              "type": "VARCHAR(n)",
+              "size": "100",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": false
+            },
+            {
+              "id": "f9314005-c309-51c0-981f-88fa5523558d",
+              "name": "category",
+              "position": 3,
+              "type": "VARCHAR(n)",
+              "size": "60",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": true
+            },
+            {
+              "id": "dcbfe044-da45-51f2-baf8-5788ab690409",
+              "name": "defaultunit",
+              "position": 4,
+              "type": "VARCHAR(n)",
+              "size": "30",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": true
+            },
+            {
+              "id": "592fb440-6219-5229-8a1e-18b35de033f8",
+              "name": "loinccode",
+              "position": 5,
+              "type": "VARCHAR(n)",
+              "size": "10",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": true
+            }
+          ],
+          "numberOfGroups": 0
+        }
+      },
+      {
+        "id": "383777f3-6bd7-50a6-b5cb-7287f79cf1c1",
+        "type": "Table",
+        "position": {
+          "x": 1445,
+          "y": 950
+        },
+        "data": {
+          "isConnectable": false,
+          "isSelected": false,
+          "label": "WARD",
+          "columns": [
+            {
+              "id": "b40498f0-25ad-5a16-8498-1a3eb0ca8d53",
+              "name": "wardid",
+              "position": 0,
+              "type": "INT",
+              "isPrimaryKey": true,
+              "isUnique": false,
+              "isOptional": false
+            },
+            {
+              "id": "e42604d7-7d3e-57ad-95bc-e201971a4189",
+              "name": "floor",
+              "position": 1,
+              "type": "INT",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": false
+            },
+            {
+              "id": "a5aa58b8-e0bb-5173-9772-9a97df8af85c",
+              "name": "wardtype",
+              "position": 2,
+              "type": "VARCHAR(n)",
+              "size": "50",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": false
+            },
+            {
+              "id": "1b67a3fe-1332-5130-9bc9-212129523d25",
+              "name": "capacity",
+              "position": 3,
+              "type": "INT",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": false
+            },
+            {
+              "id": "4c03a00a-5b1f-51ab-b07b-25473aab0721",
+              "name": "headnumid",
+              "position": 4,
+              "type": "Custom",
+              "size": "CHARACTER(9)",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": false
+            },
+            {
+              "id": "d1f4c4b3-4da8-5404-a476-52a84f2a34cf",
+              "name": "phone",
+              "position": 5,
+              "type": "VARCHAR(n)",
+              "size": "15",
+              "isPrimaryKey": false,
+              "isUnique": false,
+              "isOptional": false
+            }
+          ],
+          "numberOfGroups": 0
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "78a39eaa-2dd7-5e8b-85be-be777037beff->37cb2a1f-e22c-54ce-b775-79361dc7a1c0_e6d51d8c-56f4-5cb4-bb51-4f99fc1c4b77",
+        "type": "Relational",
+        "source": "78a39eaa-2dd7-5e8b-85be-be777037beff",
+        "target": "37cb2a1f-e22c-54ce-b775-79361dc7a1c0",
+        "targetHandle": "foreign-key-handle-e6d51d8c-56f4-5cb4-bb51-4f99fc1c4b77",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "e6d51d8c-56f4-5cb4-bb51-4f99fc1c4b77",
+            "sourceTableId": "78a39eaa-2dd7-5e8b-85be-be777037beff",
+            "columns": [
+              {
+                "id": "fk_b4c7bb91-d6fc-5ae6-b803-93fd69b45335",
+                "name": "dispenseid",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "4e524e3f-ed79-5903-b6db-5956221edfeb->37cb2a1f-e22c-54ce-b775-79361dc7a1c0_92b81d73-f182-50c3-ba07-84e274c02be4",
+        "type": "Relational",
+        "source": "4e524e3f-ed79-5903-b6db-5956221edfeb",
+        "target": "37cb2a1f-e22c-54ce-b775-79361dc7a1c0",
+        "targetHandle": "foreign-key-handle-92b81d73-f182-50c3-ba07-84e274c02be4",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "92b81d73-f182-50c3-ba07-84e274c02be4",
+            "sourceTableId": "4e524e3f-ed79-5903-b6db-5956221edfeb",
+            "columns": [
+              {
+                "id": "fk_fa586950-1705-530d-9837-d9956dfdb0ee",
+                "name": "inventoryid",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "dccbdb59-40ea-57d2-b655-e4a9da6e2e79->9816ffc3-72ec-5014-98f2-a5eb26982e4e_98be8af5-9033-53c2-98d8-22bcb6354962",
+        "type": "Relational",
+        "source": "dccbdb59-40ea-57d2-b655-e4a9da6e2e79",
+        "target": "9816ffc3-72ec-5014-98f2-a5eb26982e4e",
+        "targetHandle": "foreign-key-handle-98be8af5-9033-53c2-98d8-22bcb6354962",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "98be8af5-9033-53c2-98d8-22bcb6354962",
+            "sourceTableId": "dccbdb59-40ea-57d2-b655-e4a9da6e2e79",
+            "columns": [
+              {
+                "id": "fk_71302813-6f18-5059-a01d-ae2d2c4cbf93",
+                "name": "medicationcode",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "0a8da550-9b73-5877-a26e-28987222accf->93b871eb-8897-5beb-a2ce-3598d105be59_48066134-631a-5257-a42e-7b986e54a8ba",
+        "type": "Relational",
+        "source": "0a8da550-9b73-5877-a26e-28987222accf",
+        "target": "93b871eb-8897-5beb-a2ce-3598d105be59",
+        "targetHandle": "foreign-key-handle-48066134-631a-5257-a42e-7b986e54a8ba",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "48066134-631a-5257-a42e-7b986e54a8ba",
+            "sourceTableId": "0a8da550-9b73-5877-a26e-28987222accf",
+            "columns": [
+              {
+                "id": "fk_3dadb593-290d-5d32-877f-d4f2f851b8eb",
+                "name": "resultid",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "c7be2326-e2d1-5ad9-b57c-39c7bbbec6c6->a5b3c03f-142a-5ea9-8022-0b7348c63c42_282681ae-86f0-5fa6-9c37-2cc7c017cca6",
+        "type": "Relational",
+        "source": "c7be2326-e2d1-5ad9-b57c-39c7bbbec6c6",
+        "target": "a5b3c03f-142a-5ea9-8022-0b7348c63c42",
+        "targetHandle": "foreign-key-handle-282681ae-86f0-5fa6-9c37-2cc7c017cca6",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "282681ae-86f0-5fa6-9c37-2cc7c017cca6",
+            "sourceTableId": "c7be2326-e2d1-5ad9-b57c-39c7bbbec6c6",
+            "columns": [
+              {
+                "id": "fk_a28aed03-fb6c-5207-a0f4-5ab42324c9fd",
+                "name": "orderid",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "101844c5-283f-5696-b7ba-9f91564682bc->a5b3c03f-142a-5ea9-8022-0b7348c63c42_a4f1bec9-9d10-55bc-8626-259515472fb8",
+        "type": "Relational",
+        "source": "101844c5-283f-5696-b7ba-9f91564682bc",
+        "target": "a5b3c03f-142a-5ea9-8022-0b7348c63c42",
+        "targetHandle": "foreign-key-handle-a4f1bec9-9d10-55bc-8626-259515472fb8",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "a4f1bec9-9d10-55bc-8626-259515472fb8",
+            "sourceTableId": "101844c5-283f-5696-b7ba-9f91564682bc",
+            "columns": [
+              {
+                "id": "fk_1816662f-b168-53f0-91e3-14bcf50767aa",
+                "name": "technicianid",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "d9778ca8-0dc0-511a-9790-d437f8f06af8->a5b3c03f-142a-5ea9-8022-0b7348c63c42_ee7695b4-6dc2-50dc-9b7f-a243853dd180",
+        "type": "Relational",
+        "source": "d9778ca8-0dc0-511a-9790-d437f8f06af8",
+        "target": "a5b3c03f-142a-5ea9-8022-0b7348c63c42",
+        "targetHandle": "foreign-key-handle-ee7695b4-6dc2-50dc-9b7f-a243853dd180",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "ee7695b4-6dc2-50dc-9b7f-a243853dd180",
+            "sourceTableId": "d9778ca8-0dc0-511a-9790-d437f8f06af8",
+            "columns": [
+              {
+                "id": "fk_546676b2-9082-5248-b9bf-7d01c2e156a7",
+                "name": "testtypeid",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "3c16b49e-bdac-5ec8-ac8b-e8626e0f6503->dccbdb59-40ea-57d2-b655-e4a9da6e2e79_784fe50c-844f-5b97-9a26-e7901cf79644",
+        "type": "Relational",
+        "source": "3c16b49e-bdac-5ec8-ac8b-e8626e0f6503",
+        "target": "dccbdb59-40ea-57d2-b655-e4a9da6e2e79",
+        "targetHandle": "foreign-key-handle-784fe50c-844f-5b97-9a26-e7901cf79644",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "784fe50c-844f-5b97-9a26-e7901cf79644",
+            "sourceTableId": "3c16b49e-bdac-5ec8-ac8b-e8626e0f6503",
+            "columns": [
+              {
+                "id": "fk_357faa6a-788d-59e6-8bd7-81ac98ed70fa",
+                "name": "ingredientid",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "4e524e3f-ed79-5903-b6db-5956221edfeb->dccbdb59-40ea-57d2-b655-e4a9da6e2e79_cad88829-e42a-5c80-a80c-050847ea479a",
+        "type": "Relational",
+        "source": "4e524e3f-ed79-5903-b6db-5956221edfeb",
+        "target": "dccbdb59-40ea-57d2-b655-e4a9da6e2e79",
+        "targetHandle": "foreign-key-handle-cad88829-e42a-5c80-a80c-050847ea479a",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "cad88829-e42a-5c80-a80c-050847ea479a",
+            "sourceTableId": "4e524e3f-ed79-5903-b6db-5956221edfeb",
+            "columns": [
+              {
+                "id": "fk_fa586950-1705-530d-9837-d9956dfdb0ee",
+                "name": "inventoryid",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "3c16b49e-bdac-5ec8-ac8b-e8626e0f6503->1eee489a-b20f-55bf-8dcd-de37fb0237e9_e624d19b-a5fc-5c89-b53b-fadde09e3906",
+        "type": "Relational",
+        "source": "3c16b49e-bdac-5ec8-ac8b-e8626e0f6503",
+        "target": "1eee489a-b20f-55bf-8dcd-de37fb0237e9",
+        "targetHandle": "foreign-key-handle-e624d19b-a5fc-5c89-b53b-fadde09e3906",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "e624d19b-a5fc-5c89-b53b-fadde09e3906",
+            "sourceTableId": "3c16b49e-bdac-5ec8-ac8b-e8626e0f6503",
+            "columns": [
+              {
+                "id": "fk_357faa6a-788d-59e6-8bd7-81ac98ed70fa",
+                "name": "ingredientid",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "d9778ca8-0dc0-511a-9790-d437f8f06af8->1eee489a-b20f-55bf-8dcd-de37fb0237e9_0d51a01c-d440-545c-89ce-60f4386262df",
+        "type": "Relational",
+        "source": "d9778ca8-0dc0-511a-9790-d437f8f06af8",
+        "target": "1eee489a-b20f-55bf-8dcd-de37fb0237e9",
+        "targetHandle": "foreign-key-handle-0d51a01c-d440-545c-89ce-60f4386262df",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "0d51a01c-d440-545c-89ce-60f4386262df",
+            "sourceTableId": "d9778ca8-0dc0-511a-9790-d437f8f06af8",
+            "columns": [
+              {
+                "id": "fk_546676b2-9082-5248-b9bf-7d01c2e156a7",
+                "name": "testtypeid",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "383777f3-6bd7-50a6-b5cb-7287f79cf1c1->b34369c9-1797-5103-8b30-cc3842a7e8a3_7b209277-7be7-520e-9529-8ef871b7e99e",
+        "type": "Relational",
+        "source": "383777f3-6bd7-50a6-b5cb-7287f79cf1c1",
+        "target": "b34369c9-1797-5103-8b30-cc3842a7e8a3",
+        "targetHandle": "foreign-key-handle-7b209277-7be7-520e-9529-8ef871b7e99e",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "7b209277-7be7-520e-9529-8ef871b7e99e",
+            "sourceTableId": "383777f3-6bd7-50a6-b5cb-7287f79cf1c1",
+            "columns": [
+              {
+                "id": "fk_b40498f0-25ad-5a16-8498-1a3eb0ca8d53",
+                "name": "wardid",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "14cd0fbb-bf52-5587-95dc-8629445580ba->31cd83b3-b3b1-542d-b88d-d80427980ef1_cae4bd39-de20-5214-91e4-7f72fca6af8b",
+        "type": "Relational",
+        "source": "14cd0fbb-bf52-5587-95dc-8629445580ba",
+        "target": "31cd83b3-b3b1-542d-b88d-d80427980ef1",
+        "targetHandle": "foreign-key-handle-cae4bd39-de20-5214-91e4-7f72fca6af8b",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "cae4bd39-de20-5214-91e4-7f72fca6af8b",
+            "sourceTableId": "14cd0fbb-bf52-5587-95dc-8629445580ba",
+            "columns": [
+              {
+                "id": "fk_68f25f1a-63bd-5b52-b126-8c5fc38aaddd",
+                "name": "doctorid",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "b34369c9-1797-5103-8b30-cc3842a7e8a3->31cd83b3-b3b1-542d-b88d-d80427980ef1_63d0b1d2-5d27-570b-9f21-1cc240fd5593",
+        "type": "Relational",
+        "source": "b34369c9-1797-5103-8b30-cc3842a7e8a3",
+        "target": "31cd83b3-b3b1-542d-b88d-d80427980ef1",
+        "targetHandle": "foreign-key-handle-63d0b1d2-5d27-570b-9f21-1cc240fd5593",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "63d0b1d2-5d27-570b-9f21-1cc240fd5593",
+            "sourceTableId": "b34369c9-1797-5103-8b30-cc3842a7e8a3",
+            "columns": [
+              {
+                "id": "fk_9e11404f-0784-5064-a378-870956493d86",
+                "name": "patientid",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "78a39eaa-2dd7-5e8b-85be-be777037beff->31cd83b3-b3b1-542d-b88d-d80427980ef1_b1203f59-5be3-5c1b-830f-f35c868311d7",
+        "type": "Relational",
+        "source": "78a39eaa-2dd7-5e8b-85be-be777037beff",
+        "target": "31cd83b3-b3b1-542d-b88d-d80427980ef1",
+        "targetHandle": "foreign-key-handle-b1203f59-5be3-5c1b-830f-f35c868311d7",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "b1203f59-5be3-5c1b-830f-f35c868311d7",
+            "sourceTableId": "78a39eaa-2dd7-5e8b-85be-be777037beff",
+            "columns": [
+              {
+                "id": "fk_b4c7bb91-d6fc-5ae6-b803-93fd69b45335",
+                "name": "dispenseid",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "dccbdb59-40ea-57d2-b655-e4a9da6e2e79->31cd83b3-b3b1-542d-b88d-d80427980ef1_e34f6e63-2800-5ffb-9098-622dca92323e",
+        "type": "Relational",
+        "source": "dccbdb59-40ea-57d2-b655-e4a9da6e2e79",
+        "target": "31cd83b3-b3b1-542d-b88d-d80427980ef1",
+        "targetHandle": "foreign-key-handle-e34f6e63-2800-5ffb-9098-622dca92323e",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "e34f6e63-2800-5ffb-9098-622dca92323e",
+            "sourceTableId": "dccbdb59-40ea-57d2-b655-e4a9da6e2e79",
+            "columns": [
+              {
+                "id": "fk_71302813-6f18-5059-a01d-ae2d2c4cbf93",
+                "name": "medicationcode",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "dccbdb59-40ea-57d2-b655-e4a9da6e2e79->b8c72e3f-556b-5a05-988e-8906d735702e_027463f4-2f93-5671-b731-c3927e24eddf",
+        "type": "Relational",
+        "source": "dccbdb59-40ea-57d2-b655-e4a9da6e2e79",
+        "target": "b8c72e3f-556b-5a05-988e-8906d735702e",
+        "targetHandle": "foreign-key-handle-027463f4-2f93-5671-b731-c3927e24eddf",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "027463f4-2f93-5671-b731-c3927e24eddf",
+            "sourceTableId": "dccbdb59-40ea-57d2-b655-e4a9da6e2e79",
+            "columns": [
+              {
+                "id": "fk_71302813-6f18-5059-a01d-ae2d2c4cbf93",
+                "name": "medicationcode",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "dccbdb59-40ea-57d2-b655-e4a9da6e2e79->6fdcfb39-01f9-5550-87f0-e2e66e39cc26_bb4a47af-4ec1-57a2-a029-f64c4ade9326",
+        "type": "Relational",
+        "source": "dccbdb59-40ea-57d2-b655-e4a9da6e2e79",
+        "target": "6fdcfb39-01f9-5550-87f0-e2e66e39cc26",
+        "targetHandle": "foreign-key-handle-bb4a47af-4ec1-57a2-a029-f64c4ade9326",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "bb4a47af-4ec1-57a2-a029-f64c4ade9326",
+            "sourceTableId": "dccbdb59-40ea-57d2-b655-e4a9da6e2e79",
+            "columns": [
+              {
+                "id": "fk_71302813-6f18-5059-a01d-ae2d2c4cbf93",
+                "name": "medicationcode",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "14cd0fbb-bf52-5587-95dc-8629445580ba->c7be2326-e2d1-5ad9-b57c-39c7bbbec6c6_b5078d58-1e59-5fca-8bd5-f18d4c7a08fe",
+        "type": "Relational",
+        "source": "14cd0fbb-bf52-5587-95dc-8629445580ba",
+        "target": "c7be2326-e2d1-5ad9-b57c-39c7bbbec6c6",
+        "targetHandle": "foreign-key-handle-b5078d58-1e59-5fca-8bd5-f18d4c7a08fe",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "b5078d58-1e59-5fca-8bd5-f18d4c7a08fe",
+            "sourceTableId": "14cd0fbb-bf52-5587-95dc-8629445580ba",
+            "columns": [
+              {
+                "id": "fk_68f25f1a-63bd-5b52-b126-8c5fc38aaddd",
+                "name": "doctorid",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "b34369c9-1797-5103-8b30-cc3842a7e8a3->c7be2326-e2d1-5ad9-b57c-39c7bbbec6c6_85a43d94-c9c2-5766-8008-bf4f56829e29",
+        "type": "Relational",
+        "source": "b34369c9-1797-5103-8b30-cc3842a7e8a3",
+        "target": "c7be2326-e2d1-5ad9-b57c-39c7bbbec6c6",
+        "targetHandle": "foreign-key-handle-85a43d94-c9c2-5766-8008-bf4f56829e29",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "85a43d94-c9c2-5766-8008-bf4f56829e29",
+            "sourceTableId": "b34369c9-1797-5103-8b30-cc3842a7e8a3",
+            "columns": [
+              {
+                "id": "fk_9e11404f-0784-5064-a378-870956493d86",
+                "name": "patientid",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "31cd83b3-b3b1-542d-b88d-d80427980ef1->c7be2326-e2d1-5ad9-b57c-39c7bbbec6c6_062a12db-9c9c-5ea0-8a12-fa89992c028c",
+        "type": "Relational",
+        "source": "31cd83b3-b3b1-542d-b88d-d80427980ef1",
+        "target": "c7be2326-e2d1-5ad9-b57c-39c7bbbec6c6",
+        "targetHandle": "foreign-key-handle-062a12db-9c9c-5ea0-8a12-fa89992c028c",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "062a12db-9c9c-5ea0-8a12-fa89992c028c",
+            "sourceTableId": "31cd83b3-b3b1-542d-b88d-d80427980ef1",
+            "columns": [
+              {
+                "id": "fk_583affe8-02c0-5d8d-a485-2b8dda5b8fec",
+                "name": "prescriptioncode",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "a5b3c03f-142a-5ea9-8022-0b7348c63c42->0a8da550-9b73-5877-a26e-28987222accf_c12cb35a-8683-54f6-a825-ef8fca5b1c3d",
+        "type": "Relational",
+        "source": "a5b3c03f-142a-5ea9-8022-0b7348c63c42",
+        "target": "0a8da550-9b73-5877-a26e-28987222accf",
+        "targetHandle": "foreign-key-handle-c12cb35a-8683-54f6-a825-ef8fca5b1c3d",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "c12cb35a-8683-54f6-a825-ef8fca5b1c3d",
+            "sourceTableId": "a5b3c03f-142a-5ea9-8022-0b7348c63c42",
+            "columns": [
+              {
+                "id": "fk_2ee561be-238e-5ff6-b853-1d7134df4347",
+                "name": "labtestid",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "viewport": {
+      "x": 0,
+      "y": 0,
+      "zoom": 0.55
+    }
+  }
+}

@@ -1,0 +1,3 @@
+PASS pharmacy DSD: 11 tables, 55 columns, 11 foreign keys.
+PASS lab DSD: 8 tables, 53 columns, 7 foreign keys.
+PASS integrated DSD: 19 tables, 112 columns, 22 foreign keys.

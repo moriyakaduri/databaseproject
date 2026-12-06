@@ -1,0 +1,173 @@
+erDiagram
+    ACTIVEINGREDIENT {
+        integer ingredientid PK
+        character_varying_80 ingredientname UK
+        character_varying_20 rxcui
+        character_varying_10 atccode
+        character_varying_150 atcclassname
+        character_varying_60 datasource
+        date retrievedon
+    }
+    DISPENSING {
+        integer dispenseid PK
+        character_varying_50 pharmacistname
+        date dispensedate
+        integer quantitydispensed
+        character_varying_20 dispensestatus
+    }
+    DOCTOR {
+        integer doctorid PK
+        character_varying_20 licensenumber UK
+        character_varying_50 firstname
+        character_varying_50 lastname
+        character_varying_60 specialty
+        character_varying_15 phone
+        character_9 nationalid UK
+        character_varying_100 email
+    }
+    DRAWN_FROM {
+        integer dispenseid PK,FK
+        integer inventoryid PK,FK
+    }
+    FRIDGEMED {
+        integer medicationcode PK,FK
+        character_varying_20 temprange
+        character_varying_20 fridgeid
+    }
+    LABALERT {
+        integer alertid PK
+        character_varying_20 severity
+        text message
+        timestamp_without_time_zone createdat
+        character_varying_30 status
+        timestamp_without_time_zone acknowledgedat
+        integer resultid FK
+    }
+    LABTECHNICIAN {
+        integer technicianid PK
+        character_varying_50 firstname
+        character_varying_50 lastname
+        character_varying_30 certificationnumber UK
+        date certificationexpireson
+        character_varying_15 phone
+    }
+    LABTEST {
+        integer labtestid PK
+        character_varying_30 status
+        character_varying_100 performedlocation
+        timestamp_without_time_zone scheduledat
+        timestamp_without_time_zone startedat
+        timestamp_without_time_zone completedat
+        integer orderid FK
+        integer testtypeid FK
+        integer technicianid FK
+    }
+    MEDICATION {
+        integer medicationcode PK
+        character_varying_50 medname
+        character_varying_50 dosage
+        character_varying_50 form
+        character_varying_50 storagelocation
+        integer inventoryid FK
+        integer ingredientid FK
+    }
+    MEDWAREHOUSE {
+        integer inventoryid PK
+        integer quantityinstock
+        integer minimumthreshold
+        character_varying_50 batchnumber UK
+        date expirationdate
+    }
+    MONITORINGRULE {
+        integer ingredientid PK,FK
+        integer testtypeid PK,FK
+        integer maxdaysafterprescription
+        character_varying_250 rationale
+        character_varying_300 evidenceurl
+    }
+    PATIENT {
+        integer patientid PK
+        character_varying_9 idnumber UK
+        character_varying_50 firstname
+        character_varying_50 lastname
+        date dateofbirth
+        character_varying_10 gender
+        character_varying_15 phone
+        character_varying_150 address
+        integer wardid FK
+    }
+    PRESCRIPTION {
+        integer prescriptioncode PK
+        date dateissued
+        character_varying_255 doseinstructions
+        integer quantityrequested
+        character_varying_20 urgencystatus
+        character_varying_20 status
+        integer dispenseid FK
+        integer medicationcode FK
+        integer patientid FK
+        integer doctorid FK
+    }
+    REGULARMED {
+        integer medicationcode PK,FK
+    }
+    SPECIALMED {
+        integer medicationcode PK,FK
+        character_varying_50 safecode
+    }
+    TESTORDER {
+        integer orderid PK
+        timestamp_without_time_zone orderedat
+        character_varying_20 priority
+        text notes
+        integer patientid FK
+        integer doctorid FK
+        integer prescriptioncode FK
+    }
+    TESTRESULT {
+        integer resultid PK
+        numeric_12_3 numericvalue
+        text textvalue
+        character_varying_30 unit
+        timestamp_without_time_zone resultedat
+        boolean isabnormal
+        integer labtestid FK,UK
+    }
+    TESTTYPE {
+        integer testtypeid PK
+        character_varying_30 testcode UK
+        character_varying_100 testname
+        character_varying_60 category
+        character_varying_30 defaultunit
+        character_varying_10 loinccode
+    }
+    WARD {
+        integer wardid PK
+        integer floor
+        character_varying_50 wardtype
+        integer capacity
+        character_9 headnumid
+        character_varying_15 phone
+    }
+    DISPENSING ||--o{ DRAWN_FROM : links
+    MEDWAREHOUSE ||--o{ DRAWN_FROM : links
+    LABALERT }o--|| TESTRESULT : "Flags"
+    LABTEST }o--|| TESTORDER : "Belongs to"
+    LABTEST }o--o| LABTECHNICIAN : "Performed by"
+    LABTEST }o--|| TESTTYPE : "Classified as"
+    MEDICATION }o--|| ACTIVEINGREDIENT : "Contains"
+    MEDICATION }o--|| MEDWAREHOUSE : "Stocked in"
+    ACTIVEINGREDIENT ||--o{ MONITORINGRULE : links
+    TESTTYPE ||--o{ MONITORINGRULE : links
+    PATIENT }o--o| WARD : "Assigned to"
+    PRESCRIPTION }o--|| DOCTOR : "Issued by"
+    PRESCRIPTION }o--|| PATIENT : "Prescribed to"
+    PRESCRIPTION }o--o| DISPENSING : "Fulfilled by"
+    PRESCRIPTION }o--|| MEDICATION : "Orders drug"
+    TESTORDER }o--|| DOCTOR : "Requested by"
+    TESTORDER }o--|| PATIENT : "Requested for"
+    TESTORDER }o--o| PRESCRIPTION : "Monitors"
+    TESTRESULT |o--|| LABTEST : "Reports on"
+    MEDICATION ||--o| FRIDGEMED : ISA
+    MEDICATION ||--o| REGULARMED : ISA
+    MEDICATION ||--o| SPECIALMED : ISA
