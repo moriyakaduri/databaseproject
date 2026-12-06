@@ -1,0 +1,300 @@
+BEGIN
+SELECT 720
+CREATE INDEX
+REFRESH MATERIALIZED VIEW
+Original view (3 runs)
+                                                                                                                  QUERY PLAN                                                                                                                  
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ GroupAggregate  (cost=2212.33..2218.08 rows=100 width=226) (actual time=29.862..30.286 rows=60 loops=1)
+   Group Key: w.wardtype, (CASE WHEN (s.medicationcode IS NOT NULL) THEN 'Special'::text WHEN (f.medicationcode IS NOT NULL) THEN 'Fridge'::text WHEN (g.medicationcode IS NOT NULL) THEN 'Regular'::text ELSE 'Unclassified'::text END)
+   Buffers: shared hit=8111
+   ->  Sort  (cost=2212.33..2212.58 rows=100 width=173) (actual time=29.842..29.910 rows=1693 loops=1)
+         Sort Key: w.wardtype, (CASE WHEN (s.medicationcode IS NOT NULL) THEN 'Special'::text WHEN (f.medicationcode IS NOT NULL) THEN 'Fridge'::text WHEN (g.medicationcode IS NOT NULL) THEN 'Regular'::text ELSE 'Unclassified'::text END)
+         Sort Method: quicksort  Memory: 150kB
+         Buffers: shared hit=8111
+         ->  Nested Loop Left Join  (cost=200.61..2209.01 rows=100 width=173) (actual time=1.914..26.303 rows=1693 loops=1)
+               Buffers: shared hit=8111
+               ->  Nested Loop Left Join  (cost=200.47..2190.36 rows=100 width=153) (actual time=1.902..24.813 rows=1693 loops=1)
+                     Buffers: shared hit=5727
+                     ->  Hash Join  (cost=200.32..2171.71 rows=100 width=149) (actual time=1.891..23.324 rows=1693 loops=1)
+                           Hash Cond: (pr.doctorid = d.doctorid)
+                           Buffers: shared hit=3540
+                           ->  Hash Left Join  (cost=164.82..2135.95 rows=100 width=153) (actual time=1.693..22.705 rows=1693 loops=1)
+                                 Hash Cond: (p.wardid = w.wardid)
+                                 Buffers: shared hit=3527
+                                 ->  Hash Join  (cost=163.37..2134.22 rows=100 width=39) (actual time=1.675..22.311 rows=1693 loops=1)
+                                       Hash Cond: (pr.patientid = p.patientid)
+                                       Buffers: shared hit=3526
+                                       ->  Hash Join  (cost=48.62..2019.21 rows=100 width=39) (actual time=0.987..21.205 rows=1693 loops=1)
+                                             Hash Cond: (pr.medicationcode = m.medicationcode)
+                                             Buffers: shared hit=3490
+                                             ->  Nested Loop Left Join  (cost=0.29..1969.50 rows=100 width=35) (actual time=0.620..20.363 rows=1693 loops=1)
+                                                   Buffers: shared hit=3473
+                                                   ->  Seq Scan on prescription pr  (cost=0.00..1407.00 rows=100 width=20) (actual time=0.201..6.176 rows=1693 loops=1)
+                                                         Filter: ((date_trunc('month'::text, (dateissued)::timestamp with time zone))::date = '2026-10-01'::date)
+                                                         Rows Removed by Filter: 18307
+                                                         Buffers: shared hit=1007
+                                                   ->  Index Scan using dispensing_pkey on dispensing ds  (cost=0.29..5.62 rows=1 width=23) (actual time=0.008..0.008 rows=0 loops=1693)
+                                                         Index Cond: (dispenseid = pr.dispenseid)
+                                                         Buffers: shared hit=2466
+                                             ->  Hash  (cost=42.08..42.08 rows=500 width=8) (actual time=0.357..0.360 rows=500 loops=1)
+                                                   Buckets: 1024  Batches: 1  Memory Usage: 27kB
+                                                   Buffers: shared hit=17
+                                                   ->  Hash Left Join  (cost=23.44..42.08 rows=500 width=8) (actual time=0.140..0.311 rows=500 loops=1)
+                                                         Hash Cond: (m.medicationcode = s.medicationcode)
+                                                         Buffers: shared hit=17
+                                                         ->  Hash Join  (cost=19.06..36.39 rows=500 width=4) (actual time=0.103..0.214 rows=500 loops=1)
+                                                               Hash Cond: (m.inventoryid = mw.inventoryid)
+                                                               Buffers: shared hit=16
+                                                               ->  Seq Scan on medication m  (cost=0.00..16.00 rows=500 width=8) (actual time=0.011..0.038 rows=500 loops=1)
+                                                                     Buffers: shared hit=11
+                                                               ->  Hash  (cost=11.25..11.25 rows=625 width=4) (actual time=0.084..0.084 rows=500 loops=1)
+                                                                     Buckets: 1024  Batches: 1  Memory Usage: 26kB
+                                                                     Buffers: shared hit=5
+                                                                     ->  Seq Scan on medwarehouse mw  (cost=0.00..11.25 rows=625 width=4) (actual time=0.006..0.037 rows=500 loops=1)
+                                                                           Buffers: shared hit=5
+                                                         ->  Hash  (cost=2.50..2.50 rows=150 width=4) (actual time=0.028..0.029 rows=150 loops=1)
+                                                               Buckets: 1024  Batches: 1  Memory Usage: 14kB
+                                                               Buffers: shared hit=1
+                                                               ->  Seq Scan on specialmed s  (cost=0.00..2.50 rows=150 width=4) (actual time=0.006..0.014 rows=150 loops=1)
+                                                                     Buffers: shared hit=1
+                                       ->  Hash  (cost=71.00..71.00 rows=3500 width=8) (actual time=0.670..0.670 rows=3500 loops=1)
+                                             Buckets: 4096  Batches: 1  Memory Usage: 157kB
+                                             Buffers: shared hit=36
+                                             ->  Seq Scan on patient p  (cost=0.00..71.00 rows=3500 width=8) (actual time=0.006..0.355 rows=3500 loops=1)
+                                                   Buffers: shared hit=36
+                                 ->  Hash  (cost=1.20..1.20 rows=20 width=122) (actual time=0.012..0.012 rows=20 loops=1)
+                                       Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                       Buffers: shared hit=1
+                                       ->  Seq Scan on ward w  (cost=0.00..1.20 rows=20 width=122) (actual time=0.005..0.007 rows=20 loops=1)
+                                             Buffers: shared hit=1
+                           ->  Hash  (cost=23.00..23.00 rows=1000 width=4) (actual time=0.180..0.180 rows=1000 loops=1)
+                                 Buckets: 1024  Batches: 1  Memory Usage: 44kB
+                                 Buffers: shared hit=13
+                                 ->  Seq Scan on doctor d  (cost=0.00..23.00 rows=1000 width=4) (actual time=0.021..0.090 rows=1000 loops=1)
+                                       Buffers: shared hit=13
+                     ->  Index Only Scan using fridgemed_pkey on fridgemed f  (cost=0.14..0.19 rows=1 width=4) (actual time=0.001..0.001 rows=0 loops=1693)
+                           Index Cond: (medicationcode = m.medicationcode)
+                           Heap Fetches: 494
+                           Buffers: shared hit=2187
+               ->  Index Only Scan using regularmed_pkey on regularmed g  (cost=0.14..0.19 rows=1 width=4) (actual time=0.001..0.001 rows=0 loops=1693)
+                     Index Cond: (medicationcode = m.medicationcode)
+                     Heap Fetches: 691
+                     Buffers: shared hit=2384
+ Planning:
+   Buffers: shared hit=70
+ Planning Time: 2.437 ms
+ Execution Time: 30.587 ms
+(80 rows)
+
+                                                                                                                  QUERY PLAN                                                                                                                  
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ GroupAggregate  (cost=2212.33..2218.08 rows=100 width=226) (actual time=13.215..13.644 rows=60 loops=1)
+   Group Key: w.wardtype, (CASE WHEN (s.medicationcode IS NOT NULL) THEN 'Special'::text WHEN (f.medicationcode IS NOT NULL) THEN 'Fridge'::text WHEN (g.medicationcode IS NOT NULL) THEN 'Regular'::text ELSE 'Unclassified'::text END)
+   Buffers: shared hit=8111
+   ->  Sort  (cost=2212.33..2212.58 rows=100 width=173) (actual time=13.194..13.258 rows=1693 loops=1)
+         Sort Key: w.wardtype, (CASE WHEN (s.medicationcode IS NOT NULL) THEN 'Special'::text WHEN (f.medicationcode IS NOT NULL) THEN 'Fridge'::text WHEN (g.medicationcode IS NOT NULL) THEN 'Regular'::text ELSE 'Unclassified'::text END)
+         Sort Method: quicksort  Memory: 150kB
+         Buffers: shared hit=8111
+         ->  Nested Loop Left Join  (cost=200.61..2209.01 rows=100 width=173) (actual time=1.442..12.319 rows=1693 loops=1)
+               Buffers: shared hit=8111
+               ->  Nested Loop Left Join  (cost=200.47..2190.36 rows=100 width=153) (actual time=1.432..11.020 rows=1693 loops=1)
+                     Buffers: shared hit=5727
+                     ->  Hash Join  (cost=200.32..2171.71 rows=100 width=149) (actual time=1.424..9.750 rows=1693 loops=1)
+                           Hash Cond: (pr.doctorid = d.doctorid)
+                           Buffers: shared hit=3540
+                           ->  Hash Left Join  (cost=164.82..2135.95 rows=100 width=153) (actual time=1.248..9.218 rows=1693 loops=1)
+                                 Hash Cond: (p.wardid = w.wardid)
+                                 Buffers: shared hit=3527
+                                 ->  Hash Join  (cost=163.37..2134.22 rows=100 width=39) (actual time=1.230..8.866 rows=1693 loops=1)
+                                       Hash Cond: (pr.patientid = p.patientid)
+                                       Buffers: shared hit=3526
+                                       ->  Hash Join  (cost=48.62..2019.21 rows=100 width=39) (actual time=0.572..7.854 rows=1693 loops=1)
+                                             Hash Cond: (pr.medicationcode = m.medicationcode)
+                                             Buffers: shared hit=3490
+                                             ->  Nested Loop Left Join  (cost=0.29..1969.50 rows=100 width=35) (actual time=0.207..7.128 rows=1693 loops=1)
+                                                   Buffers: shared hit=3473
+                                                   ->  Seq Scan on prescription pr  (cost=0.00..1407.00 rows=100 width=20) (actual time=0.197..5.516 rows=1693 loops=1)
+                                                         Filter: ((date_trunc('month'::text, (dateissued)::timestamp with time zone))::date = '2026-10-01'::date)
+                                                         Rows Removed by Filter: 18307
+                                                         Buffers: shared hit=1007
+                                                   ->  Index Scan using dispensing_pkey on dispensing ds  (cost=0.29..5.62 rows=1 width=23) (actual time=0.001..0.001 rows=0 loops=1693)
+                                                         Index Cond: (dispenseid = pr.dispenseid)
+                                                         Buffers: shared hit=2466
+                                             ->  Hash  (cost=42.08..42.08 rows=500 width=8) (actual time=0.352..0.355 rows=500 loops=1)
+                                                   Buckets: 1024  Batches: 1  Memory Usage: 27kB
+                                                   Buffers: shared hit=17
+                                                   ->  Hash Left Join  (cost=23.44..42.08 rows=500 width=8) (actual time=0.132..0.309 rows=500 loops=1)
+                                                         Hash Cond: (m.medicationcode = s.medicationcode)
+                                                         Buffers: shared hit=17
+                                                         ->  Hash Join  (cost=19.06..36.39 rows=500 width=4) (actual time=0.097..0.204 rows=500 loops=1)
+                                                               Hash Cond: (m.inventoryid = mw.inventoryid)
+                                                               Buffers: shared hit=16
+                                                               ->  Seq Scan on medication m  (cost=0.00..16.00 rows=500 width=8) (actual time=0.007..0.031 rows=500 loops=1)
+                                                                     Buffers: shared hit=11
+                                                               ->  Hash  (cost=11.25..11.25 rows=625 width=4) (actual time=0.081..0.081 rows=500 loops=1)
+                                                                     Buckets: 1024  Batches: 1  Memory Usage: 26kB
+                                                                     Buffers: shared hit=5
+                                                                     ->  Seq Scan on medwarehouse mw  (cost=0.00..11.25 rows=625 width=4) (actual time=0.006..0.037 rows=500 loops=1)
+                                                                           Buffers: shared hit=5
+                                                         ->  Hash  (cost=2.50..2.50 rows=150 width=4) (actual time=0.027..0.027 rows=150 loops=1)
+                                                               Buckets: 1024  Batches: 1  Memory Usage: 14kB
+                                                               Buffers: shared hit=1
+                                                               ->  Seq Scan on specialmed s  (cost=0.00..2.50 rows=150 width=4) (actual time=0.006..0.013 rows=150 loops=1)
+                                                                     Buffers: shared hit=1
+                                       ->  Hash  (cost=71.00..71.00 rows=3500 width=8) (actual time=0.642..0.643 rows=3500 loops=1)
+                                             Buckets: 4096  Batches: 1  Memory Usage: 157kB
+                                             Buffers: shared hit=36
+                                             ->  Seq Scan on patient p  (cost=0.00..71.00 rows=3500 width=8) (actual time=0.006..0.338 rows=3500 loops=1)
+                                                   Buffers: shared hit=36
+                                 ->  Hash  (cost=1.20..1.20 rows=20 width=122) (actual time=0.011..0.011 rows=20 loops=1)
+                                       Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                       Buffers: shared hit=1
+                                       ->  Seq Scan on ward w  (cost=0.00..1.20 rows=20 width=122) (actual time=0.005..0.006 rows=20 loops=1)
+                                             Buffers: shared hit=1
+                           ->  Hash  (cost=23.00..23.00 rows=1000 width=4) (actual time=0.168..0.168 rows=1000 loops=1)
+                                 Buckets: 1024  Batches: 1  Memory Usage: 44kB
+                                 Buffers: shared hit=13
+                                 ->  Seq Scan on doctor d  (cost=0.00..23.00 rows=1000 width=4) (actual time=0.016..0.084 rows=1000 loops=1)
+                                       Buffers: shared hit=13
+                     ->  Index Only Scan using fridgemed_pkey on fridgemed f  (cost=0.14..0.19 rows=1 width=4) (actual time=0.000..0.000 rows=0 loops=1693)
+                           Index Cond: (medicationcode = m.medicationcode)
+                           Heap Fetches: 494
+                           Buffers: shared hit=2187
+               ->  Index Only Scan using regularmed_pkey on regularmed g  (cost=0.14..0.19 rows=1 width=4) (actual time=0.000..0.000 rows=0 loops=1693)
+                     Index Cond: (medicationcode = m.medicationcode)
+                     Heap Fetches: 691
+                     Buffers: shared hit=2384
+ Planning:
+   Buffers: shared hit=67
+ Planning Time: 2.898 ms
+ Execution Time: 13.831 ms
+(80 rows)
+
+                                                                                                                  QUERY PLAN                                                                                                                  
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ GroupAggregate  (cost=2212.33..2218.08 rows=100 width=226) (actual time=13.084..13.510 rows=60 loops=1)
+   Group Key: w.wardtype, (CASE WHEN (s.medicationcode IS NOT NULL) THEN 'Special'::text WHEN (f.medicationcode IS NOT NULL) THEN 'Fridge'::text WHEN (g.medicationcode IS NOT NULL) THEN 'Regular'::text ELSE 'Unclassified'::text END)
+   Buffers: shared hit=8111
+   ->  Sort  (cost=2212.33..2212.58 rows=100 width=173) (actual time=13.067..13.132 rows=1693 loops=1)
+         Sort Key: w.wardtype, (CASE WHEN (s.medicationcode IS NOT NULL) THEN 'Special'::text WHEN (f.medicationcode IS NOT NULL) THEN 'Fridge'::text WHEN (g.medicationcode IS NOT NULL) THEN 'Regular'::text ELSE 'Unclassified'::text END)
+         Sort Method: quicksort  Memory: 150kB
+         Buffers: shared hit=8111
+         ->  Nested Loop Left Join  (cost=200.61..2209.01 rows=100 width=173) (actual time=1.401..12.185 rows=1693 loops=1)
+               Buffers: shared hit=8111
+               ->  Nested Loop Left Join  (cost=200.47..2190.36 rows=100 width=153) (actual time=1.392..10.895 rows=1693 loops=1)
+                     Buffers: shared hit=5727
+                     ->  Hash Join  (cost=200.32..2171.71 rows=100 width=149) (actual time=1.385..9.637 rows=1693 loops=1)
+                           Hash Cond: (pr.doctorid = d.doctorid)
+                           Buffers: shared hit=3540
+                           ->  Hash Left Join  (cost=164.82..2135.95 rows=100 width=153) (actual time=1.214..9.110 rows=1693 loops=1)
+                                 Hash Cond: (p.wardid = w.wardid)
+                                 Buffers: shared hit=3527
+                                 ->  Hash Join  (cost=163.37..2134.22 rows=100 width=39) (actual time=1.197..8.764 rows=1693 loops=1)
+                                       Hash Cond: (pr.patientid = p.patientid)
+                                       Buffers: shared hit=3526
+                                       ->  Hash Join  (cost=48.62..2019.21 rows=100 width=39) (actual time=0.542..7.753 rows=1693 loops=1)
+                                             Hash Cond: (pr.medicationcode = m.medicationcode)
+                                             Buffers: shared hit=3490
+                                             ->  Nested Loop Left Join  (cost=0.29..1969.50 rows=100 width=35) (actual time=0.198..7.052 rows=1693 loops=1)
+                                                   Buffers: shared hit=3473
+                                                   ->  Seq Scan on prescription pr  (cost=0.00..1407.00 rows=100 width=20) (actual time=0.188..5.501 rows=1693 loops=1)
+                                                         Filter: ((date_trunc('month'::text, (dateissued)::timestamp with time zone))::date = '2026-10-01'::date)
+                                                         Rows Removed by Filter: 18307
+                                                         Buffers: shared hit=1007
+                                                   ->  Index Scan using dispensing_pkey on dispensing ds  (cost=0.29..5.62 rows=1 width=23) (actual time=0.001..0.001 rows=0 loops=1693)
+                                                         Index Cond: (dispenseid = pr.dispenseid)
+                                                         Buffers: shared hit=2466
+                                             ->  Hash  (cost=42.08..42.08 rows=500 width=8) (actual time=0.337..0.339 rows=500 loops=1)
+                                                   Buckets: 1024  Batches: 1  Memory Usage: 27kB
+                                                   Buffers: shared hit=17
+                                                   ->  Hash Left Join  (cost=23.44..42.08 rows=500 width=8) (actual time=0.127..0.293 rows=500 loops=1)
+                                                         Hash Cond: (m.medicationcode = s.medicationcode)
+                                                         Buffers: shared hit=17
+                                                         ->  Hash Join  (cost=19.06..36.39 rows=500 width=4) (actual time=0.092..0.199 rows=500 loops=1)
+                                                               Hash Cond: (m.inventoryid = mw.inventoryid)
+                                                               Buffers: shared hit=16
+                                                               ->  Seq Scan on medication m  (cost=0.00..16.00 rows=500 width=8) (actual time=0.006..0.031 rows=500 loops=1)
+                                                                     Buffers: shared hit=11
+                                                               ->  Hash  (cost=11.25..11.25 rows=625 width=4) (actual time=0.079..0.079 rows=500 loops=1)
+                                                                     Buckets: 1024  Batches: 1  Memory Usage: 26kB
+                                                                     Buffers: shared hit=5
+                                                                     ->  Seq Scan on medwarehouse mw  (cost=0.00..11.25 rows=625 width=4) (actual time=0.005..0.036 rows=500 loops=1)
+                                                                           Buffers: shared hit=5
+                                                         ->  Hash  (cost=2.50..2.50 rows=150 width=4) (actual time=0.027..0.027 rows=150 loops=1)
+                                                               Buckets: 1024  Batches: 1  Memory Usage: 14kB
+                                                               Buffers: shared hit=1
+                                                               ->  Seq Scan on specialmed s  (cost=0.00..2.50 rows=150 width=4) (actual time=0.006..0.013 rows=150 loops=1)
+                                                                     Buffers: shared hit=1
+                                       ->  Hash  (cost=71.00..71.00 rows=3500 width=8) (actual time=0.639..0.639 rows=3500 loops=1)
+                                             Buckets: 4096  Batches: 1  Memory Usage: 157kB
+                                             Buffers: shared hit=36
+                                             ->  Seq Scan on patient p  (cost=0.00..71.00 rows=3500 width=8) (actual time=0.005..0.338 rows=3500 loops=1)
+                                                   Buffers: shared hit=36
+                                 ->  Hash  (cost=1.20..1.20 rows=20 width=122) (actual time=0.011..0.011 rows=20 loops=1)
+                                       Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                       Buffers: shared hit=1
+                                       ->  Seq Scan on ward w  (cost=0.00..1.20 rows=20 width=122) (actual time=0.005..0.007 rows=20 loops=1)
+                                             Buffers: shared hit=1
+                           ->  Hash  (cost=23.00..23.00 rows=1000 width=4) (actual time=0.163..0.163 rows=1000 loops=1)
+                                 Buckets: 1024  Batches: 1  Memory Usage: 44kB
+                                 Buffers: shared hit=13
+                                 ->  Seq Scan on doctor d  (cost=0.00..23.00 rows=1000 width=4) (actual time=0.014..0.081 rows=1000 loops=1)
+                                       Buffers: shared hit=13
+                     ->  Index Only Scan using fridgemed_pkey on fridgemed f  (cost=0.14..0.19 rows=1 width=4) (actual time=0.000..0.000 rows=0 loops=1693)
+                           Index Cond: (medicationcode = m.medicationcode)
+                           Heap Fetches: 494
+                           Buffers: shared hit=2187
+               ->  Index Only Scan using regularmed_pkey on regularmed g  (cost=0.14..0.19 rows=1 width=4) (actual time=0.000..0.000 rows=0 loops=1693)
+                     Index Cond: (medicationcode = m.medicationcode)
+                     Heap Fetches: 691
+                     Buffers: shared hit=2384
+ Planning:
+   Buffers: shared hit=67
+ Planning Time: 1.923 ms
+ Execution Time: 13.701 ms
+(80 rows)
+
+Materialized view (3 runs)
+                                                                       QUERY PLAN                                                                        
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+ Bitmap Heap Scan on mv_ward_month_pharmacy_stats  (cost=4.31..11.87 rows=4 width=226) (actual time=0.061..0.072 rows=60 loops=1)
+   Recheck Cond: (month = '2026-10-01'::date)
+   Heap Blocks: exact=7
+   Buffers: shared hit=7 read=2
+   ->  Bitmap Index Scan on mv_ward_month_pharmacy_stats_month_wardtype_idx  (cost=0.00..4.31 rows=4 width=0) (actual time=0.056..0.056 rows=60 loops=1)
+         Index Cond: (month = '2026-10-01'::date)
+         Buffers: shared read=2
+ Planning:
+   Buffers: shared hit=7 read=1
+ Planning Time: 1.295 ms
+ Execution Time: 0.093 ms
+(11 rows)
+
+                                                                       QUERY PLAN                                                                        
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+ Bitmap Heap Scan on mv_ward_month_pharmacy_stats  (cost=4.31..11.87 rows=4 width=226) (actual time=0.012..0.022 rows=60 loops=1)
+   Recheck Cond: (month = '2026-10-01'::date)
+   Heap Blocks: exact=7
+   Buffers: shared hit=9
+   ->  Bitmap Index Scan on mv_ward_month_pharmacy_stats_month_wardtype_idx  (cost=0.00..4.31 rows=4 width=0) (actual time=0.008..0.008 rows=60 loops=1)
+         Index Cond: (month = '2026-10-01'::date)
+         Buffers: shared hit=2
+ Planning Time: 0.040 ms
+ Execution Time: 0.036 ms
+(9 rows)
+
+                                                                       QUERY PLAN                                                                        
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+ Bitmap Heap Scan on mv_ward_month_pharmacy_stats  (cost=4.31..11.87 rows=4 width=226) (actual time=0.009..0.015 rows=60 loops=1)
+   Recheck Cond: (month = '2026-10-01'::date)
+   Heap Blocks: exact=7
+   Buffers: shared hit=9
+   ->  Bitmap Index Scan on mv_ward_month_pharmacy_stats_month_wardtype_idx  (cost=0.00..4.31 rows=4 width=0) (actual time=0.006..0.006 rows=60 loops=1)
+         Index Cond: (month = '2026-10-01'::date)
+         Buffers: shared hit=2
+ Planning Time: 0.031 ms
+ Execution Time: 0.027 ms
+(9 rows)
+
+ROLLBACK
