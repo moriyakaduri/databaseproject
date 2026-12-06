@@ -1,0 +1,89 @@
+erDiagram
+    DISPENSING {
+        integer dispenseid PK
+        character_varying_50 pharmacistname
+        date dispensedate
+        integer quantitydispensed
+        character_varying_20 dispensestatus
+    }
+    DOCTOR {
+        character_9 doctorid PK
+        character_varying_20 licensenum
+        character_varying_50 firstname
+        character_varying_50 lastname
+        character_varying_50 specialty
+        character_varying_15 phone
+        character_varying_50 email
+    }
+    DRAWN_FROM {
+        integer dispenseid PK,FK
+        integer inventoryid PK,FK
+    }
+    FRIDGEMED {
+        integer medicationcode PK,FK
+        character_varying_20 temprange
+        character_varying_20 fridgeid
+    }
+    MEDICATION {
+        integer medicationcode PK
+        character_varying_50 medname
+        character_varying_50 dosage
+        character_varying_50 form
+        character_varying_50 storagelocation
+        integer inventoryid FK
+    }
+    MEDWAREHOUSE {
+        integer inventoryid PK
+        integer quantityinstock
+        integer minimumthreshold
+        character_varying_50 batchnumber UK
+        date expirationdate
+    }
+    PATIENT {
+        character_9 id PK
+        character_varying_50 firstname
+        character_varying_50 lastname
+        date dateofbirth
+        character_varying_10 gender
+        character_varying_15 phone
+        character_varying_100 address
+        integer wardid FK
+    }
+    PRESCRIPTION {
+        integer prescriptioncode PK
+        date dateissued
+        character_varying_255 doseinstructions
+        integer quantityrequested
+        character_varying_20 urgencystatus
+        character_varying_20 status
+        character_varying_9 patientid FK
+        character_varying_20 doctorid FK
+        integer dispenseid FK
+        integer medicationcode FK
+    }
+    REGULARMED {
+        integer medicationcode PK,FK
+    }
+    SPECIALMED {
+        integer medicationcode PK,FK
+        character_varying_50 safecode
+    }
+    WARD {
+        integer wardid PK
+        integer floor
+        character_varying_50 wardtype
+        integer capacity
+        character_9 headnumid
+        character_varying_15 phone
+    }
+    DISPENSING ||--o{ DRAWN_FROM : links
+    MEDWAREHOUSE ||--o{ DRAWN_FROM : links
+    MEDICATION }o--|| MEDWAREHOUSE : "Stocked in"
+    PATIENT }o--|| WARD : "Assigned to"
+    PRESCRIPTION }o--o| DISPENSING : "Fulfilled by"
+    PRESCRIPTION }o--|| DOCTOR : "Issued by"
+    PRESCRIPTION }o--|| MEDICATION : "Orders drug"
+    PRESCRIPTION }o--|| PATIENT : "Prescribed to"
+    MEDICATION ||--o| FRIDGEMED : ISA
+    MEDICATION ||--o| REGULARMED : ISA
+    MEDICATION ||--o| SPECIALMED : ISA

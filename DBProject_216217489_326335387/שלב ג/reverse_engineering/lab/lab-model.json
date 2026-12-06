@@ -1,0 +1,929 @@
+{
+  "entities": {
+    "doctor": {
+      "rule": "R1",
+      "kind": "entity"
+    },
+    "labalert": {
+      "rule": "R1",
+      "kind": "entity"
+    },
+    "labtechnician": {
+      "rule": "R1",
+      "kind": "entity"
+    },
+    "labtest": {
+      "rule": "R1",
+      "kind": "entity"
+    },
+    "patient": {
+      "rule": "R1",
+      "kind": "entity"
+    },
+    "testorder": {
+      "rule": "R1",
+      "kind": "entity"
+    },
+    "testresult": {
+      "rule": "R1",
+      "kind": "entity"
+    },
+    "testtype": {
+      "rule": "R1",
+      "kind": "entity"
+    }
+  },
+  "relationships": [
+    {
+      "name": "Flags",
+      "ends": [
+        {
+          "table": "labalert",
+          "min": 0,
+          "max": "many"
+        },
+        {
+          "table": "testresult",
+          "min": 1,
+          "max": "one"
+        }
+      ],
+      "keys": [
+        {
+          "kind": "f",
+          "name": "fk_labalert_result",
+          "target": "testresult",
+          "columns": [
+            "resultid"
+          ],
+          "tablename": "labalert",
+          "validated": true,
+          "definition": "FOREIGN KEY (resultid) REFERENCES testresult(resultid)",
+          "target_columns": [
+            "resultid"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Belongs to",
+      "ends": [
+        {
+          "table": "labtest",
+          "min": 0,
+          "max": "many"
+        },
+        {
+          "table": "testorder",
+          "min": 1,
+          "max": "one"
+        }
+      ],
+      "keys": [
+        {
+          "kind": "f",
+          "name": "fk_labtest_order",
+          "target": "testorder",
+          "columns": [
+            "orderid"
+          ],
+          "tablename": "labtest",
+          "validated": true,
+          "definition": "FOREIGN KEY (orderid) REFERENCES testorder(orderid)",
+          "target_columns": [
+            "orderid"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Performed by",
+      "ends": [
+        {
+          "table": "labtest",
+          "min": 0,
+          "max": "many"
+        },
+        {
+          "table": "labtechnician",
+          "min": 0,
+          "max": "one"
+        }
+      ],
+      "keys": [
+        {
+          "kind": "f",
+          "name": "fk_labtest_technician",
+          "target": "labtechnician",
+          "columns": [
+            "technicianid"
+          ],
+          "tablename": "labtest",
+          "validated": true,
+          "definition": "FOREIGN KEY (technicianid) REFERENCES labtechnician(technicianid)",
+          "target_columns": [
+            "technicianid"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Classified as",
+      "ends": [
+        {
+          "table": "labtest",
+          "min": 0,
+          "max": "many"
+        },
+        {
+          "table": "testtype",
+          "min": 1,
+          "max": "one"
+        }
+      ],
+      "keys": [
+        {
+          "kind": "f",
+          "name": "fk_labtest_type",
+          "target": "testtype",
+          "columns": [
+            "testtypeid"
+          ],
+          "tablename": "labtest",
+          "validated": true,
+          "definition": "FOREIGN KEY (testtypeid) REFERENCES testtype(testtypeid)",
+          "target_columns": [
+            "testtypeid"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Requested by",
+      "ends": [
+        {
+          "table": "testorder",
+          "min": 0,
+          "max": "many"
+        },
+        {
+          "table": "doctor",
+          "min": 1,
+          "max": "one"
+        }
+      ],
+      "keys": [
+        {
+          "kind": "f",
+          "name": "fk_testorder_doctor",
+          "target": "doctor",
+          "columns": [
+            "doctorid"
+          ],
+          "tablename": "testorder",
+          "validated": true,
+          "definition": "FOREIGN KEY (doctorid) REFERENCES doctor(doctorid)",
+          "target_columns": [
+            "doctorid"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Requested for",
+      "ends": [
+        {
+          "table": "testorder",
+          "min": 0,
+          "max": "many"
+        },
+        {
+          "table": "patient",
+          "min": 1,
+          "max": "one"
+        }
+      ],
+      "keys": [
+        {
+          "kind": "f",
+          "name": "fk_testorder_patient",
+          "target": "patient",
+          "columns": [
+            "patientid"
+          ],
+          "tablename": "testorder",
+          "validated": true,
+          "definition": "FOREIGN KEY (patientid) REFERENCES patient(patientid)",
+          "target_columns": [
+            "patientid"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Reports on",
+      "ends": [
+        {
+          "table": "testresult",
+          "min": 0,
+          "max": "one"
+        },
+        {
+          "table": "labtest",
+          "min": 1,
+          "max": "one"
+        }
+      ],
+      "keys": [
+        {
+          "kind": "f",
+          "name": "fk_testresult_labtest",
+          "target": "labtest",
+          "columns": [
+            "labtestid"
+          ],
+          "tablename": "testresult",
+          "validated": true,
+          "definition": "FOREIGN KEY (labtestid) REFERENCES labtest(labtestid)",
+          "target_columns": [
+            "labtestid"
+          ]
+        }
+      ]
+    }
+  ],
+  "hierarchies": {},
+  "tables": {
+    "doctor": {
+      "columns": [
+        {
+          "name": "doctorid",
+          "type": "integer",
+          "default": null,
+          "identity": "d",
+          "position": 1,
+          "required": true,
+          "tablename": "doctor"
+        },
+        {
+          "name": "licensenumber",
+          "type": "character varying(20)",
+          "default": null,
+          "identity": null,
+          "position": 2,
+          "required": true,
+          "tablename": "doctor"
+        },
+        {
+          "name": "firstname",
+          "type": "character varying(50)",
+          "default": null,
+          "identity": null,
+          "position": 3,
+          "required": true,
+          "tablename": "doctor"
+        },
+        {
+          "name": "lastname",
+          "type": "character varying(50)",
+          "default": null,
+          "identity": null,
+          "position": 4,
+          "required": true,
+          "tablename": "doctor"
+        },
+        {
+          "name": "specialty",
+          "type": "character varying(60)",
+          "default": null,
+          "identity": null,
+          "position": 5,
+          "required": true,
+          "tablename": "doctor"
+        },
+        {
+          "name": "phone",
+          "type": "character varying(15)",
+          "default": null,
+          "identity": null,
+          "position": 6,
+          "required": false,
+          "tablename": "doctor"
+        }
+      ],
+      "pk": [
+        "doctorid"
+      ],
+      "fks": [],
+      "unique": [
+        [
+          "licensenumber"
+        ]
+      ]
+    },
+    "labalert": {
+      "columns": [
+        {
+          "name": "alertid",
+          "type": "integer",
+          "default": null,
+          "identity": "d",
+          "position": 1,
+          "required": true,
+          "tablename": "labalert"
+        },
+        {
+          "name": "severity",
+          "type": "character varying(20)",
+          "default": null,
+          "identity": null,
+          "position": 2,
+          "required": true,
+          "tablename": "labalert"
+        },
+        {
+          "name": "message",
+          "type": "text",
+          "default": null,
+          "identity": null,
+          "position": 3,
+          "required": true,
+          "tablename": "labalert"
+        },
+        {
+          "name": "createdat",
+          "type": "timestamp without time zone",
+          "default": "CURRENT_TIMESTAMP",
+          "identity": null,
+          "position": 4,
+          "required": true,
+          "tablename": "labalert"
+        },
+        {
+          "name": "status",
+          "type": "character varying(30)",
+          "default": "'Open'::character varying",
+          "identity": null,
+          "position": 5,
+          "required": true,
+          "tablename": "labalert"
+        },
+        {
+          "name": "acknowledgedat",
+          "type": "timestamp without time zone",
+          "default": null,
+          "identity": null,
+          "position": 6,
+          "required": false,
+          "tablename": "labalert"
+        },
+        {
+          "name": "resultid",
+          "type": "integer",
+          "default": null,
+          "identity": null,
+          "position": 7,
+          "required": true,
+          "tablename": "labalert"
+        }
+      ],
+      "pk": [
+        "alertid"
+      ],
+      "fks": [
+        {
+          "kind": "f",
+          "name": "fk_labalert_result",
+          "target": "testresult",
+          "columns": [
+            "resultid"
+          ],
+          "tablename": "labalert",
+          "validated": true,
+          "definition": "FOREIGN KEY (resultid) REFERENCES testresult(resultid)",
+          "target_columns": [
+            "resultid"
+          ]
+        }
+      ],
+      "unique": []
+    },
+    "labtechnician": {
+      "columns": [
+        {
+          "name": "technicianid",
+          "type": "integer",
+          "default": null,
+          "identity": "d",
+          "position": 1,
+          "required": true,
+          "tablename": "labtechnician"
+        },
+        {
+          "name": "firstname",
+          "type": "character varying(50)",
+          "default": null,
+          "identity": null,
+          "position": 2,
+          "required": true,
+          "tablename": "labtechnician"
+        },
+        {
+          "name": "lastname",
+          "type": "character varying(50)",
+          "default": null,
+          "identity": null,
+          "position": 3,
+          "required": true,
+          "tablename": "labtechnician"
+        },
+        {
+          "name": "certificationnumber",
+          "type": "character varying(30)",
+          "default": null,
+          "identity": null,
+          "position": 4,
+          "required": true,
+          "tablename": "labtechnician"
+        },
+        {
+          "name": "certificationexpireson",
+          "type": "date",
+          "default": null,
+          "identity": null,
+          "position": 5,
+          "required": true,
+          "tablename": "labtechnician"
+        },
+        {
+          "name": "phone",
+          "type": "character varying(15)",
+          "default": null,
+          "identity": null,
+          "position": 6,
+          "required": false,
+          "tablename": "labtechnician"
+        }
+      ],
+      "pk": [
+        "technicianid"
+      ],
+      "fks": [],
+      "unique": [
+        [
+          "certificationnumber"
+        ]
+      ]
+    },
+    "labtest": {
+      "columns": [
+        {
+          "name": "labtestid",
+          "type": "integer",
+          "default": null,
+          "identity": "d",
+          "position": 1,
+          "required": true,
+          "tablename": "labtest"
+        },
+        {
+          "name": "status",
+          "type": "character varying(30)",
+          "default": "'Scheduled'::character varying",
+          "identity": null,
+          "position": 2,
+          "required": true,
+          "tablename": "labtest"
+        },
+        {
+          "name": "performedlocation",
+          "type": "character varying(100)",
+          "default": null,
+          "identity": null,
+          "position": 3,
+          "required": false,
+          "tablename": "labtest"
+        },
+        {
+          "name": "scheduledat",
+          "type": "timestamp without time zone",
+          "default": null,
+          "identity": null,
+          "position": 4,
+          "required": false,
+          "tablename": "labtest"
+        },
+        {
+          "name": "startedat",
+          "type": "timestamp without time zone",
+          "default": null,
+          "identity": null,
+          "position": 5,
+          "required": false,
+          "tablename": "labtest"
+        },
+        {
+          "name": "completedat",
+          "type": "timestamp without time zone",
+          "default": null,
+          "identity": null,
+          "position": 6,
+          "required": false,
+          "tablename": "labtest"
+        },
+        {
+          "name": "orderid",
+          "type": "integer",
+          "default": null,
+          "identity": null,
+          "position": 7,
+          "required": true,
+          "tablename": "labtest"
+        },
+        {
+          "name": "testtypeid",
+          "type": "integer",
+          "default": null,
+          "identity": null,
+          "position": 8,
+          "required": true,
+          "tablename": "labtest"
+        },
+        {
+          "name": "technicianid",
+          "type": "integer",
+          "default": null,
+          "identity": null,
+          "position": 9,
+          "required": false,
+          "tablename": "labtest"
+        }
+      ],
+      "pk": [
+        "labtestid"
+      ],
+      "fks": [
+        {
+          "kind": "f",
+          "name": "fk_labtest_order",
+          "target": "testorder",
+          "columns": [
+            "orderid"
+          ],
+          "tablename": "labtest",
+          "validated": true,
+          "definition": "FOREIGN KEY (orderid) REFERENCES testorder(orderid)",
+          "target_columns": [
+            "orderid"
+          ]
+        },
+        {
+          "kind": "f",
+          "name": "fk_labtest_technician",
+          "target": "labtechnician",
+          "columns": [
+            "technicianid"
+          ],
+          "tablename": "labtest",
+          "validated": true,
+          "definition": "FOREIGN KEY (technicianid) REFERENCES labtechnician(technicianid)",
+          "target_columns": [
+            "technicianid"
+          ]
+        },
+        {
+          "kind": "f",
+          "name": "fk_labtest_type",
+          "target": "testtype",
+          "columns": [
+            "testtypeid"
+          ],
+          "tablename": "labtest",
+          "validated": true,
+          "definition": "FOREIGN KEY (testtypeid) REFERENCES testtype(testtypeid)",
+          "target_columns": [
+            "testtypeid"
+          ]
+        }
+      ],
+      "unique": []
+    },
+    "patient": {
+      "columns": [
+        {
+          "name": "patientid",
+          "type": "integer",
+          "default": null,
+          "identity": "d",
+          "position": 1,
+          "required": true,
+          "tablename": "patient"
+        },
+        {
+          "name": "idnumber",
+          "type": "character varying(9)",
+          "default": null,
+          "identity": null,
+          "position": 2,
+          "required": true,
+          "tablename": "patient"
+        },
+        {
+          "name": "firstname",
+          "type": "character varying(50)",
+          "default": null,
+          "identity": null,
+          "position": 3,
+          "required": true,
+          "tablename": "patient"
+        },
+        {
+          "name": "lastname",
+          "type": "character varying(50)",
+          "default": null,
+          "identity": null,
+          "position": 4,
+          "required": true,
+          "tablename": "patient"
+        },
+        {
+          "name": "dateofbirth",
+          "type": "date",
+          "default": null,
+          "identity": null,
+          "position": 5,
+          "required": true,
+          "tablename": "patient"
+        },
+        {
+          "name": "gender",
+          "type": "character varying(10)",
+          "default": null,
+          "identity": null,
+          "position": 6,
+          "required": false,
+          "tablename": "patient"
+        },
+        {
+          "name": "phone",
+          "type": "character varying(15)",
+          "default": null,
+          "identity": null,
+          "position": 7,
+          "required": false,
+          "tablename": "patient"
+        }
+      ],
+      "pk": [
+        "patientid"
+      ],
+      "fks": [],
+      "unique": [
+        [
+          "idnumber"
+        ]
+      ]
+    },
+    "testorder": {
+      "columns": [
+        {
+          "name": "orderid",
+          "type": "integer",
+          "default": null,
+          "identity": "d",
+          "position": 1,
+          "required": true,
+          "tablename": "testorder"
+        },
+        {
+          "name": "orderedat",
+          "type": "timestamp without time zone",
+          "default": "CURRENT_TIMESTAMP",
+          "identity": null,
+          "position": 2,
+          "required": true,
+          "tablename": "testorder"
+        },
+        {
+          "name": "priority",
+          "type": "character varying(20)",
+          "default": "'Routine'::character varying",
+          "identity": null,
+          "position": 3,
+          "required": true,
+          "tablename": "testorder"
+        },
+        {
+          "name": "notes",
+          "type": "text",
+          "default": null,
+          "identity": null,
+          "position": 4,
+          "required": false,
+          "tablename": "testorder"
+        },
+        {
+          "name": "patientid",
+          "type": "integer",
+          "default": null,
+          "identity": null,
+          "position": 5,
+          "required": true,
+          "tablename": "testorder"
+        },
+        {
+          "name": "doctorid",
+          "type": "integer",
+          "default": null,
+          "identity": null,
+          "position": 6,
+          "required": true,
+          "tablename": "testorder"
+        }
+      ],
+      "pk": [
+        "orderid"
+      ],
+      "fks": [
+        {
+          "kind": "f",
+          "name": "fk_testorder_doctor",
+          "target": "doctor",
+          "columns": [
+            "doctorid"
+          ],
+          "tablename": "testorder",
+          "validated": true,
+          "definition": "FOREIGN KEY (doctorid) REFERENCES doctor(doctorid)",
+          "target_columns": [
+            "doctorid"
+          ]
+        },
+        {
+          "kind": "f",
+          "name": "fk_testorder_patient",
+          "target": "patient",
+          "columns": [
+            "patientid"
+          ],
+          "tablename": "testorder",
+          "validated": true,
+          "definition": "FOREIGN KEY (patientid) REFERENCES patient(patientid)",
+          "target_columns": [
+            "patientid"
+          ]
+        }
+      ],
+      "unique": []
+    },
+    "testresult": {
+      "columns": [
+        {
+          "name": "resultid",
+          "type": "integer",
+          "default": null,
+          "identity": "d",
+          "position": 1,
+          "required": true,
+          "tablename": "testresult"
+        },
+        {
+          "name": "numericvalue",
+          "type": "numeric(12,3)",
+          "default": null,
+          "identity": null,
+          "position": 2,
+          "required": false,
+          "tablename": "testresult"
+        },
+        {
+          "name": "textvalue",
+          "type": "text",
+          "default": null,
+          "identity": null,
+          "position": 3,
+          "required": false,
+          "tablename": "testresult"
+        },
+        {
+          "name": "unit",
+          "type": "character varying(30)",
+          "default": null,
+          "identity": null,
+          "position": 4,
+          "required": false,
+          "tablename": "testresult"
+        },
+        {
+          "name": "resultedat",
+          "type": "timestamp without time zone",
+          "default": "CURRENT_TIMESTAMP",
+          "identity": null,
+          "position": 5,
+          "required": true,
+          "tablename": "testresult"
+        },
+        {
+          "name": "isabnormal",
+          "type": "boolean",
+          "default": "false",
+          "identity": null,
+          "position": 6,
+          "required": true,
+          "tablename": "testresult"
+        },
+        {
+          "name": "labtestid",
+          "type": "integer",
+          "default": null,
+          "identity": null,
+          "position": 7,
+          "required": true,
+          "tablename": "testresult"
+        }
+      ],
+      "pk": [
+        "resultid"
+      ],
+      "fks": [
+        {
+          "kind": "f",
+          "name": "fk_testresult_labtest",
+          "target": "labtest",
+          "columns": [
+            "labtestid"
+          ],
+          "tablename": "testresult",
+          "validated": true,
+          "definition": "FOREIGN KEY (labtestid) REFERENCES labtest(labtestid)",
+          "target_columns": [
+            "labtestid"
+          ]
+        }
+      ],
+      "unique": [
+        [
+          "labtestid"
+        ]
+      ]
+    },
+    "testtype": {
+      "columns": [
+        {
+          "name": "testtypeid",
+          "type": "integer",
+          "default": null,
+          "identity": "d",
+          "position": 1,
+          "required": true,
+          "tablename": "testtype"
+        },
+        {
+          "name": "testcode",
+          "type": "character varying(30)",
+          "default": null,
+          "identity": null,
+          "position": 2,
+          "required": true,
+          "tablename": "testtype"
+        },
+        {
+          "name": "testname",
+          "type": "character varying(100)",
+          "default": null,
+          "identity": null,
+          "position": 3,
+          "required": true,
+          "tablename": "testtype"
+        },
+        {
+          "name": "category",
+          "type": "character varying(60)",
+          "default": null,
+          "identity": null,
+          "position": 4,
+          "required": false,
+          "tablename": "testtype"
+        },
+        {
+          "name": "defaultunit",
+          "type": "character varying(30)",
+          "default": null,
+          "identity": null,
+          "position": 5,
+          "required": false,
+          "tablename": "testtype"
+        }
+      ],
+      "pk": [
+        "testtypeid"
+      ],
+      "fks": [],
+      "unique": [
+        [
+          "testcode"
+        ]
+      ]
+    }
+  }
+}

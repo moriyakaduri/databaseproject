@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1718" height="751" viewBox="0 0 1718 751">
+<rect width="100%" height="100%" fill="#f6f8fb"/>
+<text x="32" y="40" font-family="Arial,sans-serif" font-size="24" fill="#203347" font-weight="700">Lab  /  Entity–relationship model</text>
+<text x="32" y="62" font-family="Arial,sans-serif" font-size="12" fill="#203347" font-weight="400">Local catalog rendering  |  Violet = cross-department monitoring  |  Dashed = ISA</text>
+<line x1="1420" y1="155" x2="1420" y2="138" stroke="#697c93" stroke-width="2"/>
+<line x1="1420" y1="138" x2="1011" y2="138" stroke="#697c93" stroke-width="2"/>
+<line x1="1011" y1="138" x2="1011" y2="155" stroke="#697c93" stroke-width="2"/>
+<line x1="582" y1="300" x2="582" y2="461" stroke="#697c93" stroke-width="2"/>
+<line x1="602" y1="155" x2="602" y2="125" stroke="#697c93" stroke-width="2"/>
+<line x1="602" y1="125" x2="193" y2="125" stroke="#697c93" stroke-width="2"/>
+<line x1="193" y1="125" x2="193" y2="155" stroke="#697c93" stroke-width="2"/>
+<line x1="602" y1="300" x2="193" y2="461" stroke="#697c93" stroke-width="2"/>
+<line x1="602" y1="461" x2="602" y2="444" stroke="#697c93" stroke-width="2"/>
+<line x1="602" y1="444" x2="1420" y2="444" stroke="#697c93" stroke-width="2"/>
+<line x1="1420" y1="444" x2="1420" y2="461" stroke="#697c93" stroke-width="2"/>
+<line x1="602" y1="461" x2="602" y2="431" stroke="#697c93" stroke-width="2"/>
+<line x1="602" y1="431" x2="1011" y2="431" stroke="#697c93" stroke-width="2"/>
+<line x1="1011" y1="431" x2="1011" y2="461" stroke="#697c93" stroke-width="2"/>
+<line x1="1011" y1="155" x2="1011" y2="112" stroke="#697c93" stroke-width="2"/>
+<line x1="1011" y1="112" x2="602" y2="112" stroke="#697c93" stroke-width="2"/>
+<line x1="602" y1="112" x2="602" y2="155" stroke="#697c93" stroke-width="2"/>
+<rect x="1167" y="123" width="96" height="17" rx="3" fill="#f6f8fb"/>
+<text x="1172" y="135" font-family="Arial,sans-serif" font-size="11" fill="#697c93" font-weight="700">0..N  Flags  1</text>
+<rect x="519" y="344" width="126" height="17" rx="3" fill="#f6f8fb"/>
+<text x="524" y="356" font-family="Arial,sans-serif" font-size="11" fill="#697c93" font-weight="700">0..N  Belongs to  1</text>
+<rect x="319" y="110" width="156" height="17" rx="3" fill="#f6f8fb"/>
+<text x="324" y="122" font-family="Arial,sans-serif" font-size="11" fill="#697c93" font-weight="700">0..N  Performed by  0..1</text>
+<rect x="305" y="376" width="144" height="17" rx="3" fill="#f6f8fb"/>
+<text x="310" y="388" font-family="Arial,sans-serif" font-size="11" fill="#697c93" font-weight="700">0..N  Classified as  1</text>
+<rect x="942" y="429" width="138" height="17" rx="3" fill="#f6f8fb"/>
+<text x="947" y="441" font-family="Arial,sans-serif" font-size="11" fill="#697c93" font-weight="700">0..N  Requested by  1</text>
+<rect x="734" y="416" width="144" height="17" rx="3" fill="#f6f8fb"/>
+<text x="739" y="428" font-family="Arial,sans-serif" font-size="11" fill="#697c93" font-weight="700">0..N  Requested for  1</text>
+<rect x="743" y="97" width="126" height="17" rx="3" fill="#f6f8fb"/>
+<text x="748" y="109" font-family="Arial,sans-serif" font-size="11" fill="#697c93" font-weight="700">0..1  Reports on  1</text>
+<rect x="31" y="155" width="325" height="145" rx="5" fill="white" stroke="#cad4de"/>
+<rect x="31" y="155" width="325" height="29" rx="4" fill="#183b59"/>
+<text x="43" y="175" font-family="Arial,sans-serif" font-size="14" fill="white" font-weight="700">LABTECHNICIAN</text>
+<text x="43" y="202" font-family="Arial,sans-serif" font-size="12" fill="#203347" font-weight="400">technicianid  integer · PK</text>
+<text x="43" y="220" font-family="Arial,sans-serif" font-size="12" fill="#203347" font-weight="400">firstname  character varying(50)</text>
+<text x="43" y="238" font-family="Arial,sans-serif" font-size="12" fill="#203347" font-weight="400">lastname  character varying(50)</text>
+<text x="43" y="256" font-family="Arial,sans-serif" font-size="12" fill="#203347" font-weight="400">certificationnumber  character varying(30)</text>
+<text x="43" y="274" font-family="Arial,sans-serif" font-size="12" fill="#203347" font-weight="400">certificationexpireson  date</text>
+<text x="43" y="292" font-family="Arial,sans-serif" font-size="12" fill="#203347" font-weight="400">phone  character varying(15) · NULL</text>
+<rect x="440" y="155" width="325" height="145" rx="5" fill="white" stroke="#cad4de"/>
+<rect x="440" y="155" width="325" height="29" rx="4" fill="#183b59"/>
+<text x="452" y="175" font-family="Arial,sans-serif" font-size="14" fill="white" font-weight="700">LABTEST</text>
+<text x="452" y="202" font-family="Arial,sans-serif" font-size="12" fill="#203347" font-weight="400">labtestid  integer · PK</text>
+<text x="452" y="220" font-family="Arial,sans-serif" font-size="12" fill="#203347" font-weight="400">status  character varying(30)</text>
+<text x="452" y="238" font-family="Arial,sans-serif" font-size="12" fill="#203347" font-weight="400">performedlocation  character varying(100) · NULL</text>
+<text x="452" y="256" font-family="Arial,sans-serif" font-size="12" fill="#203347" font-weight="400">scheduledat  timestamp without time zone · NULL</text>
+<text x="452" y="274" font-family="Arial,sans-serif" font-size="12" fill="#203347" font-weight="400">startedat  timestamp without time zone · NULL</text>
+<text x="452" y="292" font-family="Arial,sans-serif" font-size="12" fill="#203347" font-weight="400">completedat  timestamp without time zone · NULL</text>
+<rect x="849" y="155" width="325" height="145" rx="5" fill="white" stroke="#cad4de"/>
+<rect x="849" y="155" width="325" height="29" rx="4" fill="#183b59"/>
+<text x="861" y="175" font-family="Arial,sans-serif" font-size="14" fill="white" font-weight="700">TESTRESULT</text>
+<text x="861" y="202" font-family="Arial,sans-serif" font-size="12" fill="#203347" font-weight="400">resultid  integer · PK</text>
+<text x="861" y="220" font-family="Arial,sans-serif" font-size="12" fill="#203347" font-weight="400">numericvalue  numeric(12,3) · NULL</text>
+<text x="861" y="238" font-family="Arial,sans-serif" font-size="12" fill="#203347" font-weight="400">textvalue  text · NULL</text>
+<text x="861" y="256" font-family="Arial,sans-serif" font-size="12" fill="#203347" font-weight="400">unit  character varying(30) · NULL</text>
+<text x="861" y="274" font-family="Arial,sans-serif" font-size="12" fill="#203347" font-weight="400">resultedat  timestamp without time zone</text>
+<text x="861" y="292" font-family="Arial,sans-serif" font-size="12" fill="#203347" font-weight="400">isabnormal  boolean</text>
+<rect x="1258" y="155" width="325" height="145" rx="5" fill="white" stroke="#cad4de"/>
+<rect x="1258" y="155" width="325" height="29" rx="4" fill="#183b59"/>
+<text x="1270" y="175" font-family="Arial,sans-serif" font-size="14" fill="white" font-weight="700">LABALERT</text>
+<text x="1270" y="202" font-family="Arial,sans-serif" font-size="12" fill="#203347" font-weight="400">alertid  integer · PK</text>
+<text x="1270" y="220" font-family="Arial,sans-serif" font-size="12" fill="#203347" font-weight="400">severity  character varying(20)</text>
+<text x="1270" y="238" font-family="Arial,sans-serif" font-size="12" fill="#203347" font-weight="400">message  text</text>
+<text x="1270" y="256" font-family="Arial,sans-serif" font-size="12" fill="#203347" font-weight="400">createdat  timestamp without time zone</text>
+<text x="1270" y="274" font-family="Arial,sans-serif" font-size="12" fill="#203347" font-weight="400">status  character varying(30)</text>
+<text x="1270" y="292" font-family="Arial,sans-serif" font-size="12" fill="#203347" font-weight="400">acknowledgedat  timestamp without time zone · NULL</text>
+<rect x="31" y="461" width="325" height="127" rx="5" fill="white" stroke="#cad4de"/>
+<rect x="31" y="461" width="325" height="29" rx="4" fill="#183b59"/>
+<text x="43" y="481" font-family="Arial,sans-serif" font-size="14" fill="white" font-weight="700">TESTTYPE</text>
+<text x="43" y="508" font-family="Arial,sans-serif" font-size="12" fill="#203347" font-weight="400">testtypeid  integer · PK</text>
+<text x="43" y="526" font-family="Arial,sans-serif" font-size="12" fill="#203347" font-weight="400">testcode  character varying(30)</text>
+<text x="43" y="544" font-family="Arial,sans-serif" font-size="12" fill="#203347" font-weight="400">testname  character varying(100)</text>
+<text x="43" y="562" font-family="Arial,sans-serif" font-size="12" fill="#203347" font-weight="400">category  character varying(60) · NULL</text>
+<text x="43" y="580" font-family="Arial,sans-serif" font-size="12" fill="#203347" font-weight="400">defaultunit  character varying(30) · NULL</text>
+<rect x="440" y="461" width="325" height="109" rx="5" fill="white" stroke="#cad4de"/>
+<rect x="440" y="461" width="325" height="29" rx="4" fill="#183b59"/>
+<text x="452" y="481" font-family="Arial,sans-serif" font-size="14" fill="white" font-weight="700">TESTORDER</text>
+<text x="452" y="508" font-family="Arial,sans-serif" font-size="12" fill="#203347" font-weight="400">orderid  integer · PK</text>
+<text x="452" y="526" font-family="Arial,sans-serif" font-size="12" fill="#203347" font-weight="400">orderedat  timestamp without time zone</text>
+<text x="452" y="544" font-family="Arial,sans-serif" font-size="12" fill="#203347" font-weight="400">priority  character varying(20)</text>
+<text x="452" y="562" font-family="Arial,sans-serif" font-size="12" fill="#203347" font-weight="400">notes  text · NULL</text>
+<rect x="849" y="461" width="325" height="163" rx="5" fill="white" stroke="#cad4de"/>
+<rect x="849" y="461" width="325" height="29" rx="4" fill="#183b59"/>
+<text x="861" y="481" font-family="Arial,sans-serif" font-size="14" fill="white" font-weight="700">PATIENT</text>
+<text x="861" y="508" font-family="Arial,sans-serif" font-size="12" fill="#203347" font-weight="400">patientid  integer · PK</text>
+<text x="861" y="526" font-family="Arial,sans-serif" font-size="12" fill="#203347" font-weight="400">idnumber  character varying(9)</text>
+<text x="861" y="544" font-family="Arial,sans-serif" font-size="12" fill="#203347" font-weight="400">firstname  character varying(50)</text>
+<text x="861" y="562" font-family="Arial,sans-serif" font-size="12" fill="#203347" font-weight="400">lastname  character varying(50)</text>
+<text x="861" y="580" font-family="Arial,sans-serif" font-size="12" fill="#203347" font-weight="400">dateofbirth  date</text>
+<text x="861" y="598" font-family="Arial,sans-serif" font-size="12" fill="#203347" font-weight="400">gender  character varying(10) · NULL</text>
+<text x="861" y="616" font-family="Arial,sans-serif" font-size="12" fill="#203347" font-weight="400">phone  character varying(15) · NULL</text>
+<rect x="1258" y="461" width="325" height="145" rx="5" fill="white" stroke="#cad4de"/>
+<rect x="1258" y="461" width="325" height="29" rx="4" fill="#183b59"/>
+<text x="1270" y="481" font-family="Arial,sans-serif" font-size="14" fill="white" font-weight="700">DOCTOR</text>
+<text x="1270" y="508" font-family="Arial,sans-serif" font-size="12" fill="#203347" font-weight="400">doctorid  integer · PK</text>
+<text x="1270" y="526" font-family="Arial,sans-serif" font-size="12" fill="#203347" font-weight="400">licensenumber  character varying(20)</text>
+<text x="1270" y="544" font-family="Arial,sans-serif" font-size="12" fill="#203347" font-weight="400">firstname  character varying(50)</text>
+<text x="1270" y="562" font-family="Arial,sans-serif" font-size="12" fill="#203347" font-weight="400">lastname  character varying(50)</text>
+<text x="1270" y="580" font-family="Arial,sans-serif" font-size="12" fill="#203347" font-weight="400">specialty  character varying(60)</text>
+<text x="1270" y="598" font-family="Arial,sans-serif" font-size="12" fill="#203347" font-weight="400">phone  character varying(15) · NULL</text>
+</svg>

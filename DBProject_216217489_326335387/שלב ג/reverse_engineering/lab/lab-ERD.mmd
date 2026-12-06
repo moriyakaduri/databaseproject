@@ -1,0 +1,70 @@
+erDiagram
+    DOCTOR {
+        integer doctorid PK
+        character_varying_20 licensenumber UK
+        character_varying_50 firstname
+        character_varying_50 lastname
+        character_varying_60 specialty
+        character_varying_15 phone
+    }
+    LABALERT {
+        integer alertid PK
+        character_varying_20 severity
+        text message
+        timestamp_without_time_zone createdat
+        character_varying_30 status
+        timestamp_without_time_zone acknowledgedat
+    }
+    LABTECHNICIAN {
+        integer technicianid PK
+        character_varying_50 firstname
+        character_varying_50 lastname
+        character_varying_30 certificationnumber UK
+        date certificationexpireson
+        character_varying_15 phone
+    }
+    LABTEST {
+        integer labtestid PK
+        character_varying_30 status
+        character_varying_100 performedlocation
+        timestamp_without_time_zone scheduledat
+        timestamp_without_time_zone startedat
+        timestamp_without_time_zone completedat
+    }
+    PATIENT {
+        integer patientid PK
+        character_varying_9 idnumber UK
+        character_varying_50 firstname
+        character_varying_50 lastname
+        date dateofbirth
+        character_varying_10 gender
+        character_varying_15 phone
+    }
+    TESTORDER {
+        integer orderid PK
+        timestamp_without_time_zone orderedat
+        character_varying_20 priority
+        text notes
+    }
+    TESTRESULT {
+        integer resultid PK
+        numeric_12_3 numericvalue
+        text textvalue
+        character_varying_30 unit
+        timestamp_without_time_zone resultedat
+        boolean isabnormal
+    }
+    TESTTYPE {
+        integer testtypeid PK
+        character_varying_30 testcode UK
+        character_varying_100 testname
+        character_varying_60 category
+        character_varying_30 defaultunit
+    }
+    LABALERT }o--|| TESTRESULT : "Flags"
+    LABTEST }o--|| TESTORDER : "Belongs to"
+    LABTEST }o--o| LABTECHNICIAN : "Performed by"
+    LABTEST }o--|| TESTTYPE : "Classified as"
+    TESTORDER }o--|| DOCTOR : "Requested by"
+    TESTORDER }o--|| PATIENT : "Requested for"
+    TESTRESULT |o--|| LABTEST : "Reports on"

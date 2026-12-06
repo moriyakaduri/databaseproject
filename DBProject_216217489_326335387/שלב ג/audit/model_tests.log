@@ -1,0 +1,11 @@
+test_association (test_rules.Rules.test_association) ... ok
+test_multivalued (test_rules.Rules.test_multivalued) ... ok
+test_strong (test_rules.Rules.test_strong) ... ok
+test_subtype (test_rules.Rules.test_subtype) ... ok
+test_unique_fk (test_rules.Rules.test_unique_fk) ... ok
+test_weak (test_rules.Rules.test_weak) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+OK
