@@ -1,0 +1,1 @@
+PASS: portable shell rebuild, Stage B replay and both backup restores match business-table fingerprints.

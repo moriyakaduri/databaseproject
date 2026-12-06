@@ -1,0 +1,48 @@
+Timing is on.
+Checking restored records, staged-schema cleanup and view coverage
+CREATE TABLE
+Time: 11.893 ms
+INSERT 0 31
+Time: 1255.013 ms (00:01.255)
+          check_name          | ok 
+------------------------------+----
+ pharmacy schema removed      | t
+ patients                     | t
+ doctors                      | t
+ pharmacy patients            | t
+ pharmacy doctors             | t
+ prescriptions                | t
+ dispensing                   | t
+ drawn_from                   | t
+ fridgemed                    | t
+ specialmed                   | t
+ regularmed                   | t
+ ward                         | t
+ medwarehouse                 | t
+ medication                   | t
+ testtype                     | t
+ labtechnician                | t
+ testorder                    | t
+ labtest                      | t
+ testresult                   | t
+ labalert                     | t
+ ingredient catalog           | t
+ monitoring rules             | t
+ public RxNorm identifiers    | t
+ public LOINC mappings        | t
+ foreign keys                 | t
+ laboratory view              | t
+ pharmacy view                | t
+ monitoring view              | t
+ license conflicts            | t
+ monitoring subject           | t
+ scheduled tests lack results | t
+(31 rows)
+
+Time: 0.720 ms
+ verification 
+--------------
+ PASS
+(1 row)
+
+Time: 0.209 ms
