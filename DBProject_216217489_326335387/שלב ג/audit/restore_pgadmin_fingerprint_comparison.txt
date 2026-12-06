@@ -1,0 +1,1 @@
+PASS: all 19 pgAdmin restore fingerprints match the Stage C submission.

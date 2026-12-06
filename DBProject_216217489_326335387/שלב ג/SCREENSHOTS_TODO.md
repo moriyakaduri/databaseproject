@@ -1,10 +1,12 @@
-# השלמת צילומי ההגשה
+# השלמות לפני הגשת שלב ג׳
 
-| צילום | פעולה | שם יעד |
+צילומי pgAdmin של שלושת המבטים, שש השאילתות ושחזור `backup3` הושלמו. [אינדקס הצילומים](screenshots/README.md).
+
+| מה נשאר | פעולה | יעד |
 |---|---|---|
-| ארבעה תרשימי ERDPlus | התחברי ל־ERDPlus וייבאי את ארבעת קובצי המקור שבטבלת התרשימים. בדקי את פריסת הקשרים, שדות FK והירושה, וייצאי תמונה מכל תרשים | `diagrams/erdplus-export/pharmacy-DSD.png`, `pharmacy-ERD.png`, `integrated-ERD.png`, `integrated-DSD.png` |
-| שלושה מבטים ושש שאילתות | פתחי Query Tool ב־hospital_integrated. הריצי את הקטעים מ־ViewQueries.sql בנפרד, ללא הוראות המטא של psql. שמרי קוד ותוצאות בתמונה | `screenshots/views/view-1.png` עד `view-3.png`, `query-1-1.png` עד `query-3-2.png` |
-| שחזור מקומי ב־pgAdmin | התחברי לשרת של שלב ג׳, צרי בסיס `stage_c_restore_pgadmin`, שחזרי את backup3.dump וצלמי את הודעת ההצלחה והספירות | `screenshots/pgadmin/restore.png`, `counts.png` |
-| השחזור במחשב השני | עקבי אחר הוראות השותפה והעלי את הצילומים והלוגים | `screenshots/partner/` |
+| ארבעה ייצואי ERDPlus | התחברות לחשבון ב־ERDPlus. להעלות את ארבעת קובצי המקור בלבד, לבדוק את פריסת הקשרים, שדות FK וסימוני הירושה, ולהוריד PNG לכל תרשים | `diagrams/erdplus-export/pharmacy-DSD.png`, `pharmacy-ERD.png`, `integrated-ERD.png`, `integrated-DSD.png` |
+| אישור המרצה | להציג את ה־ERD של בית המרקחת ואת ה־ERD המשולב | תיעוד אישור לפי הנחיית המרצה |
+| שחזור במחשב של נועה | להריץ את בדיקות השחזור ולהעלות את הצילומים והלוגים | `screenshots/partner/` ו־`audit/partner/` |
+| תג הגשה | ליצור `stage-c-final` רק לאחר שראיות השחזור במחשב של נועה נכנסו ל־main | GitHub |
 
-[תרשימי המקור](README.md#הינדוס-לאחור-ותרשימים) · [הוראות לשותפה](PARTNER_COMPUTER.md).
+ארבעת הקבצים מוכנים. במסך הניסיון של ERDPlus נמצאה אפשרות שחזור מתרשים שנשמר בדפדפן, והכניסה לחשבון ממתינה להשלמה. [תרשימי המקור](README.md#הינדוס-לאחור-ותרשימים) · [הוראות לשותפה](PARTNER_COMPUTER.md).

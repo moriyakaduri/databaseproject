@@ -11,4 +11,4 @@ docker compose --env-file .env -f docker/docker-compose.yml --profile ai up -d q
 
 פתחו את הפורט 8501 ב־localhost. מצב ברירת המחדל אינו דורש חיבור מודל. להפעלת Gemini הגדירו GEMINI_API_KEY ו־GEMINI_MODEL ב־.env והריצו שוב את פקודת ה־Compose. היישום שולח את השאלה ורשימת תבניות. [תיעוד מודלים רשמי](https://ai.google.dev/gemini-api/docs/models).
 
-[הרצת התבניות ובדיקת הרשאות](DEMO.md). בדיקת ממשק Streamlit וקריאת Gemini ממתינות לסביבה עם Docker או עם התלויות והמפתח.
+[הרצת התבניות ובדיקת הרשאות](DEMO.md). ממשק Streamlit נבדק במצב מקומי והריץ בהצלחה שאלה בעברית מול PostgreSQL. [צילום תוצאה](../../screenshots/query-lab/offline.jpg). החיבור האופציונלי ל־Gemini ממתין למפתח ולמודל.

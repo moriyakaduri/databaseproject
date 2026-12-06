@@ -104,7 +104,7 @@ erDiagram
 | `v_pharmacy_prescriptions` | ניהול מרשמים וניפוק. מחלקה, מטופל, זמינות מלאי וסימון חריגות | **2.1** מרשמים והשלמת ניפוק לפי חודש, מחלקה וסוג תרופה. **2.2** מרשמים פעילים בסיכון למלאי נמוך או לפקיעת אצווה בתוך 90 יום |
 | `v_medication_monitoring_compliance` | מסך ניטור משותף. שורה לכל בדיקה נדרשת למרשם זכאי | **3.1** שיעור השלמה מתוך הדרישות שהושלמו או שמועדן חלף. **3.2** מרשמים פעילים עם תוצאת ניטור חריגה והתראה פתוחה |
 
-[קוד המבטים](Views.sql) · [קוד השאילתות](ViewQueries.sql) · [10 רשומות מכל מבט, תוצאות וזמני מדידה](audit/views_output.md).
+[קוד המבטים](Views.sql) · [קוד השאילתות](ViewQueries.sql) · [10 רשומות מכל מבט, תוצאות וזמני מדידה](audit/views_output.md) · [צילומי pgAdmin של כל המבטים והשאילתות](screenshots/README.md).
 
 ## בונוסים והמשך הפרויקט
 
@@ -116,7 +116,7 @@ erDiagram
 | B4 ניטור חוצה אגפים | נוצרו הזמנות ניטור, תוצאות והתראות. [דוגמה מהבסיס](bonus/monitoring/README.md) |
 | B5 הרשאות מבטים | נדחתה קריאה ישירה לטבלת מרשמים, ונבדק CHECK OPTION. [פלט](bonus/security/demo.log) |
 | B6 מבט ממומש | הושוו שלוש הרצות לכל חלופה. [מדידות](bonus/mview/README.md) |
-| B7 מעבדת שאילתות | הדוחות מופעלים מתבניות קריאה סגורות. [הוראות ומצב בדיקה](bonus/query_lab/README.md) |
+| B7 מעבדת שאילתות | ממשק Streamlit והרצת דוח במצב לא מקוון נבדקו. [הוראות ומצב בדיקה](bonus/query_lab/README.md) |
 | B8 FDW | מדידה על שני שרתי PostgreSQL מקומיים נפרדים. [הדגמה](bonus/fdw/README.md) |
 | B9 CI | קובץ workflow להרצת בנייה ושחזור. הסטטוס נקבע לפי GitHub Actions. [קובץ](../../.github/workflows/stage-c-integration.yml) |
 | B10 תרשימים ב־GitHub | גרסאות Mermaid וקובצי מקור מופיעים בדוח. [אימות DSD](audit/dsd_vs_catalog.txt) |
@@ -125,14 +125,14 @@ erDiagram
 
 ## גיבוי וסטטוס הגשה
 
-שני הפורמטים נוצרו ב־pg_dump 16.16 ושוחזרו לבסיסים ריקים. `Verify.sql` עבר וטביעת נתוני כל טבלה עסקית זהה בין המקור לשחזורים. [backup3.dump](backup3.dump) · [backup3.sql](backup3.sql) · [SHA-256](audit/backup3_sha256.txt) · [פלט שחזור custom](audit/restore_test.log) · [פלט שחזור SQL](audit/restore_plain_verify.log) · [השוואת טביעות](audit/restore_fingerprint_comparison.txt).
+שני הפורמטים נוצרו ב־pg_dump 16.16 ושוחזרו לבסיסים ריקים. גיבוי ה־Custom שוחזר גם דרך pgAdmin 4 9.19 לבסיס ריק ייעודי. כל 31 הבדיקות וטביעות כל 19 הטבלאות תאמו גם בשחזור זה. [צילום תהליך השחזור](screenshots/pgadmin/restore.jpg) · [צילום הספירות](screenshots/pgadmin/counts.jpg). `Verify.sql` עבר וטביעת נתוני כל טבלה עסקית זהה בין המקור לשחזורים. [backup3.dump](backup3.dump) · [backup3.sql](backup3.sql) · [SHA-256](audit/backup3_sha256.txt) · [פלט שחזור custom](audit/restore_test.log) · [פלט שחזור SQL](audit/restore_plain_verify.log) · [השוואת טביעות](audit/restore_fingerprint_comparison.txt).
 
 | דרישה | מצב |
 |---|---|
 | DSD ו־ERD בית מרקחת, ERD משולב ו־DSD משולב | ✅ קבצים ורינדור מקומי, ⏳ ייצוא ERDPlus ואישור המרצה |
 | אינטגרציה על טבלאות משוחזרות והרצת שאילתות שלב ב׳ | ✅ |
 | שני מבטים עסקיים ושתי שאילתות לכל מבט | ✅ מוצגות גם שאילתות למבט הניטור |
-| גיבוי ושחזור | ✅ CLI בשני פורמטים, ⏳ pgAdmin ומחשב שותפה |
+| גיבוי ושחזור | ✅ CLI בשני פורמטים ושחזור pgAdmin, ⏳ מחשב שותפה |
 | תג הגשה `stage-c-final` | ⏳ לאחר כניסת ראיות השותפה ל־main |
 
 [צילומים והשלמות](SCREENSHOTS_TODO.md) · [בעיות פתוחות](audit/ISSUES.md) · [העברה לזוג המקבל](ForReceivingPair/README.md).
