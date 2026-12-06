@@ -44,7 +44,7 @@ REPORTS = {
         'ספירת מרשמים פעילים לפי מחלקה וסוג תרופה.',
         """SELECT wardtype, medication_type, count(*) AS active FROM query_lab.pharmacy
         WHERE prescription_status = 'Active' GROUP BY 1, 2 ORDER BY 3 DESC"""),
-    'refrigerated': Query('כמה מרשמים יש לתרופות בקירור?', ('קירור',),
+    'refrigerated': Query('כמה מרשמים יש לתרופות בקירור?', ('קירור', 'מקרר'),
         'ספירת מרשמים לתרופות בקירור לפי מחלקה.',
         """SELECT wardtype, count(*) AS prescriptions FROM query_lab.pharmacy
         WHERE medication_type = 'Fridge' GROUP BY 1 ORDER BY 2 DESC"""),
@@ -64,7 +64,11 @@ REPORTS = {
 
 
 def route(question):
-    matches = [(sum(word in question.lower() for word in report.keywords), name) for name, report in REPORTS.items()]
+    normalized = question.strip().lower().rstrip('?')
+    for name, report in REPORTS.items():
+        if normalized == report.prompt.lower().rstrip('?'):
+            return name
+    matches = [(sum(word in normalized for word in report.keywords), name) for name, report in REPORTS.items()]
     matches.sort(reverse=True)
     return matches[0][1] if matches[0][0] > 0 and matches[0][0] > matches[1][0] else None
 

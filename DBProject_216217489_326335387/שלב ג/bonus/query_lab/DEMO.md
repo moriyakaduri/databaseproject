@@ -5,3 +5,5 @@
 [קוד השאלות וה־SQL](templates.py) · [פלט, דוגמאות וזמני ביצוע](demo.log).
 
 החיבור הציג `default_transaction_read_only = on` ו־`statement_timeout = 5s`. ניסיון DELETE נבדק דרך psql והשרת דחה אותו. ממשק Streamlit ונתיב Gemini טעונים בדיקה בסביבה מתאימה.
+
+נבדקו גם הניתוב של 12 הדוגמאות, שתי שאלות חופשיות ובקשת מחיקה ללא התאמה. [פלט בדיקות ניתוב](routing_tests.txt).

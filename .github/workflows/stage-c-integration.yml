@@ -16,6 +16,11 @@ jobs:
         working-directory: DBProject_216217489_326335387/שלב ג
     steps:
       - uses: actions/checkout@v4
+      - name: Check diagrams and offline query routing
+        run: |
+          python3 -m unittest discover -s reverse_engineering -v
+          python3 reverse_engineering/check_diagrams.py
+          python3 -m unittest discover -s bonus/query_lab -v
       - name: Prepare isolated test configuration
         run: |
           cp .env.example .env
