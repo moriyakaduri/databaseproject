@@ -6,7 +6,7 @@
 **מגישות:** נועה מנוסה (216217489), מוריה כדורי (326335387)  
 **ביצוע ותיעוד שלב ג׳ מטעם נועה מנוסה.** האינטגרציה והאימות המקומי בוצעו במחשב של נועה. אימות השחזור במחשב השני בוצע במחשב של מוריה כדורי. [ראיות השחזור](audit/partner/README.md).  
 **אגף בית המרקחת שהתקבל:** הודיה אריאל ועטרה שחל, DBProject_214803868_325247682  
-**מועד הבדיקה:** 6.12.2026 · **תג הגשה מיועד:** `stage-c-final`, לאחר ייצוא ERDPlus ואישור המרצה.
+**מועד הבדיקה:** 6.12.2026 · **תג הגשה מיועד:** `stage-c-final`, לאחר אישור המרצה.
 
 ## תוכן עניינים
 
@@ -52,16 +52,22 @@ PostgreSQL משתמש כברירת מחדל בפורט 55433 ו־pgAdmin בפו�
 
 [אלגוריתם וכללי הסיווג](reverse_engineering/ALGORITHM.md) · [אימות DSD מול הקטלוג](audit/dsd_vs_catalog.txt) · [דוח הלוך־חזור](reverse_engineering/roundtrip_report.md).
 
-| תרשים | קובץ ERDPlus | תמונה מקומית | Mermaid |
-|---|---|---|---|
-| DSD של בית המרקחת | [מקור](diagrams/pharmacy-DSD.erdplus) | [PNG](diagrams/pharmacy-DSD.png) · [SVG](diagrams/pharmacy-DSD.svg) | [קוד](diagrams/pharmacy-DSD.mmd) |
-| ERD של בית המרקחת | [מקור](diagrams/pharmacy-ERD.erdplus) | [PNG](diagrams/pharmacy-ERD.png) · [SVG](diagrams/pharmacy-ERD.svg) | [קוד](diagrams/pharmacy-ERD.mmd) |
-| ERD משולב | [מקור](diagrams/integrated-ERD.erdplus) | [PNG](diagrams/integrated-ERD.png) · [SVG](diagrams/integrated-ERD.svg) | [קוד](diagrams/integrated-ERD.mmd) |
-| DSD משולב | [מקור](diagrams/integrated-DSD.erdplus) | [PNG](diagrams/integrated-DSD.png) · [SVG](diagrams/integrated-DSD.svg) | [קוד](diagrams/integrated-DSD.mmd) |
+| תרשים | קובץ ERDPlus | ייצוא ERDPlus | תמונה מקומית | Mermaid |
+|---|---|---|---|---|
+| DSD של בית המרקחת | [מקור](diagrams/pharmacy-DSD.erdplus) | [PNG](diagrams/erdplus-export/pharmacy-DSD.png) | [PNG](diagrams/pharmacy-DSD.png) · [SVG](diagrams/pharmacy-DSD.svg) | [קוד](diagrams/pharmacy-DSD.mmd) |
+| ERD של בית המרקחת | [מקור](diagrams/pharmacy-ERD.erdplus) | [PNG](diagrams/erdplus-export/pharmacy-ERD.png) | [PNG](diagrams/pharmacy-ERD.png) · [SVG](diagrams/pharmacy-ERD.svg) | [קוד](diagrams/pharmacy-ERD.mmd) |
+| ERD משולב | [מקור](diagrams/integrated-ERD.erdplus) | [PNG](diagrams/erdplus-export/integrated-ERD.png) | [PNG](diagrams/integrated-ERD.png) · [SVG](diagrams/integrated-ERD.svg) | [קוד](diagrams/integrated-ERD.mmd) |
+| DSD משולב | [מקור](diagrams/integrated-DSD.erdplus) | [PNG](diagrams/erdplus-export/integrated-DSD.png) | [PNG](diagrams/integrated-DSD.png) · [SVG](diagrams/integrated-DSD.svg) | [קוד](diagrams/integrated-DSD.mmd) |
 
-![רינדור מקומי של ה־ERD המשולב](diagrams/integrated-ERD.svg)
+**ERD של בית המרקחת (ייצוא ERDPlus)**
 
-תרשימי המקור נבנו מקטלוג PostgreSQL. הייצוא החזותי מ־ERDPlus ואישור המרצה עדיין ממתינים. בית המרקחת כולל 11 טבלאות, 55 עמודות ו־11 מפתחות זרים. ההיררכיה של MEDICATION מלאה וזרה על פי הגיבוי, והקשר DRAWN_FROM הוא M:N. הפניות נשענות על אילוצי הסכמה. לדוגמה, headnumid נשאר מאפיין כי אין FK ואין התאמות בנתוני הרופאים.
+![ERD של בית המרקחת בייצוא ERDPlus](diagrams/erdplus-export/pharmacy-ERD.png)
+
+**ERD משולב (ייצוא ERDPlus)**
+
+![ERD משולב בייצוא ERDPlus](diagrams/erdplus-export/integrated-ERD.png)
+
+תרשימי המקור נבנו מקטלוג PostgreSQL. ארבעת קובצי המקור יובאו ל־ERDPlus ויוצאו ל־PNG בתיקייה [erdplus-export](diagrams/erdplus-export). בייבוא הוזזו כמה מעוינים כדי לבטל חפיפות בתצוגה (Requested by, Monitors, Prescribed to, Fulfilled by, monitoringrule ושלושת המאפיינים שלו, ובבית המרקחת Fulfilled by ו־drawn_from), בלי שינוי בישויות, במאפיינים או בקשרים. אישור המרצה ממתין. בית המרקחת כולל 11 טבלאות, 55 עמודות ו־11 מפתחות זרים. ההיררכיה של MEDICATION מלאה וזרה על פי הגיבוי, והקשר DRAWN_FROM הוא M:N. הפניות נשענות על אילוצי הסכמה. לדוגמה, headnumid נשאר מאפיין כי אין FK ואין התאמות בנתוני הרופאים.
 
 ## אינטגרציה והחלטות תכנון
 
@@ -130,10 +136,10 @@ erDiagram
 
 | דרישה | מצב |
 |---|---|
-| DSD ו־ERD בית מרקחת, ERD משולב ו־DSD משולב | ✅ קבצים ורינדור מקומי, ⏳ ייצוא ERDPlus ואישור המרצה |
+| DSD ו־ERD בית מרקחת, ERD משולב ו־DSD משולב | ✅ קבצים, רינדור מקומי וייצוא ERDPlus, ⏳ אישור המרצה |
 | אינטגרציה על טבלאות משוחזרות והרצת שאילתות שלב ב׳ | ✅ |
 | שני מבטים עסקיים ושתי שאילתות לכל מבט | ✅ מוצגות גם שאילתות למבט הניטור |
 | גיבוי ושחזור | ✅ CLI בשני פורמטים ושחזור pgAdmin, ✅ מחשב שותפה ([ראיות](audit/partner/README.md)) |
-| תג הגשה `stage-c-final` | ⏳ לאחר ייצוא ERDPlus ואישור המרצה |
+| תג הגשה `stage-c-final` | ⏳ לאחר אישור המרצה |
 
 [צילומים והשלמות](SCREENSHOTS_TODO.md) · [בעיות פתוחות](audit/ISSUES.md) · [העברה לזוג המקבל](ForReceivingPair/README.md).
