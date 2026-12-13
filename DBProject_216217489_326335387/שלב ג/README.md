@@ -2,6 +2,8 @@
 
 [![Stage C integration](https://github.com/moriyakaduri/databaseproject/actions/workflows/stage-c-integration.yml/badge.svg?branch=main)](https://github.com/moriyakaduri/databaseproject/actions/workflows/stage-c-integration.yml)
 
+**שלב ג׳ = Stage C.** התיקייה נקראת „שלב ג“, כמו התיקיות של שלבים א׳ וב׳.
+
 | | |
 |---|---|
 | **מגישות** | נועה מנוסה (216217489), מוריה כדורי (326335387) |
@@ -82,15 +84,16 @@ flowchart LR
 | קובץ או תיקייה | מה יש בו | דרישה של המרצה |
 |---|---|---|
 | [Integrate.sql](Integrate.sql) | כל פקודות השינוי והיצירה של האינטגרציה | "פקודות שינוי ויצירה של טבלאות בקובץ Integrate.sql" |
+| [createTables_integrated.sql](createTables_integrated.sql) | הסכמה של הבסיס המשולב כ־CREATE TABLE לקריאה: 19 טבלאות, וכל עמודה שנוספה או שונתה באינטגרציה מסומנת. הופק מהקטלוג אחרי Integrate.sql, ולא שימש לבנייה | בקשת המרצה לראות את סקריפטי ה־CREATE TABLE |
 | [IntegrationData.sql](IntegrationData.sql) | אכלוס שכבת הניטור החדשה | "לוודא שיש נתונים בכל אחת מהטבלאות" |
-| [Views.sql](Views.sql) | המבטים, ובסופו הכללה של השאילתות | "פקודות ליצירת המבטים והשאילתות על המבטים בשם Views.sql" |
-| [ViewQueries.sql](ViewQueries.sql) | שש השאילתות על המבטים ושליפת 10 רשומות מכל מבט | "לכל מבט 2 שאילתות" |
+| [Views.sql](Views.sql) | המבטים, ובסופו 10 רשומות מכל מבט ושש השאילתות על המבטים. SQL רגיל, ולכן רץ גם ב־pgAdmin | "פקודות ליצירת המבטים והשאילתות על המבטים בשם Views.sql" |
+| [ViewQueries.sql](ViewQueries.sql) | אותן שאילתות עם `\timing`, להרצה ב־psql שמודדת זמנים | "לכל מבט 2 שאילתות" |
 | [Verify.sql](Verify.sql) | 31 בדיקות תקינות על הבסיס המשולב | אימות |
 | [fingerprint.sql](fingerprint.sql) | טביעת אצבע לכל טבלה: מספר שורות ו־MD5 של התוכן | אימות בין מחשבים |
 | [backup3.dump](backup3.dump), [backup3.sql](backup3.sql) | הגיבוי של הבסיס המשולב, בפורמט Custom ובפורמט SQL | "קובץ גיבוי מעודכן בשם backup3" |
-| [diagrams/](diagrams/) | ארבעת התרשימים: קובצי ERDPlus, ייצוא PNG מ־ERDPlus, ורינדור מקומי | "DSD ו־ERD של האגף החדש, ERD משותף, DSD לאחר אינטגרציה" |
+| [diagrams/](diagrams/) | ארבעת התרשימים: קובצי ERDPlus, ייצוא PNG מ־ERDPlus, ורינדור מקומי. בנוסף [תרשים החיבורים בין האגפים](diagrams/integration-bridges.png) | "DSD ו־ERD של האגף החדש, ERD משותף, DSD לאחר אינטגרציה" |
 | [reverse_engineering/](reverse_engineering/) | האלגוריתם, שאילתת הקטלוג, קוד Python ובדיקות | "אלגוריתם של הינדוס לאחור" |
-| [source_pharmacy/](source_pharmacy/) | מה שקיבלנו מבית המרקחת, עם טביעות SHA-256 | הקלט |
+| [source_pharmacy/](source_pharmacy/) | מה שקיבלנו מבית המרקחת, עם טביעות SHA-256, כולל [סקריפט ה־CREATE TABLE המקורי שלהן](source_pharmacy/createTables_pharmacy_original.sql) | הקלט |
 | [stage_b_rerun/](stage_b_rerun/) | הרצת שאילתות שלב ב׳ של שני האגפים על הבסיס המשולב | "להריץ את השאילתות מהשלב הקודם" |
 | [audit/](audit/) | יומנים, החלטות, ספירות, ראיות השחזור במחשב של מוריה ([audit/partner](audit/partner/README.md)) | תיעוד |
 | [screenshots/](screenshots/README.md) | צילומי pgAdmin של המבטים, השאילתות והשחזור | צילומים לדוח |
@@ -243,6 +246,14 @@ SELECT jsonb_build_object(                            -- אורזים הכול �
 
 **דוגמה לשחזור כלל:** `fridgemed(medicationcode PK, FK → medication, temprange, fridgeid)`. ה־PK כולו הוא FK לאב, ולכן לפי R2 זו תת־ישות FRIDGEMED של MEDICATION עם המאפיינים TempRange ו־FridgeID.
 
+**התפקיד של תתי־הסוגים של MEDICATION.** לשלושת תתי־הסוגים אין קשרים משלהם. ל־REGULARMED יש רק מפתח, ל־FRIDGEMED יש TempRange ו־FridgeID, ול־SPECIALMED יש SafeCode. השארנו אותם ב־ERD כי ההינדוס לאחור משחזר את הטבלאות שקיימות בגיבוי: שלוש טבלאות שה־PK שלהן הוא FK לאותו אב הן ירושה לפי R2. הם גם משמשים בפועל, ולכן לא איחדנו אותם בבסיס המשולב:
+
+| איפה | איך תתי־הסוגים משמשים |
+|---|---|
+| שאילתות שלב ב׳ של בית המרקחת ([הקובץ](source_pharmacy/Queries_pharmacy_stageB.sql)) | S1 (SPECIALMED), S3 (שלושתם), S4 (FRIDGEMED ו־SPECIALMED), D2 ו־U1 (REGULARMED), U2 (SPECIALMED). כולן רצו על הבסיס המשולב (פרק 10) |
+| המבט `v_pharmacy_prescriptions` | העמודה `medication_type` נקבעת לפי הטבלה שבה התרופה מופיעה (פרק 8.2) |
+| שאילתה 2.1 | השלמת הניפוק מסוכמת לפי סוג תרופה (פרק 9.3) |
+
 ### 4.4 התרשימים
 
 ארבעת התרשימים נבנו מהקטלוג, יובאו ל־ERDPlus ויוצאו ל־PNG. בייבוא הוזזו כמה מעוינים כדי לבטל חפיפות בתצוגה (Requested by, Monitors, Prescribed to, Fulfilled by, monitoringrule ושלושת המאפיינים שלו, ובבית המרקחת Fulfilled by ו־drawn_from). הישויות, המאפיינים והקשרים לא השתנו.
@@ -331,6 +342,18 @@ erDiagram
 - 4,998 מתוך 9,895 מרשמים המקושרים לניפוק מתוארכים אחרי תאריך הניפוק. המבט מסמן אותם ב־`date_anomaly`.
 - 1,675 מרשמים נוצרו אחרי תאריך הייחוס 1.12.2026. מבט הניטור מסמן אותם כ־Future.
 - לאימייל של הרופאים יש 142 ערכים חוזרים, עם 210 מופעים מעבר לראשון. לכן `email` לא הוגדר UNIQUE.
+
+### 5.1 איך שני האגפים מחוברים
+
+החיבור בין האגפים אינו רק דרך הרופא והמטופל. יש שלושה סוגי חיבורים, והתרשים מראה רק אותם (מתוך ה־ERD המשולב):
+
+![החיבורים בין אגף המעבדה לאגף בית המרקחת](diagrams/integration-bridges.png)
+
+1. **ישויות משותפות.** PATIENT ו־DOCTOR אוחדו לישות אחת כל אחת. הקשרים של המעבדה (Requested for, Requested by) ושל בית המרקחת (Prescribed to, Issued by, Assigned to) מפנים עכשיו לאותן ישויות. בנתונים אין מטופל שמופיע בשני המקורות (0 התאמות בתעודת זהות), ולכן החיבור הזה לבדו מבני בלבד.
+2. **קשר ישיר חדש: Monitors** בין PRESCRIPTION ל־TESTORDER, ‏1:N ואופציונלי משני הצדדים. הזמנת בדיקה במעבדה יכולה לנבוע ממרשם. בבסיס יש 1,857 הזמנות כאלה, עם 4,177 בדיקות ו־3,647 תוצאות. זה החיבור שקושר בפועל נתונים של שני האגפים.
+3. **שכבת ניטור חדשה.** הישות ACTIVEINGREDIENT, הקשר Contains מ־MEDICATION (‏N:1), והקשר monitoringrule בין ACTIVEINGREDIENT ל־TESTTYPE של המעבדה (‏M:N, עם `maxdaysafterprescription`, `rationale`, `evidenceurl`). כך הבסיס יודע אילו בדיקות מעבדה תרופה מחייבת ותוך כמה ימים. המבט `v_medication_monitoring_compliance` הולך במעגל: מרשם ← תרופה ← חומר פעיל ← כלל ניטור ← סוג בדיקה, ובודק אם הגיעה תוצאה דרך Monitors בזמן.
+
+**קשרים שבדקנו ולא הוספנו:** `ward.headnumid` לרופא (אין FK, ואף ערך לא תואם רופא), ו־`labtest.performedlocation` למחלקה (טקסט חופשי בלי התאמה מוכחת לשמות המחלקות).
 
 ---
 
@@ -666,6 +689,10 @@ LEFT JOIN (SELECT resultid, count(*) AS open_alerts FROM labalert WHERE status =
 COMMENT ON VIEW v_lab_results_overview IS 'תוצאות מעבדה, זמן תגובה והתראות פתוחות';   -- תיעוד בתוך הקטלוג
 ```
 
+**`SELECT * FROM v_lab_results_overview ORDER BY resultid LIMIT 10;` ב־pgAdmin** ([כל 10 השורות כטבלה](audit/views_output.md#lab-view-10-results)):
+
+![10 רשומות ממבט המעבדה](screenshots/views/view-1.jpg)
+
 מבט העזר `v_lab_monthly_stats` מסכם את המבט הזה לפי חודש וקטגוריה:
 
 ```sql
@@ -703,6 +730,10 @@ LEFT JOIN fridgemed f ON f.medicationcode = m.medicationcode    -- רק אחד �
 LEFT JOIN regularmed g ON g.medicationcode = m.medicationcode;
 COMMENT ON VIEW v_pharmacy_prescriptions IS 'מרשמים, מלאי, ניפוק וסימון תאריכים חריגים';
 ```
+
+**`SELECT * FROM v_pharmacy_prescriptions ORDER BY prescriptioncode LIMIT 10;` ב־pgAdmin** ([כל 10 השורות כטבלה](audit/views_output.md#pharmacy-view-10-prescriptions)):
+
+![10 רשומות ממבט בית המרקחת](screenshots/views/view-2.jpg)
 
 מבט העזר `v_ward_month_pharmacy_stats`:
 
@@ -748,6 +779,10 @@ WHERE pr.status IN ('Active', 'Completed');            -- רק מרשמים רל
 COMMENT ON VIEW v_medication_monitoring_compliance IS 'הדגמת לימוד של ניטור תרופתי חוצה אגפים';
 ```
 
+**`SELECT * FROM v_medication_monitoring_compliance ORDER BY prescriptioncode, testcode LIMIT 10;` ב־pgAdmin** ([כל 10 השורות כטבלה](audit/views_output.md#monitoring-view-10-obligations)):
+
+![10 רשומות ממבט הניטור](screenshots/views/view-3.jpg)
+
 **למה LATERAL ולא JOIN רגיל:** תת־שאילתה רגילה ב־FROM לא יכולה להשתמש בעמודות של טבלאות אחרות באותו FROM. LATERAL מאפשר לה לראות את `pr` ו־`rule` של השורה הנוכחית, ולכן אפשר "לכל דרישה, התוצאה הראשונה". המחיר: תת־השאילתה רצה פעם לכל שורה. שליפת 10 רשומות מהמבט לוקחת 15 ms, כי PostgreSQL עוצר אחרי השורות הראשונות. שאילתות 3.1 ו־3.2 צריכות לעבור על כל הדרישות כדי לסכם או לסנן, ולכן לוקחות כשנייה. מבט ממומש (בונוס B6) הוא הדרך לקצר את זה.
 
 **האם אפשר לעדכן דרך המבטים האלה?** לא. ב־PostgreSQL מבט ניתן לעדכון אוטומטי רק אם הוא מבוסס על טבלה אחת, בלי JOIN, GROUP BY, DISTINCT או פונקציות צבירה. המבטים שלנו מצרפים כמה טבלאות, ולכן הם לקריאה בלבד. בבונוס B5 יש מבט פשוט על טבלה אחת עם `WITH CHECK OPTION`, שכן מאפשר עדכון.
@@ -780,6 +815,10 @@ ORDER BY month DESC, category            -- החודשים האחרונים קו
 LIMIT 10;
 ```
 
+**הפלט ב־pgAdmin:**
+
+![פלט שאילתה 1.1](screenshots/views/query-1-1.jpg)
+
 ### 9.2 שאילתה 1.2 — חמשת הרופאים עם הכי הרבה חריגות פתוחות ברבעון האחרון
 
 **השאלה העסקית:** אילו רופאים צריכים לטפל בהכי הרבה תוצאות חריגות שעדיין יש עליהן התראה פתוחה, ובאיזו קטגוריה הבעיה העיקרית שלהם?
@@ -804,6 +843,10 @@ FROM ranked WHERE rank = 1                             -- שורה אחת לרו
 ORDER BY results DESC, doctorid LIMIT 5;               -- חמשת הרופאים עם הכי הרבה
 ```
 
+**הפלט ב־pgAdmin:**
+
+![פלט שאילתה 1.2](screenshots/views/query-1-2.jpg)
+
 **למה פונקציית חלון ולא GROUP BY:** `GROUP BY doctorid` היה מאבד את הקטגוריה. `sum() OVER (PARTITION BY doctorid)` מחשב סכום לרופא אבל משאיר שורה לכל קטגוריה, ואז `row_number()` בוחר את המובילה.
 
 ### 9.3 שאילתה 2.1 — ניפוק לפי חודש, מחלקה וסוג תרופה ב־2026
@@ -815,6 +858,10 @@ SELECT * FROM v_ward_month_pharmacy_stats              -- מבט על מבט: ה
 WHERE month >= DATE '2026-01-01' AND month < DATE '2027-01-01'   -- טווח חצי פתוח: מתאים לאינדקס יותר מ־extract(year)
 ORDER BY month DESC, wardtype, medication_type LIMIT 10;
 ```
+
+**הפלט ב־pgAdmin:**
+
+![פלט שאילתה 2.1](screenshots/views/query-2-1.jpg)
 
 ### 9.4 שאילתה 2.2 — מרשמים פעילים בסיכון מלאי או תוקף
 
@@ -829,6 +876,10 @@ FROM v_pharmacy_prescriptions WHERE prescription_status = 'Active'
 ORDER BY expirationdate, prescriptioncode LIMIT 10;   -- הדחופים ביותר קודם
 ```
 
+**הפלט ב־pgAdmin:**
+
+![פלט שאילתה 2.2](screenshots/views/query-2-2.jpg)
+
 ### 9.5 שאילתה 3.1 — עמידה בניטור לפי מחלקה וחומר פעיל
 
 ```sql
@@ -839,6 +890,10 @@ WHERE monitoring_status IN ('Completed','Overdue')     -- רק דרישות שה
 GROUP BY 1, 2 ORDER BY obligations DESC, wardtype, ingredientname LIMIT 10;
 ```
 
+**הפלט ב־pgAdmin:**
+
+![פלט שאילתה 3.1](screenshots/views/query-3-1.jpg)
+
 ### 9.6 שאילתה 3.2 — מרשמים פעילים עם תוצאת ניטור חריגה והתראה פתוחה
 
 ```sql
@@ -848,6 +903,10 @@ JOIN labalert a ON a.resultid = v.resultid AND a.status = 'Open'   -- צירוף
 WHERE v.prescription_status = 'Active' AND v.isabnormal
 ORDER BY v.resultedat DESC, v.prescriptioncode, v.testcode, a.alertid LIMIT 10;   -- החדשים קודם
 ```
+
+**הפלט ב־pgAdmin:**
+
+![פלט שאילתה 3.2](screenshots/views/query-3-2.jpg)
 
 **שאילתות תרגול שנבדקו על הבסיס המשוחזר** (טובות לשאלה "תכתבי עכשיו שאילתה על המבט"):
 
@@ -1117,7 +1176,7 @@ psql_run -d hospital_integrated -f audit/SourceAudit.sql                 # מד�
 psql_run -d hospital_integrated -f Integrate.sql                         # האינטגרציה
 psql_run -d hospital_integrated -f IntegrationData.sql                   # אכלוס שכבת הניטור
 psql_run -d hospital_integrated -f bonus/real_data/RealReferenceData.sql # מזהי RxNorm ו־LOINC אמיתיים
-psql_run -d hospital_integrated -v skip_examples=1 -f Views.sql          # המבטים, בלי להריץ את השאילתות לדוגמה
+psql_run -d hospital_integrated -f Views.sql                             # המבטים, ואחריהם השאילתות עליהם (קריאה בלבד)
 psql_run -d hospital_integrated -f Verify.sql                            # 31 הבדיקות
 psql_run -q -d hospital_integrated -f fingerprint.sql                    # טביעת האצבע
 ```
@@ -1276,7 +1335,17 @@ SELECT id FROM pharmacy_remote.patient WHERE id = '000000000';  -- ו־Pushdown:
 **ש: איך ידעתם שהתרשים שלכם נכון?**
 ת: הלוך־חזור. ממירים את ה־ERD בחזרה לטבלאות לפי כללי ההמרה, ו־`check_diagrams.py` משווה כל עמודה, טיפוס, PK, FK ו־NULL לקטלוג האמיתי.
 
+**ש: לתתי־הסוגים של MEDICATION אין קשרים משלהם. למה הם ב־ERD?**
+ת: כי הם טבלאות קיימות בגיבוי, וההינדוס לאחור משחזר את מה שקיים: PK שהוא FK לאב בשלוש טבלאות הוא ירושה. הם גם בשימוש: שש משאילתות שלב ב׳ של בית המרקחת נשענות עליהם, והמבט שלנו מסווג לפיהם כל מרשם. איחוד שלהם לעמודת סוג היה דורש למחוק טבלאות ולשנות את השאילתות שלהן.
+
 ### אינטגרציה
+
+**ש: האם החיבור בין שני האגפים הוא רק דרך הרופא והמטופל?**
+ת: לא. יש קשר ישיר חדש, Monitors, בין מרשם להזמנת בדיקה, ושכבת ניטור: ACTIVEINGREDIENT וקשר M:N בשם monitoringrule לסוג הבדיקה. בנתונים אין מטופל משותף לשני המקורות, ולכן Monitors הוא מה שמחבר בפועל נתונים של שני האגפים (פרק 5.1).
+
+**ש: לא יצרתם טבלאות מחדש. אז מאיפה createTables_integrated.sql?**
+ת: הוא הופק מהקטלוג של הבסיס המשולב אחרי Integrate.sql, כדי שאפשר יהיה לקרוא את הסכמה ולהשוות אותה ל־ERD. הבסיס עצמו נוצר רק ב־ALTER TABLE על הטבלאות ששוחזרו.
+
 
 **ש: למה לא לקחתם תעודת זהות כ־PK של המטופל?**
 ת: כל טבלאות המעבדה כבר מפנות ל־`patientid`, והחלפה הייתה שוברת עשרות אלפי שורות ואת כל השאילתות. מפתח שלם גם קטן ומהיר יותר בצירופים. תעודת הזהות נשמרה כעמודה עם התאמה.
@@ -1362,6 +1431,7 @@ SELECT id FROM pharmacy_remote.patient WHERE id = '000000000';  -- ו־Pushdown:
 | שני מבטים ושתי שאילתות לכל מבט | [Views.sql](Views.sql), [ViewQueries.sql](ViewQueries.sql), פרקים 8–9 | הושלם, עם מבט שלישי |
 | backup3 | [backup3.dump](backup3.dump), [backup3.sql](backup3.sql) | הושלם, שוחזר בשני מחשבים |
 | דוח | הקובץ הזה | הושלם |
+| תשובה לשאלות המרצה על ה־ERD | [createTables_integrated.sql](createTables_integrated.sql), [הסקריפט של בית המרקחת](source_pharmacy/createTables_pharmacy_original.sql), פרקים 4.3 ו־5.1 | נשלח, ממתין לאישור המרצה |
 | תג `stage-c-final` | GitHub | ממתין לאישור המרצה |
 
 **מה נשאר:** אישור המרצה על שני ה־ERD, ואחריו יצירת התג:

@@ -1,3 +1,4 @@
+-- The queries at the end of Views.sql, with \timing for the measured run (audit/views_output.md).
 \timing on
 \echo 'Lab view, 10 results'
 SELECT * FROM v_lab_results_overview ORDER BY resultid LIMIT 10;

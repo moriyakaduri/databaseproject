@@ -27,6 +27,6 @@ psql_run -d hospital_integrated -f audit/SourceAudit.sql
 psql_run -d hospital_integrated -f Integrate.sql
 psql_run -d hospital_integrated -f IntegrationData.sql
 psql_run -d hospital_integrated -f bonus/real_data/RealReferenceData.sql
-psql_run -d hospital_integrated -v skip_examples=1 -f Views.sql
+psql_run -d hospital_integrated -f Views.sql
 psql_run -d hospital_integrated -f Verify.sql
 psql_run -q -d hospital_integrated -f fingerprint.sql

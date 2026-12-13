@@ -1,0 +1,93 @@
+// Graphviz source of integration-bridges.png. Render: neato -Tpng integration-bridges.gv -o integration-bridges.png
+graph bridges {
+  graph [layout=neato, splines=line, overlap=true, bgcolor="white", pad="0.4", dpi=170, fontname="Open Sans", outputorder=edgesfirst, label="Integrated ERD: how the laboratory and pharmacy wings connect", labelloc=t, fontsize=20];
+  node [fontname="Open Sans", penwidth=1.3, color="#444444", style=filled];
+  edge [color="#555555", penwidth=1.4];
+  TESTORDER [shape=box, fixedsize=true, fontsize=13, fillcolor="#DCEBFA", pos="0,5!", width=1.6, height=0.55];
+  LABTEST [shape=box, fixedsize=true, fontsize=13, fillcolor="#DCEBFA", pos="0,1.6!", width=1.6, height=0.55];
+  TESTTYPE [shape=box, fixedsize=true, fontsize=13, fillcolor="#DCEBFA", pos="0,-1.6!", width=1.6, height=0.55];
+  PATIENT [shape=box, fixedsize=true, fontsize=13, fillcolor="#FDE2B8", pos="5,8!", width=1.6, height=0.55, penwidth=2.4];
+  DOCTOR [shape=box, fixedsize=true, fontsize=13, fillcolor="#FDE2B8", pos="5,2!", width=1.6, height=0.55, penwidth=2.4];
+  WARD [shape=box, fixedsize=true, fontsize=13, fillcolor="#DDF3E4", pos="5,10.6!", width=1.6, height=0.55];
+  PRESCRIPTION [shape=box, fixedsize=true, fontsize=13, fillcolor="#DDF3E4", pos="10,5!", width=1.8, height=0.55];
+  MEDICATION [shape=box, fixedsize=true, fontsize=13, fillcolor="#DDF3E4", pos="10,-0.2!", width=1.8, height=0.55];
+  ACTIVEINGREDIENT [shape=box, fixedsize=true, fontsize=13, fillcolor="#E6D7F7", pos="5,-1.6!", width=2.2, height=0.55, penwidth=2.4, color="#6B3FA0"];
+  r_for [shape=diamond, fixedsize=true, fontsize=11, label="Requested\nfor", pos="2.5,6.5!", width=1.5, height=0.75, fillcolor="#F4F4F4"];
+  r_by [shape=diamond, fixedsize=true, fontsize=11, label="Requested\nby", pos="2.5,3.5!", width=1.5, height=0.75, fillcolor="#F4F4F4"];
+  r_to [shape=diamond, fixedsize=true, fontsize=11, label="Prescribed\nto", pos="7.5,6.5!", width=1.5, height=0.75, fillcolor="#F4F4F4"];
+  r_iss [shape=diamond, fixedsize=true, fontsize=11, label="Issued\nby", pos="7.5,3.5!", width=1.5, height=0.75, fillcolor="#F4F4F4"];
+  r_asg [shape=diamond, fixedsize=true, fontsize=11, label="Assigned\nto", pos="5,9.3!", width=1.5, height=0.75, fillcolor="#F4F4F4"];
+  r_bel [shape=diamond, fixedsize=true, fontsize=11, label="Belongs\nto", pos="0,3.3!", width=1.5, height=0.75, fillcolor="#F4F4F4"];
+  r_cls [shape=diamond, fixedsize=true, fontsize=11, label="Classified\nas", pos="0,0!", width=1.5, height=0.75, fillcolor="#F4F4F4"];
+  r_ord [shape=diamond, fixedsize=true, fontsize=11, label="Orders\ndrug", pos="10,2.4!", width=1.5, height=0.75, fillcolor="#F4F4F4"];
+  r_mon [shape=diamond, fixedsize=true, fontsize=11, label="Monitors", pos="5,5!", width=1.7, height=0.85, fillcolor="#E6D7F7", color="#6B3FA0", penwidth=2.4];
+  r_cont [shape=diamond, fixedsize=true, fontsize=11, label="Contains", pos="7.5,-0.9!", width=1.5, height=0.75, fillcolor="#E6D7F7", color="#6B3FA0", penwidth=2.4];
+  r_rule [shape=diamond, fixedsize=true, fontsize=11, label="monitoring\nrule", pos="2.5,-1.6!", width=1.5, height=0.75, fillcolor="#E6D7F7", color="#6B3FA0", penwidth=2.4];
+  a0 [shape=ellipse, fixedsize=true, fontsize=10.5, fillcolor="white", color="#6B3FA0", label="maxdaysafterprescription", pos="0.6,-3.1!", width=2.3, height=0.42];
+  r_rule -- a0 [color="#6B3FA0", penwidth=1.3];
+  a1 [shape=ellipse, fixedsize=true, fontsize=10.5, fillcolor="white", color="#6B3FA0", label="rationale", pos="2.5,-3.4!", width=1.2, height=0.42];
+  r_rule -- a1 [color="#6B3FA0", penwidth=1.3];
+  a2 [shape=ellipse, fixedsize=true, fontsize=10.5, fillcolor="white", color="#6B3FA0", label="evidenceurl (O)", pos="4.4,-3.1!", width=1.6, height=0.42];
+  r_rule -- a2 [color="#6B3FA0", penwidth=1.3];
+  r_for -- TESTORDER [];
+  c0 [shape=plaintext, style="", fixedsize=true, width=0.4, height=0.25, fontsize=13, fontcolor="#222222", label="N", pos="0.565,5.525!"];
+  r_for -- PATIENT [];
+  c1 [shape=plaintext, style="", fixedsize=true, width=0.4, height=0.25, fontsize=13, fontcolor="#222222", label="1", pos="4.435,7.475!"];
+  r_by -- TESTORDER [];
+  c2 [shape=plaintext, style="", fixedsize=true, width=0.4, height=0.25, fontsize=13, fontcolor="#222222", label="N", pos="0.565,4.475!"];
+  r_by -- DOCTOR [];
+  c3 [shape=plaintext, style="", fixedsize=true, width=0.4, height=0.25, fontsize=13, fontcolor="#222222", label="1", pos="4.435,2.525!"];
+  r_to -- PRESCRIPTION [];
+  c4 [shape=plaintext, style="", fixedsize=true, width=0.4, height=0.25, fontsize=13, fontcolor="#222222", label="N", pos="9.435,5.525!"];
+  r_to -- PATIENT [];
+  c5 [shape=plaintext, style="", fixedsize=true, width=0.4, height=0.25, fontsize=13, fontcolor="#222222", label="1", pos="5.565,7.475!"];
+  r_iss -- PRESCRIPTION [];
+  c6 [shape=plaintext, style="", fixedsize=true, width=0.4, height=0.25, fontsize=13, fontcolor="#222222", label="N", pos="9.435,4.475!"];
+  r_iss -- DOCTOR [];
+  c7 [shape=plaintext, style="", fixedsize=true, width=0.4, height=0.25, fontsize=13, fontcolor="#222222", label="1", pos="5.565,2.525!"];
+  r_asg -- PATIENT [];
+  c8 [shape=plaintext, style="", fixedsize=true, width=0.4, height=0.25, fontsize=13, fontcolor="#222222", label="N", pos="4.840,8.495!"];
+  r_asg -- WARD [];
+  c9 [shape=plaintext, style="", fixedsize=true, width=0.4, height=0.25, fontsize=13, fontcolor="#222222", label="0..1", pos="5.300,10.105!"];
+  r_bel -- TESTORDER [];
+  c10 [shape=plaintext, style="", fixedsize=true, width=0.4, height=0.25, fontsize=13, fontcolor="#222222", label="1", pos="0.160,4.505!"];
+  r_bel -- LABTEST [];
+  c11 [shape=plaintext, style="", fixedsize=true, width=0.4, height=0.25, fontsize=13, fontcolor="#222222", label="N", pos="-0.160,2.095!"];
+  r_cls -- LABTEST [];
+  c12 [shape=plaintext, style="", fixedsize=true, width=0.4, height=0.25, fontsize=13, fontcolor="#222222", label="N", pos="0.160,1.105!"];
+  r_cls -- TESTTYPE [];
+  c13 [shape=plaintext, style="", fixedsize=true, width=0.4, height=0.25, fontsize=13, fontcolor="#222222", label="1", pos="-0.160,-1.105!"];
+  r_ord -- PRESCRIPTION [];
+  c14 [shape=plaintext, style="", fixedsize=true, width=0.4, height=0.25, fontsize=13, fontcolor="#222222", label="N", pos="9.840,4.505!"];
+  r_ord -- MEDICATION [];
+  c15 [shape=plaintext, style="", fixedsize=true, width=0.4, height=0.25, fontsize=13, fontcolor="#222222", label="1", pos="10.160,0.295!"];
+  r_mon -- TESTORDER [color="#6B3FA0", penwidth=3.0];
+  c16 [shape=plaintext, style="", fixedsize=true, width=0.4, height=0.25, fontsize=13, fontcolor="#4A2580", label="N", pos="1.020,5.160!"];
+  r_mon -- PRESCRIPTION [color="#6B3FA0", penwidth=3.0];
+  c17 [shape=plaintext, style="", fixedsize=true, width=0.4, height=0.25, fontsize=13, fontcolor="#4A2580", label="0..1", pos="8.880,5.300!"];
+  r_cont -- MEDICATION [color="#6B3FA0", penwidth=3.0];
+  c18 [shape=plaintext, style="", fixedsize=true, width=0.4, height=0.25, fontsize=13, fontcolor="#4A2580", label="N", pos="8.845,-0.357!"];
+  r_cont -- ACTIVEINGREDIENT [color="#6B3FA0", penwidth=3.0];
+  c19 [shape=plaintext, style="", fixedsize=true, width=0.4, height=0.25, fontsize=13, fontcolor="#4A2580", label="1", pos="6.237,-1.420!"];
+  r_rule -- ACTIVEINGREDIENT [color="#6B3FA0", penwidth=3.0];
+  c20 [shape=plaintext, style="", fixedsize=true, width=0.4, height=0.25, fontsize=13, fontcolor="#4A2580", label="M", pos="3.680,-1.760!"];
+  r_rule -- TESTTYPE [color="#6B3FA0", penwidth=3.0];
+  c21 [shape=plaintext, style="", fixedsize=true, width=0.4, height=0.25, fontsize=13, fontcolor="#4A2580", label="N", pos="1.020,-1.760!"];
+  cap_lab [shape=plaintext, style="", fontsize=15, fontcolor="#1F5C99", label="LAB", pos="0,7.4!"];
+  cap_ph [shape=plaintext, style="", fontsize=15, fontcolor="#2E7D4F", label="PHARMACY", pos="10,7.4!"];
+  legend [shape=plaintext, style="", pos="0.9,9.9!", label=<
+    <TABLE BORDER="1" COLOR="#999999" CELLBORDER="0" CELLSPACING="4" CELLPADDING="3" BGCOLOR="white">
+      <TR><TD BGCOLOR="#DCEBFA" WIDTH="22"> </TD><TD ALIGN="LEFT">Laboratory wing (ours)</TD></TR>
+      <TR><TD BGCOLOR="#DDF3E4"> </TD><TD ALIGN="LEFT">Pharmacy wing (received)</TD></TR>
+      <TR><TD BGCOLOR="#FDE2B8"> </TD><TD ALIGN="LEFT">Shared entity, merged from both wings</TD></TR>
+      <TR><TD BGCOLOR="#E6D7F7"> </TD><TD ALIGN="LEFT">New in Stage C, connects the wings</TD></TR>
+      <TR><TD COLSPAN="2" ALIGN="LEFT"><B>1</B>  PATIENT, DOCTOR: one entity each for both wings</TD></TR>
+      <TR><TD COLSPAN="2" ALIGN="LEFT"><B>2</B>  Monitors: a lab test order created for a prescription</TD></TR>
+      <TR><TD COLSPAN="2" ALIGN="LEFT"><B>3</B>  Contains + monitoringrule: the lab tests that</TD></TR>
+      <TR><TD COLSPAN="2" ALIGN="LEFT">     a drug's active ingredient requires</TD></TR>
+    </TABLE>>];
+  n1 [shape=circle, fixedsize=true, width=0.38, fontsize=13, label="1", fillcolor="#FDE2B8", color="#444444", pos="6.3,8.45!"];
+  n1b [shape=circle, fixedsize=true, width=0.38, fontsize=13, label="1", fillcolor="#FDE2B8", color="#444444", pos="6.3,1.55!"];
+  n2 [shape=circle, fixedsize=true, width=0.38, fontsize=13, label="2", fillcolor="#E6D7F7", color="#6B3FA0", pos="5,5.85!"];
+  n3 [shape=circle, fixedsize=true, width=0.38, fontsize=13, label="3", fillcolor="#E6D7F7", color="#6B3FA0", pos="5,-0.75!"];
+}
