@@ -1,0 +1,247 @@
+[
+ {
+  "ingredient": "acetaminophen",
+  "status": "Completed",
+  "result": "Abnormal",
+  "alert": "Open alert",
+  "n": 53
+ },
+ {
+  "ingredient": "acetaminophen",
+  "status": "Completed",
+  "result": "Normal",
+  "alert": null,
+  "n": 197
+ },
+ {
+  "ingredient": "acetaminophen",
+  "status": "Future",
+  "result": null,
+  "alert": null,
+  "n": 70
+ },
+ {
+  "ingredient": "acetaminophen",
+  "status": "Overdue",
+  "result": null,
+  "alert": null,
+  "n": 376
+ },
+ {
+  "ingredient": "acetaminophen",
+  "status": "Pending",
+  "result": null,
+  "alert": null,
+  "n": 58
+ },
+ {
+  "ingredient": "adalimumab",
+  "status": "Completed",
+  "result": "Abnormal",
+  "alert": "Open alert",
+  "n": 68
+ },
+ {
+  "ingredient": "adalimumab",
+  "status": "Completed",
+  "result": "Normal",
+  "alert": null,
+  "n": 337
+ },
+ {
+  "ingredient": "adalimumab",
+  "status": "Future",
+  "result": null,
+  "alert": null,
+  "n": 123
+ },
+ {
+  "ingredient": "adalimumab",
+  "status": "Overdue",
+  "result": null,
+  "alert": null,
+  "n": 708
+ },
+ {
+  "ingredient": "adalimumab",
+  "status": "Pending",
+  "result": null,
+  "alert": null,
+  "n": 159
+ },
+ {
+  "ingredient": "epinephrine",
+  "status": "Completed",
+  "result": "Abnormal",
+  "alert": "Open alert",
+  "n": 65
+ },
+ {
+  "ingredient": "epinephrine",
+  "status": "Completed",
+  "result": "Normal",
+  "alert": null,
+  "n": 285
+ },
+ {
+  "ingredient": "epinephrine",
+  "status": "Future",
+  "result": null,
+  "alert": null,
+  "n": 72
+ },
+ {
+  "ingredient": "epinephrine",
+  "status": "Overdue",
+  "result": null,
+  "alert": null,
+  "n": 528
+ },
+ {
+  "ingredient": "epinephrine",
+  "status": "Pending",
+  "result": null,
+  "alert": null,
+  "n": 8
+ },
+ {
+  "ingredient": "infliximab",
+  "status": "Completed",
+  "result": "Abnormal",
+  "alert": "Open alert",
+  "n": 60
+ },
+ {
+  "ingredient": "infliximab",
+  "status": "Completed",
+  "result": "Normal",
+  "alert": null,
+  "n": 264
+ },
+ {
+  "ingredient": "infliximab",
+  "status": "Future",
+  "result": null,
+  "alert": null,
+  "n": 96
+ },
+ {
+  "ingredient": "infliximab",
+  "status": "Overdue",
+  "result": null,
+  "alert": null,
+  "n": 432
+ },
+ {
+  "ingredient": "infliximab",
+  "status": "Pending",
+  "result": null,
+  "alert": null,
+  "n": 114
+ },
+ {
+  "ingredient": "insulin glargine",
+  "status": "Completed",
+  "result": "Abnormal",
+  "alert": "Open alert",
+  "n": 77
+ },
+ {
+  "ingredient": "insulin glargine",
+  "status": "Completed",
+  "result": "Normal",
+  "alert": null,
+  "n": 295
+ },
+ {
+  "ingredient": "insulin glargine",
+  "status": "Future",
+  "result": null,
+  "alert": null,
+  "n": 108
+ },
+ {
+  "ingredient": "insulin glargine",
+  "status": "Overdue",
+  "result": null,
+  "alert": null,
+  "n": 413
+ },
+ {
+  "ingredient": "insulin glargine",
+  "status": "Pending",
+  "result": null,
+  "alert": null,
+  "n": 76
+ },
+ {
+  "ingredient": "other",
+  "status": "Completed",
+  "result": "Abnormal",
+  "alert": "Open alert",
+  "n": 300
+ },
+ {
+  "ingredient": "other",
+  "status": "Completed",
+  "result": "Normal",
+  "alert": null,
+  "n": 1114
+ },
+ {
+  "ingredient": "other",
+  "status": "Future",
+  "result": null,
+  "alert": null,
+  "n": 330
+ },
+ {
+  "ingredient": "other",
+  "status": "Overdue",
+  "result": null,
+  "alert": null,
+  "n": 1787
+ },
+ {
+  "ingredient": "other",
+  "status": "Pending",
+  "result": null,
+  "alert": null,
+  "n": 325
+ },
+ {
+  "ingredient": "simvastatin",
+  "status": "Completed",
+  "result": "Abnormal",
+  "alert": "Open alert",
+  "n": 102
+ },
+ {
+  "ingredient": "simvastatin",
+  "status": "Completed",
+  "result": "Normal",
+  "alert": null,
+  "n": 430
+ },
+ {
+  "ingredient": "simvastatin",
+  "status": "Future",
+  "result": null,
+  "alert": null,
+  "n": 104
+ },
+ {
+  "ingredient": "simvastatin",
+  "status": "Overdue",
+  "result": null,
+  "alert": null,
+  "n": 732
+ },
+ {
+  "ingredient": "simvastatin",
+  "status": "Pending",
+  "result": null,
+  "alert": null,
+  "n": 192
+ }
+]

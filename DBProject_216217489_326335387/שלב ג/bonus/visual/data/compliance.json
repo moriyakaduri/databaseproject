@@ -1,0 +1,1562 @@
+[
+ {
+  "wardtype": "Cardiology",
+  "ingredientname": "acetaminophen",
+  "due": 48,
+  "completed": 16
+ },
+ {
+  "wardtype": "Cardiology",
+  "ingredientname": "adalimumab",
+  "due": 84,
+  "completed": 36
+ },
+ {
+  "wardtype": "Cardiology",
+  "ingredientname": "amoxicillin",
+  "due": 24,
+  "completed": 6
+ },
+ {
+  "wardtype": "Cardiology",
+  "ingredientname": "aspirin",
+  "due": 54,
+  "completed": 30
+ },
+ {
+  "wardtype": "Cardiology",
+  "ingredientname": "calcitonin",
+  "due": 17,
+  "completed": 9
+ },
+ {
+  "wardtype": "Cardiology",
+  "ingredientname": "epinephrine",
+  "due": 58,
+  "completed": 26
+ },
+ {
+  "wardtype": "Cardiology",
+  "ingredientname": "ibuprofen",
+  "due": 40,
+  "completed": 16
+ },
+ {
+  "wardtype": "Cardiology",
+  "ingredientname": "infliximab",
+  "due": 57,
+  "completed": 21
+ },
+ {
+  "wardtype": "Cardiology",
+  "ingredientname": "insulin glargine",
+  "due": 74,
+  "completed": 39
+ },
+ {
+  "wardtype": "Cardiology",
+  "ingredientname": "metamizole",
+  "due": 22,
+  "completed": 3
+ },
+ {
+  "wardtype": "Cardiology",
+  "ingredientname": "metformin",
+  "due": 48,
+  "completed": 28
+ },
+ {
+  "wardtype": "Cardiology",
+  "ingredientname": "semaglutide",
+  "due": 30,
+  "completed": 14
+ },
+ {
+  "wardtype": "Cardiology",
+  "ingredientname": "simvastatin",
+  "due": 110,
+  "completed": 44
+ },
+ {
+  "wardtype": "Dialysis",
+  "ingredientname": "acetaminophen",
+  "due": 28,
+  "completed": 16
+ },
+ {
+  "wardtype": "Dialysis",
+  "ingredientname": "adalimumab",
+  "due": 39,
+  "completed": 6
+ },
+ {
+  "wardtype": "Dialysis",
+  "ingredientname": "amoxicillin",
+  "due": 16,
+  "completed": 6
+ },
+ {
+  "wardtype": "Dialysis",
+  "ingredientname": "aspirin",
+  "due": 38,
+  "completed": 20
+ },
+ {
+  "wardtype": "Dialysis",
+  "ingredientname": "calcitonin",
+  "due": 9,
+  "completed": 5
+ },
+ {
+  "wardtype": "Dialysis",
+  "ingredientname": "epinephrine",
+  "due": 38,
+  "completed": 14
+ },
+ {
+  "wardtype": "Dialysis",
+  "ingredientname": "ibuprofen",
+  "due": 38,
+  "completed": 16
+ },
+ {
+  "wardtype": "Dialysis",
+  "ingredientname": "infliximab",
+  "due": 36,
+  "completed": 21
+ },
+ {
+  "wardtype": "Dialysis",
+  "ingredientname": "insulin glargine",
+  "due": 47,
+  "completed": 36
+ },
+ {
+  "wardtype": "Dialysis",
+  "ingredientname": "metamizole",
+  "due": 23,
+  "completed": 13
+ },
+ {
+  "wardtype": "Dialysis",
+  "ingredientname": "metformin",
+  "due": 25,
+  "completed": 12
+ },
+ {
+  "wardtype": "Dialysis",
+  "ingredientname": "semaglutide",
+  "due": 35,
+  "completed": 20
+ },
+ {
+  "wardtype": "Dialysis",
+  "ingredientname": "simvastatin",
+  "due": 66,
+  "completed": 36
+ },
+ {
+  "wardtype": "Emergency",
+  "ingredientname": "acetaminophen",
+  "due": 26,
+  "completed": 14
+ },
+ {
+  "wardtype": "Emergency",
+  "ingredientname": "adalimumab",
+  "due": 60,
+  "completed": 21
+ },
+ {
+  "wardtype": "Emergency",
+  "ingredientname": "amoxicillin",
+  "due": 24,
+  "completed": 10
+ },
+ {
+  "wardtype": "Emergency",
+  "ingredientname": "aspirin",
+  "due": 38,
+  "completed": 20
+ },
+ {
+  "wardtype": "Emergency",
+  "ingredientname": "calcitonin",
+  "due": 15,
+  "completed": 6
+ },
+ {
+  "wardtype": "Emergency",
+  "ingredientname": "epinephrine",
+  "due": 62,
+  "completed": 22
+ },
+ {
+  "wardtype": "Emergency",
+  "ingredientname": "ibuprofen",
+  "due": 40,
+  "completed": 24
+ },
+ {
+  "wardtype": "Emergency",
+  "ingredientname": "infliximab",
+  "due": 42,
+  "completed": 12
+ },
+ {
+  "wardtype": "Emergency",
+  "ingredientname": "insulin glargine",
+  "due": 57,
+  "completed": 24
+ },
+ {
+  "wardtype": "Emergency",
+  "ingredientname": "metamizole",
+  "due": 17,
+  "completed": 8
+ },
+ {
+  "wardtype": "Emergency",
+  "ingredientname": "metformin",
+  "due": 30,
+  "completed": 16
+ },
+ {
+  "wardtype": "Emergency",
+  "ingredientname": "semaglutide",
+  "due": 34,
+  "completed": 16
+ },
+ {
+  "wardtype": "Emergency",
+  "ingredientname": "simvastatin",
+  "due": 76,
+  "completed": 32
+ },
+ {
+  "wardtype": "Gastroenterology",
+  "ingredientname": "acetaminophen",
+  "due": 30,
+  "completed": 6
+ },
+ {
+  "wardtype": "Gastroenterology",
+  "ingredientname": "adalimumab",
+  "due": 69,
+  "completed": 24
+ },
+ {
+  "wardtype": "Gastroenterology",
+  "ingredientname": "amoxicillin",
+  "due": 14,
+  "completed": 8
+ },
+ {
+  "wardtype": "Gastroenterology",
+  "ingredientname": "aspirin",
+  "due": 28,
+  "completed": 10
+ },
+ {
+  "wardtype": "Gastroenterology",
+  "ingredientname": "calcitonin",
+  "due": 11,
+  "completed": 3
+ },
+ {
+  "wardtype": "Gastroenterology",
+  "ingredientname": "epinephrine",
+  "due": 30,
+  "completed": 12
+ },
+ {
+  "wardtype": "Gastroenterology",
+  "ingredientname": "ibuprofen",
+  "due": 24,
+  "completed": 8
+ },
+ {
+  "wardtype": "Gastroenterology",
+  "ingredientname": "infliximab",
+  "due": 30,
+  "completed": 12
+ },
+ {
+  "wardtype": "Gastroenterology",
+  "ingredientname": "insulin glargine",
+  "due": 31,
+  "completed": 6
+ },
+ {
+  "wardtype": "Gastroenterology",
+  "ingredientname": "metamizole",
+  "due": 21,
+  "completed": 11
+ },
+ {
+  "wardtype": "Gastroenterology",
+  "ingredientname": "metformin",
+  "due": 22,
+  "completed": 4
+ },
+ {
+  "wardtype": "Gastroenterology",
+  "ingredientname": "semaglutide",
+  "due": 22,
+  "completed": 12
+ },
+ {
+  "wardtype": "Gastroenterology",
+  "ingredientname": "simvastatin",
+  "due": 66,
+  "completed": 28
+ },
+ {
+  "wardtype": "Geriatrics",
+  "ingredientname": "acetaminophen",
+  "due": 40,
+  "completed": 18
+ },
+ {
+  "wardtype": "Geriatrics",
+  "ingredientname": "adalimumab",
+  "due": 75,
+  "completed": 18
+ },
+ {
+  "wardtype": "Geriatrics",
+  "ingredientname": "amoxicillin",
+  "due": 26,
+  "completed": 14
+ },
+ {
+  "wardtype": "Geriatrics",
+  "ingredientname": "aspirin",
+  "due": 36,
+  "completed": 16
+ },
+ {
+  "wardtype": "Geriatrics",
+  "ingredientname": "calcitonin",
+  "due": 23,
+  "completed": 9
+ },
+ {
+  "wardtype": "Geriatrics",
+  "ingredientname": "epinephrine",
+  "due": 72,
+  "completed": 24
+ },
+ {
+  "wardtype": "Geriatrics",
+  "ingredientname": "ibuprofen",
+  "due": 58,
+  "completed": 20
+ },
+ {
+  "wardtype": "Geriatrics",
+  "ingredientname": "infliximab",
+  "due": 27,
+  "completed": 15
+ },
+ {
+  "wardtype": "Geriatrics",
+  "ingredientname": "insulin glargine",
+  "due": 44,
+  "completed": 15
+ },
+ {
+  "wardtype": "Geriatrics",
+  "ingredientname": "metamizole",
+  "due": 25,
+  "completed": 5
+ },
+ {
+  "wardtype": "Geriatrics",
+  "ingredientname": "metformin",
+  "due": 31,
+  "completed": 20
+ },
+ {
+  "wardtype": "Geriatrics",
+  "ingredientname": "semaglutide",
+  "due": 36,
+  "completed": 6
+ },
+ {
+  "wardtype": "Geriatrics",
+  "ingredientname": "simvastatin",
+  "due": 82,
+  "completed": 32
+ },
+ {
+  "wardtype": "ICU",
+  "ingredientname": "acetaminophen",
+  "due": 24,
+  "completed": 4
+ },
+ {
+  "wardtype": "ICU",
+  "ingredientname": "adalimumab",
+  "due": 48,
+  "completed": 15
+ },
+ {
+  "wardtype": "ICU",
+  "ingredientname": "amoxicillin",
+  "due": 20,
+  "completed": 10
+ },
+ {
+  "wardtype": "ICU",
+  "ingredientname": "aspirin",
+  "due": 18,
+  "completed": 10
+ },
+ {
+  "wardtype": "ICU",
+  "ingredientname": "calcitonin",
+  "due": 11,
+  "completed": 2
+ },
+ {
+  "wardtype": "ICU",
+  "ingredientname": "epinephrine",
+  "due": 32,
+  "completed": 14
+ },
+ {
+  "wardtype": "ICU",
+  "ingredientname": "ibuprofen",
+  "due": 28,
+  "completed": 12
+ },
+ {
+  "wardtype": "ICU",
+  "ingredientname": "infliximab",
+  "due": 33,
+  "completed": 27
+ },
+ {
+  "wardtype": "ICU",
+  "ingredientname": "insulin glargine",
+  "due": 39,
+  "completed": 15
+ },
+ {
+  "wardtype": "ICU",
+  "ingredientname": "metamizole",
+  "due": 17,
+  "completed": 5
+ },
+ {
+  "wardtype": "ICU",
+  "ingredientname": "metformin",
+  "due": 21,
+  "completed": 6
+ },
+ {
+  "wardtype": "ICU",
+  "ingredientname": "semaglutide",
+  "due": 22,
+  "completed": 8
+ },
+ {
+  "wardtype": "ICU",
+  "ingredientname": "simvastatin",
+  "due": 64,
+  "completed": 32
+ },
+ {
+  "wardtype": "Imaging and Radiology",
+  "ingredientname": "acetaminophen",
+  "due": 32,
+  "completed": 14
+ },
+ {
+  "wardtype": "Imaging and Radiology",
+  "ingredientname": "adalimumab",
+  "due": 51,
+  "completed": 18
+ },
+ {
+  "wardtype": "Imaging and Radiology",
+  "ingredientname": "amoxicillin",
+  "due": 20,
+  "completed": 10
+ },
+ {
+  "wardtype": "Imaging and Radiology",
+  "ingredientname": "aspirin",
+  "due": 24,
+  "completed": 12
+ },
+ {
+  "wardtype": "Imaging and Radiology",
+  "ingredientname": "calcitonin",
+  "due": 12,
+  "completed": 8
+ },
+ {
+  "wardtype": "Imaging and Radiology",
+  "ingredientname": "epinephrine",
+  "due": 40,
+  "completed": 12
+ },
+ {
+  "wardtype": "Imaging and Radiology",
+  "ingredientname": "ibuprofen",
+  "due": 28,
+  "completed": 16
+ },
+ {
+  "wardtype": "Imaging and Radiology",
+  "ingredientname": "infliximab",
+  "due": 30,
+  "completed": 6
+ },
+ {
+  "wardtype": "Imaging and Radiology",
+  "ingredientname": "insulin glargine",
+  "due": 32,
+  "completed": 18
+ },
+ {
+  "wardtype": "Imaging and Radiology",
+  "ingredientname": "metamizole",
+  "due": 6,
+  "completed": 4
+ },
+ {
+  "wardtype": "Imaging and Radiology",
+  "ingredientname": "metformin",
+  "due": 24,
+  "completed": 10
+ },
+ {
+  "wardtype": "Imaging and Radiology",
+  "ingredientname": "semaglutide",
+  "due": 30,
+  "completed": 14
+ },
+ {
+  "wardtype": "Imaging and Radiology",
+  "ingredientname": "simvastatin",
+  "due": 72,
+  "completed": 32
+ },
+ {
+  "wardtype": "Internal Medicine A",
+  "ingredientname": "acetaminophen",
+  "due": 32,
+  "completed": 14
+ },
+ {
+  "wardtype": "Internal Medicine A",
+  "ingredientname": "adalimumab",
+  "due": 63,
+  "completed": 30
+ },
+ {
+  "wardtype": "Internal Medicine A",
+  "ingredientname": "amoxicillin",
+  "due": 12,
+  "completed": 4
+ },
+ {
+  "wardtype": "Internal Medicine A",
+  "ingredientname": "aspirin",
+  "due": 36,
+  "completed": 18
+ },
+ {
+  "wardtype": "Internal Medicine A",
+  "ingredientname": "calcitonin",
+  "due": 15,
+  "completed": 5
+ },
+ {
+  "wardtype": "Internal Medicine A",
+  "ingredientname": "epinephrine",
+  "due": 40,
+  "completed": 26
+ },
+ {
+  "wardtype": "Internal Medicine A",
+  "ingredientname": "ibuprofen",
+  "due": 22,
+  "completed": 10
+ },
+ {
+  "wardtype": "Internal Medicine A",
+  "ingredientname": "infliximab",
+  "due": 39,
+  "completed": 18
+ },
+ {
+  "wardtype": "Internal Medicine A",
+  "ingredientname": "insulin glargine",
+  "due": 41,
+  "completed": 15
+ },
+ {
+  "wardtype": "Internal Medicine A",
+  "ingredientname": "metamizole",
+  "due": 19,
+  "completed": 6
+ },
+ {
+  "wardtype": "Internal Medicine A",
+  "ingredientname": "metformin",
+  "due": 24,
+  "completed": 6
+ },
+ {
+  "wardtype": "Internal Medicine A",
+  "ingredientname": "semaglutide",
+  "due": 27,
+  "completed": 10
+ },
+ {
+  "wardtype": "Internal Medicine A",
+  "ingredientname": "simvastatin",
+  "due": 66,
+  "completed": 24
+ },
+ {
+  "wardtype": "Internal Medicine B",
+  "ingredientname": "acetaminophen",
+  "due": 24,
+  "completed": 14
+ },
+ {
+  "wardtype": "Internal Medicine B",
+  "ingredientname": "adalimumab",
+  "due": 39,
+  "completed": 21
+ },
+ {
+  "wardtype": "Internal Medicine B",
+  "ingredientname": "amoxicillin",
+  "due": 6,
+  "completed": 2
+ },
+ {
+  "wardtype": "Internal Medicine B",
+  "ingredientname": "aspirin",
+  "due": 10,
+  "completed": 6
+ },
+ {
+  "wardtype": "Internal Medicine B",
+  "ingredientname": "calcitonin",
+  "due": 8,
+  "completed": 6
+ },
+ {
+  "wardtype": "Internal Medicine B",
+  "ingredientname": "epinephrine",
+  "due": 28,
+  "completed": 8
+ },
+ {
+  "wardtype": "Internal Medicine B",
+  "ingredientname": "ibuprofen",
+  "due": 20,
+  "completed": 10
+ },
+ {
+  "wardtype": "Internal Medicine B",
+  "ingredientname": "infliximab",
+  "due": 21,
+  "completed": 15
+ },
+ {
+  "wardtype": "Internal Medicine B",
+  "ingredientname": "insulin glargine",
+  "due": 53,
+  "completed": 27
+ },
+ {
+  "wardtype": "Internal Medicine B",
+  "ingredientname": "metamizole",
+  "due": 12,
+  "completed": 5
+ },
+ {
+  "wardtype": "Internal Medicine B",
+  "ingredientname": "metformin",
+  "due": 19,
+  "completed": 6
+ },
+ {
+  "wardtype": "Internal Medicine B",
+  "ingredientname": "semaglutide",
+  "due": 9,
+  "completed": 6
+ },
+ {
+  "wardtype": "Internal Medicine B",
+  "ingredientname": "simvastatin",
+  "due": 40,
+  "completed": 20
+ },
+ {
+  "wardtype": "Laboratories",
+  "ingredientname": "acetaminophen",
+  "due": 28,
+  "completed": 8
+ },
+ {
+  "wardtype": "Laboratories",
+  "ingredientname": "adalimumab",
+  "due": 51,
+  "completed": 21
+ },
+ {
+  "wardtype": "Laboratories",
+  "ingredientname": "amoxicillin",
+  "due": 12,
+  "completed": 8
+ },
+ {
+  "wardtype": "Laboratories",
+  "ingredientname": "aspirin",
+  "due": 28,
+  "completed": 12
+ },
+ {
+  "wardtype": "Laboratories",
+  "ingredientname": "calcitonin",
+  "due": 12,
+  "completed": 6
+ },
+ {
+  "wardtype": "Laboratories",
+  "ingredientname": "epinephrine",
+  "due": 46,
+  "completed": 16
+ },
+ {
+  "wardtype": "Laboratories",
+  "ingredientname": "ibuprofen",
+  "due": 20,
+  "completed": 8
+ },
+ {
+  "wardtype": "Laboratories",
+  "ingredientname": "infliximab",
+  "due": 54,
+  "completed": 27
+ },
+ {
+  "wardtype": "Laboratories",
+  "ingredientname": "insulin glargine",
+  "due": 51,
+  "completed": 27
+ },
+ {
+  "wardtype": "Laboratories",
+  "ingredientname": "metamizole",
+  "due": 24,
+  "completed": 10
+ },
+ {
+  "wardtype": "Laboratories",
+  "ingredientname": "metformin",
+  "due": 27,
+  "completed": 10
+ },
+ {
+  "wardtype": "Laboratories",
+  "ingredientname": "semaglutide",
+  "due": 29,
+  "completed": 10
+ },
+ {
+  "wardtype": "Laboratories",
+  "ingredientname": "simvastatin",
+  "due": 52,
+  "completed": 40
+ },
+ {
+  "wardtype": "Maternity",
+  "ingredientname": "acetaminophen",
+  "due": 38,
+  "completed": 18
+ },
+ {
+  "wardtype": "Maternity",
+  "ingredientname": "adalimumab",
+  "due": 60,
+  "completed": 24
+ },
+ {
+  "wardtype": "Maternity",
+  "ingredientname": "amoxicillin",
+  "due": 16,
+  "completed": 10
+ },
+ {
+  "wardtype": "Maternity",
+  "ingredientname": "aspirin",
+  "due": 34,
+  "completed": 12
+ },
+ {
+  "wardtype": "Maternity",
+  "ingredientname": "calcitonin",
+  "due": 12,
+  "completed": 3
+ },
+ {
+  "wardtype": "Maternity",
+  "ingredientname": "epinephrine",
+  "due": 28,
+  "completed": 12
+ },
+ {
+  "wardtype": "Maternity",
+  "ingredientname": "ibuprofen",
+  "due": 18,
+  "completed": 12
+ },
+ {
+  "wardtype": "Maternity",
+  "ingredientname": "infliximab",
+  "due": 39,
+  "completed": 9
+ },
+ {
+  "wardtype": "Maternity",
+  "ingredientname": "insulin glargine",
+  "due": 33,
+  "completed": 15
+ },
+ {
+  "wardtype": "Maternity",
+  "ingredientname": "metamizole",
+  "due": 12,
+  "completed": 5
+ },
+ {
+  "wardtype": "Maternity",
+  "ingredientname": "metformin",
+  "due": 35,
+  "completed": 24
+ },
+ {
+  "wardtype": "Maternity",
+  "ingredientname": "semaglutide",
+  "due": 31,
+  "completed": 14
+ },
+ {
+  "wardtype": "Maternity",
+  "ingredientname": "simvastatin",
+  "due": 58,
+  "completed": 24
+ },
+ {
+  "wardtype": "Neurology",
+  "ingredientname": "acetaminophen",
+  "due": 28,
+  "completed": 8
+ },
+ {
+  "wardtype": "Neurology",
+  "ingredientname": "adalimumab",
+  "due": 51,
+  "completed": 18
+ },
+ {
+  "wardtype": "Neurology",
+  "ingredientname": "amoxicillin",
+  "due": 16,
+  "completed": 8
+ },
+ {
+  "wardtype": "Neurology",
+  "ingredientname": "aspirin",
+  "due": 42,
+  "completed": 16
+ },
+ {
+  "wardtype": "Neurology",
+  "ingredientname": "calcitonin",
+  "due": 12,
+  "completed": 6
+ },
+ {
+  "wardtype": "Neurology",
+  "ingredientname": "epinephrine",
+  "due": 36,
+  "completed": 24
+ },
+ {
+  "wardtype": "Neurology",
+  "ingredientname": "ibuprofen",
+  "due": 34,
+  "completed": 14
+ },
+ {
+  "wardtype": "Neurology",
+  "ingredientname": "infliximab",
+  "due": 42,
+  "completed": 15
+ },
+ {
+  "wardtype": "Neurology",
+  "ingredientname": "insulin glargine",
+  "due": 18,
+  "completed": 15
+ },
+ {
+  "wardtype": "Neurology",
+  "ingredientname": "metamizole",
+  "due": 16,
+  "completed": 7
+ },
+ {
+  "wardtype": "Neurology",
+  "ingredientname": "metformin",
+  "due": 51,
+  "completed": 22
+ },
+ {
+  "wardtype": "Neurology",
+  "ingredientname": "semaglutide",
+  "due": 33,
+  "completed": 18
+ },
+ {
+  "wardtype": "Neurology",
+  "ingredientname": "simvastatin",
+  "due": 38,
+  "completed": 12
+ },
+ {
+  "wardtype": "Oncology",
+  "ingredientname": "acetaminophen",
+  "due": 46,
+  "completed": 20
+ },
+ {
+  "wardtype": "Oncology",
+  "ingredientname": "adalimumab",
+  "due": 63,
+  "completed": 21
+ },
+ {
+  "wardtype": "Oncology",
+  "ingredientname": "amoxicillin",
+  "due": 16,
+  "completed": 10
+ },
+ {
+  "wardtype": "Oncology",
+  "ingredientname": "aspirin",
+  "due": 32,
+  "completed": 8
+ },
+ {
+  "wardtype": "Oncology",
+  "ingredientname": "calcitonin",
+  "due": 13,
+  "completed": 5
+ },
+ {
+  "wardtype": "Oncology",
+  "ingredientname": "epinephrine",
+  "due": 46,
+  "completed": 22
+ },
+ {
+  "wardtype": "Oncology",
+  "ingredientname": "ibuprofen",
+  "due": 36,
+  "completed": 14
+ },
+ {
+  "wardtype": "Oncology",
+  "ingredientname": "infliximab",
+  "due": 45,
+  "completed": 24
+ },
+ {
+  "wardtype": "Oncology",
+  "ingredientname": "insulin glargine",
+  "due": 36,
+  "completed": 18
+ },
+ {
+  "wardtype": "Oncology",
+  "ingredientname": "metamizole",
+  "due": 24,
+  "completed": 11
+ },
+ {
+  "wardtype": "Oncology",
+  "ingredientname": "metformin",
+  "due": 27,
+  "completed": 12
+ },
+ {
+  "wardtype": "Oncology",
+  "ingredientname": "semaglutide",
+  "due": 19,
+  "completed": 12
+ },
+ {
+  "wardtype": "Oncology",
+  "ingredientname": "simvastatin",
+  "due": 66,
+  "completed": 28
+ },
+ {
+  "wardtype": "Ophthalmology",
+  "ingredientname": "acetaminophen",
+  "due": 16,
+  "completed": 2
+ },
+ {
+  "wardtype": "Ophthalmology",
+  "ingredientname": "adalimumab",
+  "due": 60,
+  "completed": 30
+ },
+ {
+  "wardtype": "Ophthalmology",
+  "ingredientname": "amoxicillin",
+  "due": 10,
+  "completed": 6
+ },
+ {
+  "wardtype": "Ophthalmology",
+  "ingredientname": "aspirin",
+  "due": 12,
+  "completed": 2
+ },
+ {
+  "wardtype": "Ophthalmology",
+  "ingredientname": "calcitonin",
+  "due": 8,
+  "completed": 1
+ },
+ {
+  "wardtype": "Ophthalmology",
+  "ingredientname": "epinephrine",
+  "due": 46,
+  "completed": 14
+ },
+ {
+  "wardtype": "Ophthalmology",
+  "ingredientname": "ibuprofen",
+  "due": 30,
+  "completed": 12
+ },
+ {
+  "wardtype": "Ophthalmology",
+  "ingredientname": "infliximab",
+  "due": 18,
+  "completed": 9
+ },
+ {
+  "wardtype": "Ophthalmology",
+  "ingredientname": "insulin glargine",
+  "due": 28,
+  "completed": 9
+ },
+ {
+  "wardtype": "Ophthalmology",
+  "ingredientname": "metamizole",
+  "due": 8,
+  "completed": 3
+ },
+ {
+  "wardtype": "Ophthalmology",
+  "ingredientname": "metformin",
+  "due": 16,
+  "completed": 6
+ },
+ {
+  "wardtype": "Ophthalmology",
+  "ingredientname": "semaglutide",
+  "due": 38,
+  "completed": 18
+ },
+ {
+  "wardtype": "Ophthalmology",
+  "ingredientname": "simvastatin",
+  "due": 44,
+  "completed": 8
+ },
+ {
+  "wardtype": "Orthopedics",
+  "ingredientname": "acetaminophen",
+  "due": 36,
+  "completed": 24
+ },
+ {
+  "wardtype": "Orthopedics",
+  "ingredientname": "adalimumab",
+  "due": 63,
+  "completed": 15
+ },
+ {
+  "wardtype": "Orthopedics",
+  "ingredientname": "amoxicillin",
+  "due": 14,
+  "completed": 6
+ },
+ {
+  "wardtype": "Orthopedics",
+  "ingredientname": "aspirin",
+  "due": 10,
+  "completed": 2
+ },
+ {
+  "wardtype": "Orthopedics",
+  "ingredientname": "calcitonin",
+  "due": 13,
+  "completed": 5
+ },
+ {
+  "wardtype": "Orthopedics",
+  "ingredientname": "epinephrine",
+  "due": 32,
+  "completed": 14
+ },
+ {
+  "wardtype": "Orthopedics",
+  "ingredientname": "ibuprofen",
+  "due": 28,
+  "completed": 12
+ },
+ {
+  "wardtype": "Orthopedics",
+  "ingredientname": "infliximab",
+  "due": 39,
+  "completed": 12
+ },
+ {
+  "wardtype": "Orthopedics",
+  "ingredientname": "insulin glargine",
+  "due": 29,
+  "completed": 21
+ },
+ {
+  "wardtype": "Orthopedics",
+  "ingredientname": "metamizole",
+  "due": 19,
+  "completed": 10
+ },
+ {
+  "wardtype": "Orthopedics",
+  "ingredientname": "metformin",
+  "due": 29,
+  "completed": 10
+ },
+ {
+  "wardtype": "Orthopedics",
+  "ingredientname": "semaglutide",
+  "due": 27,
+  "completed": 10
+ },
+ {
+  "wardtype": "Orthopedics",
+  "ingredientname": "simvastatin",
+  "due": 48,
+  "completed": 4
+ },
+ {
+  "wardtype": "Pediatrics",
+  "ingredientname": "acetaminophen",
+  "due": 26,
+  "completed": 8
+ },
+ {
+  "wardtype": "Pediatrics",
+  "ingredientname": "adalimumab",
+  "due": 75,
+  "completed": 24
+ },
+ {
+  "wardtype": "Pediatrics",
+  "ingredientname": "amoxicillin",
+  "due": 14,
+  "completed": 8
+ },
+ {
+  "wardtype": "Pediatrics",
+  "ingredientname": "aspirin",
+  "due": 24,
+  "completed": 10
+ },
+ {
+  "wardtype": "Pediatrics",
+  "ingredientname": "calcitonin",
+  "due": 14,
+  "completed": 6
+ },
+ {
+  "wardtype": "Pediatrics",
+  "ingredientname": "epinephrine",
+  "due": 60,
+  "completed": 18
+ },
+ {
+  "wardtype": "Pediatrics",
+  "ingredientname": "ibuprofen",
+  "due": 28,
+  "completed": 16
+ },
+ {
+  "wardtype": "Pediatrics",
+  "ingredientname": "infliximab",
+  "due": 45,
+  "completed": 21
+ },
+ {
+  "wardtype": "Pediatrics",
+  "ingredientname": "insulin glargine",
+  "due": 55,
+  "completed": 30
+ },
+ {
+  "wardtype": "Pediatrics",
+  "ingredientname": "metamizole",
+  "due": 17,
+  "completed": 6
+ },
+ {
+  "wardtype": "Pediatrics",
+  "ingredientname": "metformin",
+  "due": 29,
+  "completed": 18
+ },
+ {
+  "wardtype": "Pediatrics",
+  "ingredientname": "semaglutide",
+  "due": 28,
+  "completed": 12
+ },
+ {
+  "wardtype": "Pediatrics",
+  "ingredientname": "simvastatin",
+  "due": 60,
+  "completed": 28
+ },
+ {
+  "wardtype": "Plastic Surgery",
+  "ingredientname": "acetaminophen",
+  "due": 18,
+  "completed": 12
+ },
+ {
+  "wardtype": "Plastic Surgery",
+  "ingredientname": "adalimumab",
+  "due": 42,
+  "completed": 15
+ },
+ {
+  "wardtype": "Plastic Surgery",
+  "ingredientname": "amoxicillin",
+  "due": 12,
+  "completed": 4
+ },
+ {
+  "wardtype": "Plastic Surgery",
+  "ingredientname": "aspirin",
+  "due": 30,
+  "completed": 16
+ },
+ {
+  "wardtype": "Plastic Surgery",
+  "ingredientname": "calcitonin",
+  "due": 10,
+  "completed": 3
+ },
+ {
+  "wardtype": "Plastic Surgery",
+  "ingredientname": "epinephrine",
+  "due": 64,
+  "completed": 22
+ },
+ {
+  "wardtype": "Plastic Surgery",
+  "ingredientname": "ibuprofen",
+  "due": 24,
+  "completed": 6
+ },
+ {
+  "wardtype": "Plastic Surgery",
+  "ingredientname": "infliximab",
+  "due": 33,
+  "completed": 9
+ },
+ {
+  "wardtype": "Plastic Surgery",
+  "ingredientname": "insulin glargine",
+  "due": 33,
+  "completed": 12
+ },
+ {
+  "wardtype": "Plastic Surgery",
+  "ingredientname": "metamizole",
+  "due": 14,
+  "completed": 6
+ },
+ {
+  "wardtype": "Plastic Surgery",
+  "ingredientname": "metformin",
+  "due": 27,
+  "completed": 12
+ },
+ {
+  "wardtype": "Plastic Surgery",
+  "ingredientname": "semaglutide",
+  "due": 29,
+  "completed": 16
+ },
+ {
+  "wardtype": "Plastic Surgery",
+  "ingredientname": "simvastatin",
+  "due": 78,
+  "completed": 36
+ },
+ {
+  "wardtype": "Psychiatry",
+  "ingredientname": "acetaminophen",
+  "due": 46,
+  "completed": 12
+ },
+ {
+  "wardtype": "Psychiatry",
+  "ingredientname": "adalimumab",
+  "due": 66,
+  "completed": 21
+ },
+ {
+  "wardtype": "Psychiatry",
+  "ingredientname": "amoxicillin",
+  "due": 26,
+  "completed": 10
+ },
+ {
+  "wardtype": "Psychiatry",
+  "ingredientname": "aspirin",
+  "due": 30,
+  "completed": 12
+ },
+ {
+  "wardtype": "Psychiatry",
+  "ingredientname": "calcitonin",
+  "due": 14,
+  "completed": 9
+ },
+ {
+  "wardtype": "Psychiatry",
+  "ingredientname": "epinephrine",
+  "due": 50,
+  "completed": 26
+ },
+ {
+  "wardtype": "Psychiatry",
+  "ingredientname": "ibuprofen",
+  "due": 32,
+  "completed": 16
+ },
+ {
+  "wardtype": "Psychiatry",
+  "ingredientname": "infliximab",
+  "due": 30,
+  "completed": 12
+ },
+ {
+  "wardtype": "Psychiatry",
+  "ingredientname": "insulin glargine",
+  "due": 36,
+  "completed": 12
+ },
+ {
+  "wardtype": "Psychiatry",
+  "ingredientname": "metamizole",
+  "due": 15,
+  "completed": 4
+ },
+ {
+  "wardtype": "Psychiatry",
+  "ingredientname": "metformin",
+  "due": 22,
+  "completed": 10
+ },
+ {
+  "wardtype": "Psychiatry",
+  "ingredientname": "semaglutide",
+  "due": 22,
+  "completed": 16
+ },
+ {
+  "wardtype": "Psychiatry",
+  "ingredientname": "simvastatin",
+  "due": 84,
+  "completed": 32
+ },
+ {
+  "wardtype": "Rehabilitation",
+  "ingredientname": "acetaminophen",
+  "due": 26,
+  "completed": 4
+ },
+ {
+  "wardtype": "Rehabilitation",
+  "ingredientname": "adalimumab",
+  "due": 27,
+  "completed": 12
+ },
+ {
+  "wardtype": "Rehabilitation",
+  "ingredientname": "amoxicillin",
+  "due": 20,
+  "completed": 8
+ },
+ {
+  "wardtype": "Rehabilitation",
+  "ingredientname": "aspirin",
+  "due": 38,
+  "completed": 12
+ },
+ {
+  "wardtype": "Rehabilitation",
+  "ingredientname": "calcitonin",
+  "due": 12,
+  "completed": 5
+ },
+ {
+  "wardtype": "Rehabilitation",
+  "ingredientname": "epinephrine",
+  "due": 32,
+  "completed": 12
+ },
+ {
+  "wardtype": "Rehabilitation",
+  "ingredientname": "ibuprofen",
+  "due": 26,
+  "completed": 10
+ },
+ {
+  "wardtype": "Rehabilitation",
+  "ingredientname": "infliximab",
+  "due": 60,
+  "completed": 24
+ },
+ {
+  "wardtype": "Rehabilitation",
+  "ingredientname": "insulin glargine",
+  "due": 19,
+  "completed": 9
+ },
+ {
+  "wardtype": "Rehabilitation",
+  "ingredientname": "metamizole",
+  "due": 8,
+  "completed": 3
+ },
+ {
+  "wardtype": "Rehabilitation",
+  "ingredientname": "metformin",
+  "due": 18,
+  "completed": 10
+ },
+ {
+  "wardtype": "Rehabilitation",
+  "ingredientname": "semaglutide",
+  "due": 22,
+  "completed": 10
+ },
+ {
+  "wardtype": "Rehabilitation",
+  "ingredientname": "simvastatin",
+  "due": 46,
+  "completed": 24
+ },
+ {
+  "wardtype": "Surgery",
+  "ingredientname": "acetaminophen",
+  "due": 34,
+  "completed": 18
+ },
+ {
+  "wardtype": "Surgery",
+  "ingredientname": "adalimumab",
+  "due": 27,
+  "completed": 15
+ },
+ {
+  "wardtype": "Surgery",
+  "ingredientname": "amoxicillin",
+  "due": 18,
+  "completed": 6
+ },
+ {
+  "wardtype": "Surgery",
+  "ingredientname": "aspirin",
+  "due": 32,
+  "completed": 16
+ },
+ {
+  "wardtype": "Surgery",
+  "ingredientname": "calcitonin",
+  "due": 10,
+  "completed": 7
+ },
+ {
+  "wardtype": "Surgery",
+  "ingredientname": "epinephrine",
+  "due": 38,
+  "completed": 12
+ },
+ {
+  "wardtype": "Surgery",
+  "ingredientname": "ibuprofen",
+  "due": 32,
+  "completed": 12
+ },
+ {
+  "wardtype": "Surgery",
+  "ingredientname": "infliximab",
+  "due": 36,
+  "completed": 15
+ },
+ {
+  "wardtype": "Surgery",
+  "ingredientname": "insulin glargine",
+  "due": 29,
+  "completed": 9
+ },
+ {
+  "wardtype": "Surgery",
+  "ingredientname": "metamizole",
+  "due": 11,
+  "completed": 4
+ },
+ {
+  "wardtype": "Surgery",
+  "ingredientname": "metformin",
+  "due": 10,
+  "completed": 2
+ },
+ {
+  "wardtype": "Surgery",
+  "ingredientname": "semaglutide",
+  "due": 26,
+  "completed": 12
+ },
+ {
+  "wardtype": "Surgery",
+  "ingredientname": "simvastatin",
+  "due": 48,
+  "completed": 16
+ }
+]

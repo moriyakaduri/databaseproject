@@ -1,0 +1,939 @@
+[
+ {
+  "name": "activeingredient",
+  "columns": 7,
+  "approx_rows": 28,
+  "cols": [
+   {
+    "column": "ingredientid",
+    "type": "integer",
+    "notnull": true
+   },
+   {
+    "column": "ingredientname",
+    "type": "character varying(80)",
+    "notnull": true
+   },
+   {
+    "column": "rxcui",
+    "type": "character varying(20)",
+    "notnull": false
+   },
+   {
+    "column": "atccode",
+    "type": "character varying(10)",
+    "notnull": false
+   },
+   {
+    "column": "atcclassname",
+    "type": "character varying(150)",
+    "notnull": false
+   },
+   {
+    "column": "datasource",
+    "type": "character varying(60)",
+    "notnull": true
+   },
+   {
+    "column": "retrievedon",
+    "type": "date",
+    "notnull": true
+   }
+  ],
+  "fks": null,
+  "pk": [
+   "ingredientid"
+  ]
+ },
+ {
+  "name": "dispensing",
+  "columns": 5,
+  "approx_rows": 20000,
+  "cols": [
+   {
+    "column": "dispenseid",
+    "type": "integer",
+    "notnull": true
+   },
+   {
+    "column": "pharmacistname",
+    "type": "character varying(50)",
+    "notnull": true
+   },
+   {
+    "column": "dispensedate",
+    "type": "date",
+    "notnull": true
+   },
+   {
+    "column": "quantitydispensed",
+    "type": "integer",
+    "notnull": true
+   },
+   {
+    "column": "dispensestatus",
+    "type": "character varying(20)",
+    "notnull": true
+   }
+  ],
+  "fks": null,
+  "pk": [
+   "dispenseid"
+  ]
+ },
+ {
+  "name": "doctor",
+  "columns": 8,
+  "approx_rows": 1000,
+  "cols": [
+   {
+    "column": "doctorid",
+    "type": "integer",
+    "notnull": true
+   },
+   {
+    "column": "licensenumber",
+    "type": "character varying(20)",
+    "notnull": true
+   },
+   {
+    "column": "firstname",
+    "type": "character varying(50)",
+    "notnull": true
+   },
+   {
+    "column": "lastname",
+    "type": "character varying(50)",
+    "notnull": true
+   },
+   {
+    "column": "specialty",
+    "type": "character varying(60)",
+    "notnull": true
+   },
+   {
+    "column": "phone",
+    "type": "character varying(15)",
+    "notnull": false
+   },
+   {
+    "column": "nationalid",
+    "type": "character(9)",
+    "notnull": false
+   },
+   {
+    "column": "email",
+    "type": "character varying(100)",
+    "notnull": false
+   }
+  ],
+  "fks": null,
+  "pk": [
+   "doctorid"
+  ]
+ },
+ {
+  "name": "drawn_from",
+  "columns": 2,
+  "approx_rows": 500,
+  "cols": [
+   {
+    "column": "dispenseid",
+    "type": "integer",
+    "notnull": true
+   },
+   {
+    "column": "inventoryid",
+    "type": "integer",
+    "notnull": true
+   }
+  ],
+  "fks": [
+   {
+    "name": "drawn_from_dispenseid_fkey",
+    "columns": [
+     "dispenseid"
+    ],
+    "references": "dispensing"
+   },
+   {
+    "name": "drawn_from_inventoryid_fkey",
+    "columns": [
+     "inventoryid"
+    ],
+    "references": "medwarehouse"
+   }
+  ],
+  "pk": [
+   "dispenseid",
+   "inventoryid"
+  ]
+ },
+ {
+  "name": "fridgemed",
+  "columns": 3,
+  "approx_rows": 150,
+  "cols": [
+   {
+    "column": "medicationcode",
+    "type": "integer",
+    "notnull": true
+   },
+   {
+    "column": "temprange",
+    "type": "character varying(20)",
+    "notnull": true
+   },
+   {
+    "column": "fridgeid",
+    "type": "character varying(20)",
+    "notnull": true
+   }
+  ],
+  "fks": [
+   {
+    "name": "fridgemed_medicationcode_fkey",
+    "columns": [
+     "medicationcode"
+    ],
+    "references": "medication"
+   }
+  ],
+  "pk": [
+   "medicationcode"
+  ]
+ },
+ {
+  "name": "labalert",
+  "columns": 7,
+  "approx_rows": 3882,
+  "cols": [
+   {
+    "column": "alertid",
+    "type": "integer",
+    "notnull": true
+   },
+   {
+    "column": "severity",
+    "type": "character varying(20)",
+    "notnull": true
+   },
+   {
+    "column": "message",
+    "type": "text",
+    "notnull": true
+   },
+   {
+    "column": "createdat",
+    "type": "timestamp without time zone",
+    "notnull": true
+   },
+   {
+    "column": "status",
+    "type": "character varying(30)",
+    "notnull": true
+   },
+   {
+    "column": "acknowledgedat",
+    "type": "timestamp without time zone",
+    "notnull": false
+   },
+   {
+    "column": "resultid",
+    "type": "integer",
+    "notnull": true
+   }
+  ],
+  "fks": [
+   {
+    "name": "fk_labalert_result",
+    "columns": [
+     "resultid"
+    ],
+    "references": "testresult"
+   }
+  ],
+  "pk": [
+   "alertid"
+  ]
+ },
+ {
+  "name": "labtechnician",
+  "columns": 6,
+  "approx_rows": 500,
+  "cols": [
+   {
+    "column": "technicianid",
+    "type": "integer",
+    "notnull": true
+   },
+   {
+    "column": "firstname",
+    "type": "character varying(50)",
+    "notnull": true
+   },
+   {
+    "column": "lastname",
+    "type": "character varying(50)",
+    "notnull": true
+   },
+   {
+    "column": "certificationnumber",
+    "type": "character varying(30)",
+    "notnull": true
+   },
+   {
+    "column": "certificationexpireson",
+    "type": "date",
+    "notnull": true
+   },
+   {
+    "column": "phone",
+    "type": "character varying(15)",
+    "notnull": false
+   }
+  ],
+  "fks": null,
+  "pk": [
+   "technicianid"
+  ]
+ },
+ {
+  "name": "labtest",
+  "columns": 9,
+  "approx_rows": 34177,
+  "cols": [
+   {
+    "column": "labtestid",
+    "type": "integer",
+    "notnull": true
+   },
+   {
+    "column": "status",
+    "type": "character varying(30)",
+    "notnull": true
+   },
+   {
+    "column": "performedlocation",
+    "type": "character varying(100)",
+    "notnull": false
+   },
+   {
+    "column": "scheduledat",
+    "type": "timestamp without time zone",
+    "notnull": false
+   },
+   {
+    "column": "startedat",
+    "type": "timestamp without time zone",
+    "notnull": false
+   },
+   {
+    "column": "completedat",
+    "type": "timestamp without time zone",
+    "notnull": false
+   },
+   {
+    "column": "orderid",
+    "type": "integer",
+    "notnull": true
+   },
+   {
+    "column": "testtypeid",
+    "type": "integer",
+    "notnull": true
+   },
+   {
+    "column": "technicianid",
+    "type": "integer",
+    "notnull": false
+   }
+  ],
+  "fks": [
+   {
+    "name": "fk_labtest_order",
+    "columns": [
+     "orderid"
+    ],
+    "references": "testorder"
+   },
+   {
+    "name": "fk_labtest_technician",
+    "columns": [
+     "technicianid"
+    ],
+    "references": "labtechnician"
+   },
+   {
+    "name": "fk_labtest_type",
+    "columns": [
+     "testtypeid"
+    ],
+    "references": "testtype"
+   }
+  ],
+  "pk": [
+   "labtestid"
+  ]
+ },
+ {
+  "name": "medication",
+  "columns": 7,
+  "approx_rows": 500,
+  "cols": [
+   {
+    "column": "medicationcode",
+    "type": "integer",
+    "notnull": true
+   },
+   {
+    "column": "medname",
+    "type": "character varying(50)",
+    "notnull": true
+   },
+   {
+    "column": "dosage",
+    "type": "character varying(50)",
+    "notnull": true
+   },
+   {
+    "column": "form",
+    "type": "character varying(50)",
+    "notnull": true
+   },
+   {
+    "column": "storagelocation",
+    "type": "character varying(50)",
+    "notnull": true
+   },
+   {
+    "column": "inventoryid",
+    "type": "integer",
+    "notnull": true
+   },
+   {
+    "column": "ingredientid",
+    "type": "integer",
+    "notnull": true
+   }
+  ],
+  "fks": [
+   {
+    "name": "medication_ingredientid_fkey",
+    "columns": [
+     "ingredientid"
+    ],
+    "references": "activeingredient"
+   },
+   {
+    "name": "medication_inventoryid_fkey",
+    "columns": [
+     "inventoryid"
+    ],
+    "references": "medwarehouse"
+   }
+  ],
+  "pk": [
+   "medicationcode"
+  ]
+ },
+ {
+  "name": "medwarehouse",
+  "columns": 5,
+  "approx_rows": 500,
+  "cols": [
+   {
+    "column": "inventoryid",
+    "type": "integer",
+    "notnull": true
+   },
+   {
+    "column": "quantityinstock",
+    "type": "integer",
+    "notnull": true
+   },
+   {
+    "column": "minimumthreshold",
+    "type": "integer",
+    "notnull": true
+   },
+   {
+    "column": "batchnumber",
+    "type": "character varying(50)",
+    "notnull": true
+   },
+   {
+    "column": "expirationdate",
+    "type": "date",
+    "notnull": true
+   }
+  ],
+  "fks": null,
+  "pk": [
+   "inventoryid"
+  ]
+ },
+ {
+  "name": "monitoringrule",
+  "columns": 5,
+  "approx_rows": 29,
+  "cols": [
+   {
+    "column": "ingredientid",
+    "type": "integer",
+    "notnull": true
+   },
+   {
+    "column": "testtypeid",
+    "type": "integer",
+    "notnull": true
+   },
+   {
+    "column": "maxdaysafterprescription",
+    "type": "integer",
+    "notnull": true
+   },
+   {
+    "column": "rationale",
+    "type": "character varying(250)",
+    "notnull": true
+   },
+   {
+    "column": "evidenceurl",
+    "type": "character varying(300)",
+    "notnull": false
+   }
+  ],
+  "fks": [
+   {
+    "name": "monitoringrule_ingredientid_fkey",
+    "columns": [
+     "ingredientid"
+    ],
+    "references": "activeingredient"
+   },
+   {
+    "name": "monitoringrule_testtypeid_fkey",
+    "columns": [
+     "testtypeid"
+    ],
+    "references": "testtype"
+   }
+  ],
+  "pk": [
+   "ingredientid",
+   "testtypeid"
+  ]
+ },
+ {
+  "name": "patient",
+  "columns": 9,
+  "approx_rows": 3500,
+  "cols": [
+   {
+    "column": "patientid",
+    "type": "integer",
+    "notnull": true
+   },
+   {
+    "column": "idnumber",
+    "type": "character varying(9)",
+    "notnull": true
+   },
+   {
+    "column": "firstname",
+    "type": "character varying(50)",
+    "notnull": true
+   },
+   {
+    "column": "lastname",
+    "type": "character varying(50)",
+    "notnull": true
+   },
+   {
+    "column": "dateofbirth",
+    "type": "date",
+    "notnull": true
+   },
+   {
+    "column": "gender",
+    "type": "character varying(10)",
+    "notnull": false
+   },
+   {
+    "column": "phone",
+    "type": "character varying(15)",
+    "notnull": false
+   },
+   {
+    "column": "address",
+    "type": "character varying(150)",
+    "notnull": false
+   },
+   {
+    "column": "wardid",
+    "type": "integer",
+    "notnull": false
+   }
+  ],
+  "fks": [
+   {
+    "name": "patient_wardid_fkey",
+    "columns": [
+     "wardid"
+    ],
+    "references": "ward"
+   }
+  ],
+  "pk": [
+   "patientid"
+  ]
+ },
+ {
+  "name": "prescription",
+  "columns": 10,
+  "approx_rows": 20000,
+  "cols": [
+   {
+    "column": "prescriptioncode",
+    "type": "integer",
+    "notnull": true
+   },
+   {
+    "column": "dateissued",
+    "type": "date",
+    "notnull": true
+   },
+   {
+    "column": "doseinstructions",
+    "type": "character varying(255)",
+    "notnull": true
+   },
+   {
+    "column": "quantityrequested",
+    "type": "integer",
+    "notnull": true
+   },
+   {
+    "column": "urgencystatus",
+    "type": "character varying(20)",
+    "notnull": true
+   },
+   {
+    "column": "status",
+    "type": "character varying(20)",
+    "notnull": true
+   },
+   {
+    "column": "dispenseid",
+    "type": "integer",
+    "notnull": false
+   },
+   {
+    "column": "medicationcode",
+    "type": "integer",
+    "notnull": true
+   },
+   {
+    "column": "patientid",
+    "type": "integer",
+    "notnull": true
+   },
+   {
+    "column": "doctorid",
+    "type": "integer",
+    "notnull": true
+   }
+  ],
+  "fks": [
+   {
+    "name": "fk_prescription_doctor",
+    "columns": [
+     "doctorid"
+    ],
+    "references": "doctor"
+   },
+   {
+    "name": "fk_prescription_patient",
+    "columns": [
+     "patientid"
+    ],
+    "references": "patient"
+   },
+   {
+    "name": "prescription_dispenseid_fkey",
+    "columns": [
+     "dispenseid"
+    ],
+    "references": "dispensing"
+   },
+   {
+    "name": "prescription_medicationcode_fkey",
+    "columns": [
+     "medicationcode"
+    ],
+    "references": "medication"
+   }
+  ],
+  "pk": [
+   "prescriptioncode"
+  ]
+ },
+ {
+  "name": "regularmed",
+  "columns": 1,
+  "approx_rows": 200,
+  "cols": [
+   {
+    "column": "medicationcode",
+    "type": "integer",
+    "notnull": true
+   }
+  ],
+  "fks": [
+   {
+    "name": "regularmed_medicationcode_fkey",
+    "columns": [
+     "medicationcode"
+    ],
+    "references": "medication"
+   }
+  ],
+  "pk": [
+   "medicationcode"
+  ]
+ },
+ {
+  "name": "specialmed",
+  "columns": 2,
+  "approx_rows": 150,
+  "cols": [
+   {
+    "column": "medicationcode",
+    "type": "integer",
+    "notnull": true
+   },
+   {
+    "column": "safecode",
+    "type": "character varying(50)",
+    "notnull": true
+   }
+  ],
+  "fks": [
+   {
+    "name": "specialmed_medicationcode_fkey",
+    "columns": [
+     "medicationcode"
+    ],
+    "references": "medication"
+   }
+  ],
+  "pk": [
+   "medicationcode"
+  ]
+ },
+ {
+  "name": "testorder",
+  "columns": 7,
+  "approx_rows": 6857,
+  "cols": [
+   {
+    "column": "orderid",
+    "type": "integer",
+    "notnull": true
+   },
+   {
+    "column": "orderedat",
+    "type": "timestamp without time zone",
+    "notnull": true
+   },
+   {
+    "column": "priority",
+    "type": "character varying(20)",
+    "notnull": true
+   },
+   {
+    "column": "notes",
+    "type": "text",
+    "notnull": false
+   },
+   {
+    "column": "patientid",
+    "type": "integer",
+    "notnull": true
+   },
+   {
+    "column": "doctorid",
+    "type": "integer",
+    "notnull": true
+   },
+   {
+    "column": "prescriptioncode",
+    "type": "integer",
+    "notnull": false
+   }
+  ],
+  "fks": [
+   {
+    "name": "fk_testorder_doctor",
+    "columns": [
+     "doctorid"
+    ],
+    "references": "doctor"
+   },
+   {
+    "name": "fk_testorder_patient",
+    "columns": [
+     "patientid"
+    ],
+    "references": "patient"
+   },
+   {
+    "name": "testorder_prescriptioncode_fkey",
+    "columns": [
+     "prescriptioncode"
+    ],
+    "references": "prescription"
+   }
+  ],
+  "pk": [
+   "orderid"
+  ]
+ },
+ {
+  "name": "testresult",
+  "columns": 7,
+  "approx_rows": 27647,
+  "cols": [
+   {
+    "column": "resultid",
+    "type": "integer",
+    "notnull": true
+   },
+   {
+    "column": "numericvalue",
+    "type": "numeric(12,3)",
+    "notnull": false
+   },
+   {
+    "column": "textvalue",
+    "type": "text",
+    "notnull": false
+   },
+   {
+    "column": "unit",
+    "type": "character varying(30)",
+    "notnull": false
+   },
+   {
+    "column": "resultedat",
+    "type": "timestamp without time zone",
+    "notnull": true
+   },
+   {
+    "column": "isabnormal",
+    "type": "boolean",
+    "notnull": true
+   },
+   {
+    "column": "labtestid",
+    "type": "integer",
+    "notnull": true
+   }
+  ],
+  "fks": [
+   {
+    "name": "fk_testresult_labtest",
+    "columns": [
+     "labtestid"
+    ],
+    "references": "labtest"
+   }
+  ],
+  "pk": [
+   "resultid"
+  ]
+ },
+ {
+  "name": "testtype",
+  "columns": 6,
+  "approx_rows": 500,
+  "cols": [
+   {
+    "column": "testtypeid",
+    "type": "integer",
+    "notnull": true
+   },
+   {
+    "column": "testcode",
+    "type": "character varying(30)",
+    "notnull": true
+   },
+   {
+    "column": "testname",
+    "type": "character varying(100)",
+    "notnull": true
+   },
+   {
+    "column": "category",
+    "type": "character varying(60)",
+    "notnull": false
+   },
+   {
+    "column": "defaultunit",
+    "type": "character varying(30)",
+    "notnull": false
+   },
+   {
+    "column": "loinccode",
+    "type": "character varying(10)",
+    "notnull": false
+   }
+  ],
+  "fks": null,
+  "pk": [
+   "testtypeid"
+  ]
+ },
+ {
+  "name": "ward",
+  "columns": 6,
+  "approx_rows": 20,
+  "cols": [
+   {
+    "column": "wardid",
+    "type": "integer",
+    "notnull": true
+   },
+   {
+    "column": "floor",
+    "type": "integer",
+    "notnull": true
+   },
+   {
+    "column": "wardtype",
+    "type": "character varying(50)",
+    "notnull": true
+   },
+   {
+    "column": "capacity",
+    "type": "integer",
+    "notnull": true
+   },
+   {
+    "column": "headnumid",
+    "type": "character(9)",
+    "notnull": true
+   },
+   {
+    "column": "phone",
+    "type": "character varying(15)",
+    "notnull": true
+   }
+  ],
+  "fks": null,
+  "pk": [
+   "wardid"
+  ]
+ }
+]

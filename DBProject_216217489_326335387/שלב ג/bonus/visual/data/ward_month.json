@@ -1,0 +1,1322 @@
+[
+ {
+  "wardtype": "Cardiology",
+  "month": "2026-01",
+  "prescriptions": 113,
+  "completed_pct": 8.0
+ },
+ {
+  "wardtype": "Cardiology",
+  "month": "2026-02",
+  "prescriptions": 129,
+  "completed_pct": 7.0
+ },
+ {
+  "wardtype": "Cardiology",
+  "month": "2026-03",
+  "prescriptions": 117,
+  "completed_pct": 7.7
+ },
+ {
+  "wardtype": "Cardiology",
+  "month": "2026-04",
+  "prescriptions": 124,
+  "completed_pct": 11.3
+ },
+ {
+  "wardtype": "Cardiology",
+  "month": "2026-05",
+  "prescriptions": 115,
+  "completed_pct": 5.2
+ },
+ {
+  "wardtype": "Cardiology",
+  "month": "2026-06",
+  "prescriptions": 107,
+  "completed_pct": 9.3
+ },
+ {
+  "wardtype": "Cardiology",
+  "month": "2026-07",
+  "prescriptions": 118,
+  "completed_pct": 11.0
+ },
+ {
+  "wardtype": "Cardiology",
+  "month": "2026-08",
+  "prescriptions": 131,
+  "completed_pct": 4.6
+ },
+ {
+  "wardtype": "Cardiology",
+  "month": "2026-09",
+  "prescriptions": 125,
+  "completed_pct": 9.6
+ },
+ {
+  "wardtype": "Cardiology",
+  "month": "2026-10",
+  "prescriptions": 113,
+  "completed_pct": 12.4
+ },
+ {
+  "wardtype": "Cardiology",
+  "month": "2026-11",
+  "prescriptions": 125,
+  "completed_pct": 8.8
+ },
+ {
+  "wardtype": "Dialysis",
+  "month": "2026-01",
+  "prescriptions": 70,
+  "completed_pct": 8.6
+ },
+ {
+  "wardtype": "Dialysis",
+  "month": "2026-02",
+  "prescriptions": 56,
+  "completed_pct": 7.1
+ },
+ {
+  "wardtype": "Dialysis",
+  "month": "2026-03",
+  "prescriptions": 88,
+  "completed_pct": 10.2
+ },
+ {
+  "wardtype": "Dialysis",
+  "month": "2026-04",
+  "prescriptions": 76,
+  "completed_pct": 11.8
+ },
+ {
+  "wardtype": "Dialysis",
+  "month": "2026-05",
+  "prescriptions": 90,
+  "completed_pct": 12.2
+ },
+ {
+  "wardtype": "Dialysis",
+  "month": "2026-06",
+  "prescriptions": 77,
+  "completed_pct": 14.3
+ },
+ {
+  "wardtype": "Dialysis",
+  "month": "2026-07",
+  "prescriptions": 62,
+  "completed_pct": 11.3
+ },
+ {
+  "wardtype": "Dialysis",
+  "month": "2026-08",
+  "prescriptions": 82,
+  "completed_pct": 9.8
+ },
+ {
+  "wardtype": "Dialysis",
+  "month": "2026-09",
+  "prescriptions": 63,
+  "completed_pct": 9.5
+ },
+ {
+  "wardtype": "Dialysis",
+  "month": "2026-10",
+  "prescriptions": 95,
+  "completed_pct": 11.6
+ },
+ {
+  "wardtype": "Dialysis",
+  "month": "2026-11",
+  "prescriptions": 86,
+  "completed_pct": 10.5
+ },
+ {
+  "wardtype": "Emergency",
+  "month": "2026-01",
+  "prescriptions": 78,
+  "completed_pct": 16.7
+ },
+ {
+  "wardtype": "Emergency",
+  "month": "2026-02",
+  "prescriptions": 85,
+  "completed_pct": 8.2
+ },
+ {
+  "wardtype": "Emergency",
+  "month": "2026-03",
+  "prescriptions": 85,
+  "completed_pct": 7.1
+ },
+ {
+  "wardtype": "Emergency",
+  "month": "2026-04",
+  "prescriptions": 85,
+  "completed_pct": 9.4
+ },
+ {
+  "wardtype": "Emergency",
+  "month": "2026-05",
+  "prescriptions": 105,
+  "completed_pct": 3.8
+ },
+ {
+  "wardtype": "Emergency",
+  "month": "2026-06",
+  "prescriptions": 96,
+  "completed_pct": 14.6
+ },
+ {
+  "wardtype": "Emergency",
+  "month": "2026-07",
+  "prescriptions": 92,
+  "completed_pct": 6.5
+ },
+ {
+  "wardtype": "Emergency",
+  "month": "2026-08",
+  "prescriptions": 95,
+  "completed_pct": 9.5
+ },
+ {
+  "wardtype": "Emergency",
+  "month": "2026-09",
+  "prescriptions": 88,
+  "completed_pct": 6.8
+ },
+ {
+  "wardtype": "Emergency",
+  "month": "2026-10",
+  "prescriptions": 90,
+  "completed_pct": 5.6
+ },
+ {
+  "wardtype": "Emergency",
+  "month": "2026-11",
+  "prescriptions": 79,
+  "completed_pct": 7.6
+ },
+ {
+  "wardtype": "Gastroenterology",
+  "month": "2026-01",
+  "prescriptions": 84,
+  "completed_pct": 13.1
+ },
+ {
+  "wardtype": "Gastroenterology",
+  "month": "2026-02",
+  "prescriptions": 78,
+  "completed_pct": 9.0
+ },
+ {
+  "wardtype": "Gastroenterology",
+  "month": "2026-03",
+  "prescriptions": 74,
+  "completed_pct": 12.2
+ },
+ {
+  "wardtype": "Gastroenterology",
+  "month": "2026-04",
+  "prescriptions": 76,
+  "completed_pct": 9.2
+ },
+ {
+  "wardtype": "Gastroenterology",
+  "month": "2026-05",
+  "prescriptions": 71,
+  "completed_pct": 11.3
+ },
+ {
+  "wardtype": "Gastroenterology",
+  "month": "2026-06",
+  "prescriptions": 73,
+  "completed_pct": 12.3
+ },
+ {
+  "wardtype": "Gastroenterology",
+  "month": "2026-07",
+  "prescriptions": 74,
+  "completed_pct": 14.9
+ },
+ {
+  "wardtype": "Gastroenterology",
+  "month": "2026-08",
+  "prescriptions": 96,
+  "completed_pct": 9.4
+ },
+ {
+  "wardtype": "Gastroenterology",
+  "month": "2026-09",
+  "prescriptions": 82,
+  "completed_pct": 7.3
+ },
+ {
+  "wardtype": "Gastroenterology",
+  "month": "2026-10",
+  "prescriptions": 80,
+  "completed_pct": 5.0
+ },
+ {
+  "wardtype": "Gastroenterology",
+  "month": "2026-11",
+  "prescriptions": 66,
+  "completed_pct": 7.6
+ },
+ {
+  "wardtype": "Geriatrics",
+  "month": "2026-01",
+  "prescriptions": 107,
+  "completed_pct": 8.4
+ },
+ {
+  "wardtype": "Geriatrics",
+  "month": "2026-02",
+  "prescriptions": 111,
+  "completed_pct": 8.1
+ },
+ {
+  "wardtype": "Geriatrics",
+  "month": "2026-03",
+  "prescriptions": 101,
+  "completed_pct": 17.8
+ },
+ {
+  "wardtype": "Geriatrics",
+  "month": "2026-04",
+  "prescriptions": 106,
+  "completed_pct": 7.5
+ },
+ {
+  "wardtype": "Geriatrics",
+  "month": "2026-05",
+  "prescriptions": 112,
+  "completed_pct": 11.6
+ },
+ {
+  "wardtype": "Geriatrics",
+  "month": "2026-06",
+  "prescriptions": 121,
+  "completed_pct": 5.8
+ },
+ {
+  "wardtype": "Geriatrics",
+  "month": "2026-07",
+  "prescriptions": 101,
+  "completed_pct": 14.9
+ },
+ {
+  "wardtype": "Geriatrics",
+  "month": "2026-08",
+  "prescriptions": 138,
+  "completed_pct": 8.7
+ },
+ {
+  "wardtype": "Geriatrics",
+  "month": "2026-09",
+  "prescriptions": 116,
+  "completed_pct": 8.6
+ },
+ {
+  "wardtype": "Geriatrics",
+  "month": "2026-10",
+  "prescriptions": 118,
+  "completed_pct": 11.9
+ },
+ {
+  "wardtype": "Geriatrics",
+  "month": "2026-11",
+  "prescriptions": 124,
+  "completed_pct": 12.9
+ },
+ {
+  "wardtype": "ICU",
+  "month": "2026-01",
+  "prescriptions": 77,
+  "completed_pct": 10.4
+ },
+ {
+  "wardtype": "ICU",
+  "month": "2026-02",
+  "prescriptions": 65,
+  "completed_pct": 10.8
+ },
+ {
+  "wardtype": "ICU",
+  "month": "2026-03",
+  "prescriptions": 77,
+  "completed_pct": 9.1
+ },
+ {
+  "wardtype": "ICU",
+  "month": "2026-04",
+  "prescriptions": 80,
+  "completed_pct": 13.7
+ },
+ {
+  "wardtype": "ICU",
+  "month": "2026-05",
+  "prescriptions": 63,
+  "completed_pct": 15.9
+ },
+ {
+  "wardtype": "ICU",
+  "month": "2026-06",
+  "prescriptions": 56,
+  "completed_pct": 10.7
+ },
+ {
+  "wardtype": "ICU",
+  "month": "2026-07",
+  "prescriptions": 62,
+  "completed_pct": 9.7
+ },
+ {
+  "wardtype": "ICU",
+  "month": "2026-08",
+  "prescriptions": 69,
+  "completed_pct": 7.2
+ },
+ {
+  "wardtype": "ICU",
+  "month": "2026-09",
+  "prescriptions": 80,
+  "completed_pct": 6.3
+ },
+ {
+  "wardtype": "ICU",
+  "month": "2026-10",
+  "prescriptions": 77,
+  "completed_pct": 13.0
+ },
+ {
+  "wardtype": "ICU",
+  "month": "2026-11",
+  "prescriptions": 73,
+  "completed_pct": 16.4
+ },
+ {
+  "wardtype": "Imaging and Radiology",
+  "month": "2026-01",
+  "prescriptions": 89,
+  "completed_pct": 6.7
+ },
+ {
+  "wardtype": "Imaging and Radiology",
+  "month": "2026-02",
+  "prescriptions": 73,
+  "completed_pct": 5.5
+ },
+ {
+  "wardtype": "Imaging and Radiology",
+  "month": "2026-03",
+  "prescriptions": 73,
+  "completed_pct": 11.0
+ },
+ {
+  "wardtype": "Imaging and Radiology",
+  "month": "2026-04",
+  "prescriptions": 74,
+  "completed_pct": 10.8
+ },
+ {
+  "wardtype": "Imaging and Radiology",
+  "month": "2026-05",
+  "prescriptions": 63,
+  "completed_pct": 15.9
+ },
+ {
+  "wardtype": "Imaging and Radiology",
+  "month": "2026-06",
+  "prescriptions": 65,
+  "completed_pct": 6.2
+ },
+ {
+  "wardtype": "Imaging and Radiology",
+  "month": "2026-07",
+  "prescriptions": 61,
+  "completed_pct": 4.9
+ },
+ {
+  "wardtype": "Imaging and Radiology",
+  "month": "2026-08",
+  "prescriptions": 76,
+  "completed_pct": 3.9
+ },
+ {
+  "wardtype": "Imaging and Radiology",
+  "month": "2026-09",
+  "prescriptions": 73,
+  "completed_pct": 6.8
+ },
+ {
+  "wardtype": "Imaging and Radiology",
+  "month": "2026-10",
+  "prescriptions": 81,
+  "completed_pct": 9.9
+ },
+ {
+  "wardtype": "Imaging and Radiology",
+  "month": "2026-11",
+  "prescriptions": 57,
+  "completed_pct": 19.3
+ },
+ {
+  "wardtype": "Internal Medicine A",
+  "month": "2026-01",
+  "prescriptions": 82,
+  "completed_pct": 14.6
+ },
+ {
+  "wardtype": "Internal Medicine A",
+  "month": "2026-02",
+  "prescriptions": 73,
+  "completed_pct": 13.7
+ },
+ {
+  "wardtype": "Internal Medicine A",
+  "month": "2026-03",
+  "prescriptions": 83,
+  "completed_pct": 6.0
+ },
+ {
+  "wardtype": "Internal Medicine A",
+  "month": "2026-04",
+  "prescriptions": 94,
+  "completed_pct": 6.4
+ },
+ {
+  "wardtype": "Internal Medicine A",
+  "month": "2026-05",
+  "prescriptions": 60,
+  "completed_pct": 6.7
+ },
+ {
+  "wardtype": "Internal Medicine A",
+  "month": "2026-06",
+  "prescriptions": 95,
+  "completed_pct": 13.7
+ },
+ {
+  "wardtype": "Internal Medicine A",
+  "month": "2026-07",
+  "prescriptions": 89,
+  "completed_pct": 7.9
+ },
+ {
+  "wardtype": "Internal Medicine A",
+  "month": "2026-08",
+  "prescriptions": 65,
+  "completed_pct": 4.6
+ },
+ {
+  "wardtype": "Internal Medicine A",
+  "month": "2026-09",
+  "prescriptions": 80,
+  "completed_pct": 3.8
+ },
+ {
+  "wardtype": "Internal Medicine A",
+  "month": "2026-10",
+  "prescriptions": 76,
+  "completed_pct": 5.3
+ },
+ {
+  "wardtype": "Internal Medicine A",
+  "month": "2026-11",
+  "prescriptions": 73,
+  "completed_pct": 12.3
+ },
+ {
+  "wardtype": "Internal Medicine B",
+  "month": "2026-01",
+  "prescriptions": 57,
+  "completed_pct": 5.3
+ },
+ {
+  "wardtype": "Internal Medicine B",
+  "month": "2026-02",
+  "prescriptions": 55,
+  "completed_pct": 7.3
+ },
+ {
+  "wardtype": "Internal Medicine B",
+  "month": "2026-03",
+  "prescriptions": 43,
+  "completed_pct": 9.3
+ },
+ {
+  "wardtype": "Internal Medicine B",
+  "month": "2026-04",
+  "prescriptions": 51,
+  "completed_pct": 13.7
+ },
+ {
+  "wardtype": "Internal Medicine B",
+  "month": "2026-05",
+  "prescriptions": 57,
+  "completed_pct": 14.0
+ },
+ {
+  "wardtype": "Internal Medicine B",
+  "month": "2026-06",
+  "prescriptions": 49,
+  "completed_pct": 10.2
+ },
+ {
+  "wardtype": "Internal Medicine B",
+  "month": "2026-07",
+  "prescriptions": 51,
+  "completed_pct": 13.7
+ },
+ {
+  "wardtype": "Internal Medicine B",
+  "month": "2026-08",
+  "prescriptions": 51,
+  "completed_pct": 13.7
+ },
+ {
+  "wardtype": "Internal Medicine B",
+  "month": "2026-09",
+  "prescriptions": 56,
+  "completed_pct": 3.6
+ },
+ {
+  "wardtype": "Internal Medicine B",
+  "month": "2026-10",
+  "prescriptions": 47,
+  "completed_pct": 2.1
+ },
+ {
+  "wardtype": "Internal Medicine B",
+  "month": "2026-11",
+  "prescriptions": 69,
+  "completed_pct": 8.7
+ },
+ {
+  "wardtype": "Laboratories",
+  "month": "2026-01",
+  "prescriptions": 76,
+  "completed_pct": 9.2
+ },
+ {
+  "wardtype": "Laboratories",
+  "month": "2026-02",
+  "prescriptions": 78,
+  "completed_pct": 11.5
+ },
+ {
+  "wardtype": "Laboratories",
+  "month": "2026-03",
+  "prescriptions": 90,
+  "completed_pct": 14.4
+ },
+ {
+  "wardtype": "Laboratories",
+  "month": "2026-04",
+  "prescriptions": 77,
+  "completed_pct": 13.0
+ },
+ {
+  "wardtype": "Laboratories",
+  "month": "2026-05",
+  "prescriptions": 74,
+  "completed_pct": 12.2
+ },
+ {
+  "wardtype": "Laboratories",
+  "month": "2026-06",
+  "prescriptions": 95,
+  "completed_pct": 8.4
+ },
+ {
+  "wardtype": "Laboratories",
+  "month": "2026-07",
+  "prescriptions": 88,
+  "completed_pct": 9.1
+ },
+ {
+  "wardtype": "Laboratories",
+  "month": "2026-08",
+  "prescriptions": 74,
+  "completed_pct": 14.9
+ },
+ {
+  "wardtype": "Laboratories",
+  "month": "2026-09",
+  "prescriptions": 88,
+  "completed_pct": 14.8
+ },
+ {
+  "wardtype": "Laboratories",
+  "month": "2026-10",
+  "prescriptions": 95,
+  "completed_pct": 10.5
+ },
+ {
+  "wardtype": "Laboratories",
+  "month": "2026-11",
+  "prescriptions": 88,
+  "completed_pct": 11.4
+ },
+ {
+  "wardtype": "Maternity",
+  "month": "2026-01",
+  "prescriptions": 96,
+  "completed_pct": 9.4
+ },
+ {
+  "wardtype": "Maternity",
+  "month": "2026-02",
+  "prescriptions": 76,
+  "completed_pct": 10.5
+ },
+ {
+  "wardtype": "Maternity",
+  "month": "2026-03",
+  "prescriptions": 82,
+  "completed_pct": 9.8
+ },
+ {
+  "wardtype": "Maternity",
+  "month": "2026-04",
+  "prescriptions": 83,
+  "completed_pct": 9.6
+ },
+ {
+  "wardtype": "Maternity",
+  "month": "2026-05",
+  "prescriptions": 76,
+  "completed_pct": 14.5
+ },
+ {
+  "wardtype": "Maternity",
+  "month": "2026-06",
+  "prescriptions": 84,
+  "completed_pct": 9.5
+ },
+ {
+  "wardtype": "Maternity",
+  "month": "2026-07",
+  "prescriptions": 76,
+  "completed_pct": 11.8
+ },
+ {
+  "wardtype": "Maternity",
+  "month": "2026-08",
+  "prescriptions": 90,
+  "completed_pct": 7.8
+ },
+ {
+  "wardtype": "Maternity",
+  "month": "2026-09",
+  "prescriptions": 78,
+  "completed_pct": 9.0
+ },
+ {
+  "wardtype": "Maternity",
+  "month": "2026-10",
+  "prescriptions": 75,
+  "completed_pct": 6.7
+ },
+ {
+  "wardtype": "Maternity",
+  "month": "2026-11",
+  "prescriptions": 95,
+  "completed_pct": 6.3
+ },
+ {
+  "wardtype": "Neurology",
+  "month": "2026-01",
+  "prescriptions": 69,
+  "completed_pct": 7.2
+ },
+ {
+  "wardtype": "Neurology",
+  "month": "2026-02",
+  "prescriptions": 91,
+  "completed_pct": 15.4
+ },
+ {
+  "wardtype": "Neurology",
+  "month": "2026-03",
+  "prescriptions": 83,
+  "completed_pct": 3.6
+ },
+ {
+  "wardtype": "Neurology",
+  "month": "2026-04",
+  "prescriptions": 92,
+  "completed_pct": 4.3
+ },
+ {
+  "wardtype": "Neurology",
+  "month": "2026-05",
+  "prescriptions": 83,
+  "completed_pct": 7.2
+ },
+ {
+  "wardtype": "Neurology",
+  "month": "2026-06",
+  "prescriptions": 95,
+  "completed_pct": 11.6
+ },
+ {
+  "wardtype": "Neurology",
+  "month": "2026-07",
+  "prescriptions": 89,
+  "completed_pct": 9.0
+ },
+ {
+  "wardtype": "Neurology",
+  "month": "2026-08",
+  "prescriptions": 81,
+  "completed_pct": 16.0
+ },
+ {
+  "wardtype": "Neurology",
+  "month": "2026-09",
+  "prescriptions": 95,
+  "completed_pct": 14.7
+ },
+ {
+  "wardtype": "Neurology",
+  "month": "2026-10",
+  "prescriptions": 90,
+  "completed_pct": 11.1
+ },
+ {
+  "wardtype": "Neurology",
+  "month": "2026-11",
+  "prescriptions": 91,
+  "completed_pct": 9.9
+ },
+ {
+  "wardtype": "Oncology",
+  "month": "2026-01",
+  "prescriptions": 95,
+  "completed_pct": 11.6
+ },
+ {
+  "wardtype": "Oncology",
+  "month": "2026-02",
+  "prescriptions": 68,
+  "completed_pct": 10.3
+ },
+ {
+  "wardtype": "Oncology",
+  "month": "2026-03",
+  "prescriptions": 90,
+  "completed_pct": 12.2
+ },
+ {
+  "wardtype": "Oncology",
+  "month": "2026-04",
+  "prescriptions": 80,
+  "completed_pct": 8.7
+ },
+ {
+  "wardtype": "Oncology",
+  "month": "2026-05",
+  "prescriptions": 117,
+  "completed_pct": 8.5
+ },
+ {
+  "wardtype": "Oncology",
+  "month": "2026-06",
+  "prescriptions": 85,
+  "completed_pct": 11.8
+ },
+ {
+  "wardtype": "Oncology",
+  "month": "2026-07",
+  "prescriptions": 100,
+  "completed_pct": 10.0
+ },
+ {
+  "wardtype": "Oncology",
+  "month": "2026-08",
+  "prescriptions": 87,
+  "completed_pct": 4.6
+ },
+ {
+  "wardtype": "Oncology",
+  "month": "2026-09",
+  "prescriptions": 102,
+  "completed_pct": 5.9
+ },
+ {
+  "wardtype": "Oncology",
+  "month": "2026-10",
+  "prescriptions": 93,
+  "completed_pct": 7.5
+ },
+ {
+  "wardtype": "Oncology",
+  "month": "2026-11",
+  "prescriptions": 94,
+  "completed_pct": 9.6
+ },
+ {
+  "wardtype": "Ophthalmology",
+  "month": "2026-01",
+  "prescriptions": 76,
+  "completed_pct": 13.2
+ },
+ {
+  "wardtype": "Ophthalmology",
+  "month": "2026-02",
+  "prescriptions": 85,
+  "completed_pct": 12.9
+ },
+ {
+  "wardtype": "Ophthalmology",
+  "month": "2026-03",
+  "prescriptions": 63,
+  "completed_pct": 6.3
+ },
+ {
+  "wardtype": "Ophthalmology",
+  "month": "2026-04",
+  "prescriptions": 67,
+  "completed_pct": 10.4
+ },
+ {
+  "wardtype": "Ophthalmology",
+  "month": "2026-05",
+  "prescriptions": 68,
+  "completed_pct": 11.8
+ },
+ {
+  "wardtype": "Ophthalmology",
+  "month": "2026-06",
+  "prescriptions": 75,
+  "completed_pct": 14.7
+ },
+ {
+  "wardtype": "Ophthalmology",
+  "month": "2026-07",
+  "prescriptions": 59,
+  "completed_pct": 10.2
+ },
+ {
+  "wardtype": "Ophthalmology",
+  "month": "2026-08",
+  "prescriptions": 73,
+  "completed_pct": 8.2
+ },
+ {
+  "wardtype": "Ophthalmology",
+  "month": "2026-09",
+  "prescriptions": 76,
+  "completed_pct": 13.2
+ },
+ {
+  "wardtype": "Ophthalmology",
+  "month": "2026-10",
+  "prescriptions": 82,
+  "completed_pct": 11.0
+ },
+ {
+  "wardtype": "Ophthalmology",
+  "month": "2026-11",
+  "prescriptions": 68,
+  "completed_pct": 7.4
+ },
+ {
+  "wardtype": "Orthopedics",
+  "month": "2026-01",
+  "prescriptions": 87,
+  "completed_pct": 12.6
+ },
+ {
+  "wardtype": "Orthopedics",
+  "month": "2026-02",
+  "prescriptions": 82,
+  "completed_pct": 9.8
+ },
+ {
+  "wardtype": "Orthopedics",
+  "month": "2026-03",
+  "prescriptions": 77,
+  "completed_pct": 16.9
+ },
+ {
+  "wardtype": "Orthopedics",
+  "month": "2026-04",
+  "prescriptions": 81,
+  "completed_pct": 12.3
+ },
+ {
+  "wardtype": "Orthopedics",
+  "month": "2026-05",
+  "prescriptions": 71,
+  "completed_pct": 8.4
+ },
+ {
+  "wardtype": "Orthopedics",
+  "month": "2026-06",
+  "prescriptions": 83,
+  "completed_pct": 1.2
+ },
+ {
+  "wardtype": "Orthopedics",
+  "month": "2026-07",
+  "prescriptions": 77,
+  "completed_pct": 13.0
+ },
+ {
+  "wardtype": "Orthopedics",
+  "month": "2026-08",
+  "prescriptions": 76,
+  "completed_pct": 9.2
+ },
+ {
+  "wardtype": "Orthopedics",
+  "month": "2026-09",
+  "prescriptions": 83,
+  "completed_pct": 8.4
+ },
+ {
+  "wardtype": "Orthopedics",
+  "month": "2026-10",
+  "prescriptions": 91,
+  "completed_pct": 13.2
+ },
+ {
+  "wardtype": "Orthopedics",
+  "month": "2026-11",
+  "prescriptions": 85,
+  "completed_pct": 4.7
+ },
+ {
+  "wardtype": "Pediatrics",
+  "month": "2026-01",
+  "prescriptions": 100,
+  "completed_pct": 11.0
+ },
+ {
+  "wardtype": "Pediatrics",
+  "month": "2026-02",
+  "prescriptions": 104,
+  "completed_pct": 6.7
+ },
+ {
+  "wardtype": "Pediatrics",
+  "month": "2026-03",
+  "prescriptions": 99,
+  "completed_pct": 5.0
+ },
+ {
+  "wardtype": "Pediatrics",
+  "month": "2026-04",
+  "prescriptions": 102,
+  "completed_pct": 8.8
+ },
+ {
+  "wardtype": "Pediatrics",
+  "month": "2026-05",
+  "prescriptions": 84,
+  "completed_pct": 14.3
+ },
+ {
+  "wardtype": "Pediatrics",
+  "month": "2026-06",
+  "prescriptions": 88,
+  "completed_pct": 10.2
+ },
+ {
+  "wardtype": "Pediatrics",
+  "month": "2026-07",
+  "prescriptions": 95,
+  "completed_pct": 9.5
+ },
+ {
+  "wardtype": "Pediatrics",
+  "month": "2026-08",
+  "prescriptions": 102,
+  "completed_pct": 7.8
+ },
+ {
+  "wardtype": "Pediatrics",
+  "month": "2026-09",
+  "prescriptions": 95,
+  "completed_pct": 5.3
+ },
+ {
+  "wardtype": "Pediatrics",
+  "month": "2026-10",
+  "prescriptions": 84,
+  "completed_pct": 14.3
+ },
+ {
+  "wardtype": "Pediatrics",
+  "month": "2026-11",
+  "prescriptions": 104,
+  "completed_pct": 9.6
+ },
+ {
+  "wardtype": "Plastic Surgery",
+  "month": "2026-01",
+  "prescriptions": 83,
+  "completed_pct": 13.3
+ },
+ {
+  "wardtype": "Plastic Surgery",
+  "month": "2026-02",
+  "prescriptions": 70,
+  "completed_pct": 7.1
+ },
+ {
+  "wardtype": "Plastic Surgery",
+  "month": "2026-03",
+  "prescriptions": 68,
+  "completed_pct": 10.3
+ },
+ {
+  "wardtype": "Plastic Surgery",
+  "month": "2026-04",
+  "prescriptions": 87,
+  "completed_pct": 2.3
+ },
+ {
+  "wardtype": "Plastic Surgery",
+  "month": "2026-05",
+  "prescriptions": 88,
+  "completed_pct": 10.2
+ },
+ {
+  "wardtype": "Plastic Surgery",
+  "month": "2026-06",
+  "prescriptions": 64,
+  "completed_pct": 12.5
+ },
+ {
+  "wardtype": "Plastic Surgery",
+  "month": "2026-07",
+  "prescriptions": 65,
+  "completed_pct": 4.6
+ },
+ {
+  "wardtype": "Plastic Surgery",
+  "month": "2026-08",
+  "prescriptions": 85,
+  "completed_pct": 7.1
+ },
+ {
+  "wardtype": "Plastic Surgery",
+  "month": "2026-09",
+  "prescriptions": 76,
+  "completed_pct": 10.5
+ },
+ {
+  "wardtype": "Plastic Surgery",
+  "month": "2026-10",
+  "prescriptions": 80,
+  "completed_pct": 10.0
+ },
+ {
+  "wardtype": "Plastic Surgery",
+  "month": "2026-11",
+  "prescriptions": 89,
+  "completed_pct": 4.5
+ },
+ {
+  "wardtype": "Psychiatry",
+  "month": "2026-01",
+  "prescriptions": 104,
+  "completed_pct": 11.5
+ },
+ {
+  "wardtype": "Psychiatry",
+  "month": "2026-02",
+  "prescriptions": 87,
+  "completed_pct": 6.9
+ },
+ {
+  "wardtype": "Psychiatry",
+  "month": "2026-03",
+  "prescriptions": 106,
+  "completed_pct": 10.4
+ },
+ {
+  "wardtype": "Psychiatry",
+  "month": "2026-04",
+  "prescriptions": 82,
+  "completed_pct": 9.8
+ },
+ {
+  "wardtype": "Psychiatry",
+  "month": "2026-05",
+  "prescriptions": 84,
+  "completed_pct": 7.1
+ },
+ {
+  "wardtype": "Psychiatry",
+  "month": "2026-06",
+  "prescriptions": 87,
+  "completed_pct": 13.8
+ },
+ {
+  "wardtype": "Psychiatry",
+  "month": "2026-07",
+  "prescriptions": 96,
+  "completed_pct": 7.3
+ },
+ {
+  "wardtype": "Psychiatry",
+  "month": "2026-08",
+  "prescriptions": 90,
+  "completed_pct": 16.7
+ },
+ {
+  "wardtype": "Psychiatry",
+  "month": "2026-09",
+  "prescriptions": 81,
+  "completed_pct": 9.9
+ },
+ {
+  "wardtype": "Psychiatry",
+  "month": "2026-10",
+  "prescriptions": 73,
+  "completed_pct": 8.2
+ },
+ {
+  "wardtype": "Psychiatry",
+  "month": "2026-11",
+  "prescriptions": 84,
+  "completed_pct": 8.3
+ },
+ {
+  "wardtype": "Rehabilitation",
+  "month": "2026-01",
+  "prescriptions": 75,
+  "completed_pct": 9.3
+ },
+ {
+  "wardtype": "Rehabilitation",
+  "month": "2026-02",
+  "prescriptions": 74,
+  "completed_pct": 9.5
+ },
+ {
+  "wardtype": "Rehabilitation",
+  "month": "2026-03",
+  "prescriptions": 69,
+  "completed_pct": 8.7
+ },
+ {
+  "wardtype": "Rehabilitation",
+  "month": "2026-04",
+  "prescriptions": 67,
+  "completed_pct": 10.4
+ },
+ {
+  "wardtype": "Rehabilitation",
+  "month": "2026-05",
+  "prescriptions": 81,
+  "completed_pct": 8.6
+ },
+ {
+  "wardtype": "Rehabilitation",
+  "month": "2026-06",
+  "prescriptions": 72,
+  "completed_pct": 11.1
+ },
+ {
+  "wardtype": "Rehabilitation",
+  "month": "2026-07",
+  "prescriptions": 70,
+  "completed_pct": 15.7
+ },
+ {
+  "wardtype": "Rehabilitation",
+  "month": "2026-08",
+  "prescriptions": 83,
+  "completed_pct": 6.0
+ },
+ {
+  "wardtype": "Rehabilitation",
+  "month": "2026-09",
+  "prescriptions": 78,
+  "completed_pct": 9.0
+ },
+ {
+  "wardtype": "Rehabilitation",
+  "month": "2026-10",
+  "prescriptions": 73,
+  "completed_pct": 4.1
+ },
+ {
+  "wardtype": "Rehabilitation",
+  "month": "2026-11",
+  "prescriptions": 79,
+  "completed_pct": 6.3
+ },
+ {
+  "wardtype": "Surgery",
+  "month": "2026-01",
+  "prescriptions": 62,
+  "completed_pct": 9.7
+ },
+ {
+  "wardtype": "Surgery",
+  "month": "2026-02",
+  "prescriptions": 66,
+  "completed_pct": 10.6
+ },
+ {
+  "wardtype": "Surgery",
+  "month": "2026-03",
+  "prescriptions": 72,
+  "completed_pct": 5.6
+ },
+ {
+  "wardtype": "Surgery",
+  "month": "2026-04",
+  "prescriptions": 67,
+  "completed_pct": 9.0
+ },
+ {
+  "wardtype": "Surgery",
+  "month": "2026-05",
+  "prescriptions": 76,
+  "completed_pct": 5.3
+ },
+ {
+  "wardtype": "Surgery",
+  "month": "2026-06",
+  "prescriptions": 63,
+  "completed_pct": 4.8
+ },
+ {
+  "wardtype": "Surgery",
+  "month": "2026-07",
+  "prescriptions": 86,
+  "completed_pct": 8.1
+ },
+ {
+  "wardtype": "Surgery",
+  "month": "2026-08",
+  "prescriptions": 75,
+  "completed_pct": 8.0
+ },
+ {
+  "wardtype": "Surgery",
+  "month": "2026-09",
+  "prescriptions": 59,
+  "completed_pct": 6.8
+ },
+ {
+  "wardtype": "Surgery",
+  "month": "2026-10",
+  "prescriptions": 80,
+  "completed_pct": 7.5
+ },
+ {
+  "wardtype": "Surgery",
+  "month": "2026-11",
+  "prescriptions": 91,
+  "completed_pct": 8.8
+ }
+]

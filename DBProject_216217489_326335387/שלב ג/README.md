@@ -98,7 +98,7 @@ flowchart LR
 | [audit/](audit/) | יומנים, החלטות, ספירות, ראיות השחזור במחשב של מוריה ([audit/partner](audit/partner/README.md)) | תיעוד |
 | [screenshots/](screenshots/README.md) | צילומי pgAdmin של המבטים, השאילתות והשחזור | צילומים לדוח |
 | [docker/](docker/), [stage-c.ps1](stage-c.ps1), [scripts/](scripts/) | סביבת ההרצה והבנייה בפקודה אחת | בונוס B1 |
-| [bonus/](bonus/) | שאר הבונוסים | בונוסים |
+| [bonus/](bonus/) | שאר הבונוסים, ובהם [bonus/visual](bonus/visual/README.md): סרטון האינטגרציה, חוקר אינטראקטיבי ותרשימים | בונוסים |
 | [ForReceivingPair/](ForReceivingPair/README.md) | הנחיות לזוג שמקבל את הגיבוי שלנו | שיתוף |
 | [PARTNER_COMPUTER.md](PARTNER_COMPUTER.md) | הוראות השחזור במחשב השני | אימות |
 
@@ -1197,6 +1197,11 @@ psql_run -q -d hospital_integrated -f fingerprint.sql                    # טב�
 | **B8** טבלאות זרות (FDW) | שיטה א׳ של המרצה, כהדגמה על שני שרתים | השוואה מעשית בין שיטות האינטגרציה | [הדגמה](bonus/fdw/README.md) |
 | **B9** CI ב־GitHub Actions | בכל push שרת של GitHub בונה, בודק ומשחזר | בדיקה אוטומטית בכל שינוי | [workflow](../../.github/workflows/stage-c-integration.yml) |
 | **B10** תרשימים ב־GitHub | גרסאות Mermaid שמוצגות ישירות בדוח | הדוח קריא בלי לפתוח קבצים | למעלה בדוח |
+| **B11** סרטון האינטגרציה | שמונת השלבים של `Integrate.sql` כאנימציה של 27 שניות | רואים את האינטגרציה קורית, עם המספרים האמיתיים | [GIF](bonus/visual/images/integration-movie.gif) · [MP4](bonus/visual/images/integration-movie.mp4) |
+| **B12** חוקר אינטראקטיבי | דף HTML אחד שעובד בלי אינטרנט: סרטון שאפשר לעצור, מפת סכמה לחיצה ותרשימים עם ריחוף | אפשר לפתוח בהגנה ולענות על שאלות מתוך הנתונים | [explorer/index.html](bonus/visual/explorer/index.html) |
+| **B13** מסע דרישות הניטור | תרשים Sankey של 10,458 דרישות ניטור: תרופה → בדיקה → תוצאה → התראה | מראה בתמונה אחת למה צריך את שני האגפים יחד | [תמונה](bonus/visual/images/monitoring-sankey.png) |
+| **B14** מטופלת אחת, שני אגפים | ציר זמן של מטופלת: מרשמים ותוצאות מעבדה על אותו ציר | הסיפור של מטופלת אחת, שלפני האינטגרציה היה מפוצל בין שני בסיסים | [תמונה](bonus/visual/images/patient-360.png) |
+| **B15** מפות חום | מרשמים לפי מחלקה וחודש, ועמידה בניטור לפי מחלקה וחומר פעיל | מוצא איפה הניטור נכשל | [מחלקה × חודש](bonus/visual/images/heatmap-ward-month.png) · [עמידה](bonus/visual/images/heatmap-compliance.png) |
 
 ### 13.1 B3 — נתונים אמיתיים
 
@@ -1310,6 +1315,21 @@ SELECT id FROM pharmacy_remote.patient WHERE id = '000000000';  -- ו־Pushdown:
 ### 13.6 B9 — CI
 
 [ה־workflow](../../.github/workflows/stage-c-integration.yml) רץ בכל push שנוגע בתיקיית שלב ג׳. שרת Ubuntu של GitHub מריץ את בדיקות ה־unittest של ההינדוס לאחור ושל מעבדת השאילתות, ואת `check_diagrams.py`. אחר כך הוא מריץ `rebuild`, `verify`, `replay` ו־`restore-test`, ובסוף משווה את טביעת האצבע שלו ל־`fingerprint_noa.txt`. אם יש הבדל אחד, הבנייה נכשלת. היומנים נשמרים כקובץ מצורף להרצה. התג בראש הדוח מראה את תוצאת ההרצה האחרונה.
+
+### 13.7 B11–B15 — בונוסים חזותיים
+
+![סרטון האינטגרציה](bonus/visual/images/integration-movie.gif)
+
+הסרטון מראה את `Integrate.sql` שלב אחרי שלב: שני בסיסים נפרדים, שחזור לבסיס אחד, העברת תשע טבלאות ב־`ALTER TABLE … SET SCHEMA`, מיזוג מטופלים ורופאים, מיפוי המפתחות של המרשם ושכבת הניטור. הוא נוצר מקוד, לא צולם: פונקציה אחת מציירת SVG לכל רגע, ו־Chrome בלי חלון מצלם 675 פריימים. מאותה פונקציה עובד הסרטון האינטראקטיבי בחוקר.
+
+| | |
+|---|---|
+| ![Sankey](bonus/visual/images/monitoring-sankey.png) | ![מטופלת אחת](bonus/visual/images/patient-360.png) |
+| **B13.** 34.9% מהבדיקות בוצעו בזמן ו־47.6% לא בוצעו. לכל אחת מ־725 התוצאות החריגות נפתחה התראה, ואף אחת לא טופלה | **B14.** Shira Yitzhaki ממחלקת דיאליזה: 19 מרשמים עם חובת ניטור, 24 תוצאות מעבדה, 6 חריגות |
+| ![מחלקה × חודש](bonus/visual/images/heatmap-ward-month.png) | ![עמידה בניטור](bonus/visual/images/heatmap-compliance.png) |
+| **B15.** קרדיולוגיה וגריאטריה הכי עמוסות | **B15.** עמידה בניטור לפי מחלקה וחומר פעיל, ממוצע 42.3% |
+
+כל המספרים נשלפו מ־`hospital_integrated` בשאילתות SELECT בלבד ([VisualData.sql](bonus/visual/VisualData.sql)). שום קובץ הגשה לא שונה, וטביעות האצבע של הטבלאות זהות לגיבוי. [ההסבר המלא והוראות ההפקה](bonus/visual/README.md).
 
 ---
 

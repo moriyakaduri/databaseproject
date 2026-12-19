@@ -1,0 +1,21 @@
+{
+ "ward": 20,
+ "activeingredient": 28,
+ "monitoringrule": 29,
+ "specialmed": 150,
+ "fridgemed": 150,
+ "regularmed": 200,
+ "drawn_from": 500,
+ "medwarehouse": 500,
+ "testtype": 500,
+ "medication": 500,
+ "labtechnician": 500,
+ "doctor": 1000,
+ "patient": 3500,
+ "labalert": 3882,
+ "testorder": 6857,
+ "testresult": 27647,
+ "prescription": 20000,
+ "labtest": 34177,
+ "dispensing": 20000
+}

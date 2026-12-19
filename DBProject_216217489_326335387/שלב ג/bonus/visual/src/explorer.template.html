@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hospital DB — Integration Explorer (Stage C bonus)</title>
+<style>
+/*__FONTS__*/
+:root{
+  --lab:#2563eb; --lab-bg:#e8f0ff;
+  --ph:#15803d; --ph-bg:#e7f6ec;
+  --sh:#ea580c; --sh-bg:#fff0e6;
+  --new:#7c3aed; --new-bg:#f1eaff;
+  --ink:#1f2433; --muted:#6b7280; --line:#d7dbe3; --bg:#f7f8fb; --card:#ffffff;
+  --bad:#dc2626; --good:#16a34a; --warn:#d97706; --gray:#9ca3af;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Rubik,"Open Sans","DejaVu Sans",sans-serif;color:var(--ink);background:var(--bg)}
+header{padding:18px 28px 0}
+header h1{margin:0;font-size:24px;font-weight:700}
+header p{margin:6px 0 0;color:var(--muted);font-size:14px}
+nav{display:flex;gap:6px;padding:14px 28px 0;flex-wrap:wrap}
+nav button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--card);padding:8px 14px;border-radius:999px;cursor:pointer;color:var(--ink)}
+nav button[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+main{padding:16px 28px 28px}
+.panel{display:none}
+.panel.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;position:relative}
+.figure{width:100%;height:auto;display:block}
+.row{display:flex;gap:16px;align-items:flex-start}
+.side{width:320px;flex:none;font-size:14px}
+.side h3{margin:0 0 6px;font-size:18px}
+.side table{width:100%;border-collapse:collapse;font-size:13px}
+.side td{padding:3px 4px;border-bottom:1px solid #eef0f4;direction:ltr;text-align:left}
+.side .tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;color:#fff}
+.controls{display:flex;gap:10px;align-items:center;margin-top:10px;font-size:14px}
+.controls button{font:inherit;border:0;background:var(--ink);color:#fff;border-radius:10px;padding:8px 14px;cursor:pointer}
+.controls input[type=range]{flex:1}
+.tip{position:fixed;pointer-events:none;background:#111827;color:#fff;font-size:13px;padding:7px 10px;border-radius:8px;opacity:0;transition:opacity .12s;max-width:360px;line-height:1.45;z-index:9}
+.note{color:var(--muted);font-size:13px;margin:8px 4px 0}
+svg text{font-family:Rubik,"Open Sans","DejaVu Sans",sans-serif}
+.mono{font-family:"DejaVu Sans Mono",monospace}
+body.static header, body.static nav, body.static .note, body.static .controls, body.static .side{display:none}
+body.static main{padding:0}
+body.static .card{border:0;border-radius:0;padding:0}
+</style>
+</head>
+<body>
+<header>
+  <h1>בית החולים המשולב — חוקר אינטגרציה אינטראקטיבי</h1>
+  <p>בונוס שלב ג׳ · נועה מנוסה ומוריה כדורי · כל המספרים נשלפו מ־hospital_integrated (backup3) בשאילתות קריאה בלבד</p>
+</header>
+<nav role="tablist">
+  <button data-tab="movie" aria-selected="true">סרטון האינטגרציה</button>
+  <button data-tab="schema">מפת הסכמה</button>
+  <button data-tab="sankey">מסע דרישות הניטור</button>
+  <button data-tab="patient">מטופלת אחת, שני אגפים</button>
+  <button data-tab="heat-ward">דופק בית המרקחת</button>
+  <button data-tab="heat-comp">עמידה בניטור</button>
+</nav>
+<main>
+  <section class="panel active" id="movie">
+    <div class="card"><svg id="movie-svg" class="figure" viewBox="0 0 1600 900"></svg>
+      <div class="controls"><button id="play">⏸ השהיה</button><input id="scrub" type="range" min="0" max="26" step="0.02" value="0"><span id="clock" class="mono">0.0s</span></div>
+    </div>
+    <p class="note">שמונה שלבים של Integrate.sql: שחזור, העברת טבלאות בפקודות ALTER, מיזוג מטופלים ורופאים, מיפוי מפתחות ושכבת הניטור. גררו את הסרגל כדי לעצור בכל שלב.</p>
+  </section>
+  <section class="panel" id="schema">
+    <div class="row">
+      <div class="card" style="flex:1"><svg id="schema-svg" class="figure" viewBox="0 0 1600 900"></svg></div>
+      <div class="card side" id="schema-side"><h3>לחצו על טבלה</h3><p>יופיעו העמודות, המפתחות, מספר השורות והאגף שממנו הגיעה.</p></div>
+    </div>
+  </section>
+  <section class="panel" id="sankey"><div class="card"><svg id="sankey-svg" class="figure" viewBox="0 0 1600 900"></svg></div>
+    <p class="note">כל יחידה היא דרישת ניטור אחת: מרשם × בדיקת דם שהחומר הפעיל שלו מחייב (מתוך המבט v_medication_monitoring_compliance). עברו עם העכבר על זרם כדי לראות את המספר.</p></section>
+  <section class="panel" id="patient"><div class="card"><svg id="patient-svg" class="figure" viewBox="0 0 1600 900"></svg></div>
+    <p class="note">כל שורה היא מרשם שמחייב ניטור. הפס מראה את חלון הזמן לבדיקה, העיגולים הם תוצאות מעבדה אמיתיות מהמבט v_lab_results_overview.</p></section>
+  <section class="panel" id="heat-ward"><div class="card"><svg id="heat-ward-svg" class="figure" viewBox="0 0 1600 900"></svg></div></section>
+  <section class="panel" id="heat-comp"><div class="card"><svg id="heat-comp-svg" class="figure" viewBox="0 0 1600 900"></svg></div></section>
+</main>
+<div class="tip" id="tip"></div>
+<script>/*__D3__*/</script>
+<script>/*__SANKEY__*/</script>
+<script>const DATA = /*__DATA__*/;</script>
+<script>
+'use strict';
+const C = {lab:'#2563eb', labBg:'#e8f0ff', ph:'#15803d', phBg:'#e7f6ec', sh:'#ea580c', shBg:'#fff0e6',
+           nw:'#7c3aed', nwBg:'#f1eaff', ink:'#1f2433', muted:'#6b7280', line:'#d7dbe3',
+           bad:'#dc2626', good:'#16a34a', warn:'#d97706', gray:'#9ca3af'};
+const fmt = n => Math.round(n).toLocaleString('en-US');
+const tip = document.getElementById('tip');
+function showTip(ev, html){ tip.innerHTML = html; tip.style.opacity = 1;
+  tip.style.left = (ev.clientX + 14) + 'px'; tip.style.top = (ev.clientY + 14) + 'px'; }
+function hideTip(){ tip.style.opacity = 0; }
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const ease = x => x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3) / 2;
+const prog = (t, a, b) => ease(clamp((t - a) / (b - a), 0, 1));
+const lerp = (a, b, k) => a + (b - a) * k;
+function mixColor(a, b, k){ return d3.interpolateRgb(a, b)(k); }
+
+/* ------------------------------------------------------------------ tables */
+const ORIGIN = {
+  patient:'shared', doctor:'shared',
+  testorder:'lab', labtest:'lab', testresult:'lab', labalert:'lab', labtechnician:'lab', testtype:'lab',
+  ward:'ph', medwarehouse:'ph', medication:'ph', prescription:'ph', regularmed:'ph', fridgemed:'ph',
+  specialmed:'ph', dispensing:'ph', drawn_from:'ph', activeingredient:'new', monitoringrule:'new'};
+const ORIGIN_LABEL = {lab:'מעבדה (שלנו)', ph:'בית המרקחת (הודיה ועטרה)', shared:'משותפת — מוזגה', new:'חדשה באינטגרציה'};
+const ORIGIN_COLOR = {lab:[C.lab, C.labBg], ph:[C.ph, C.phBg], shared:[C.sh, C.shBg], new:[C.nw, C.nwBg]};
+const BW = 170, BH = 58;
+const FINAL = {
+  regularmed:[100,260], fridgemed:[100,410], specialmed:[100,560],
+  activeingredient:[290,215], medication:[290,410], medwarehouse:[290,590],
+  ward:[480,245], prescription:[480,410], dispensing:[480,590], drawn_from:[385,715],
+  monitoringrule:[715,125], patient:[715,300], doctor:[715,520],
+  testtype:[1140,245], labtechnician:[1330,245], testorder:[950,410], labtest:[1140,410],
+  testresult:[1330,410], labalert:[1330,580]};
+const START = {ph_patient:[290,215], ph_doctor:[100,125], lab_patient:[950,245], lab_doctor:[950,580]};
+const COUNTS = DATA.counts;
+const BEFORE = {patient:3000, doctor:500, testorder:5000, labtest:30000, testresult:24000, labalert:3157};
+const STEP_TOUCHED = {
+  patient:'מוזגה: 3,000 מטופלי מעבדה + 500 של בית המרקחת (שלב 3). נוספו address ו־wardid',
+  doctor:'מוזגה: 500 + 500 רופאים, 2 רישיונות כפולים קיבלו סיומת ‎-D2 (שלב 4). נוספו nationalid ו־email',
+  prescription:'הועברה ב־ALTER TABLE … SET SCHEMA (שלב 2). patientid ו־doctorid מופו מתעודת זהות ל־FK מספרי (שלב 5)',
+  testorder:'קיבלה עמודה prescriptioncode — קשר Monitors למרשם (שלב 6)',
+  testtype:'קיבלה עמודה loinccode, קודי LOINC אמיתיים (שלב 6)',
+  medication:'הועברה בשלב 2, קיבלה ingredientid — קשר Contains לחומר פעיל (שלב 6)',
+  activeingredient:'טבלה חדשה: 28 חומרים פעילים עם מזהי RxNorm ו־ATC אמיתיים',
+  monitoringrule:'טבלה חדשה (ישות מקשרת M:N): איזו בדיקה, תוך כמה ימים, ולמה',
+  labalert:'נוספו התראות לתוצאות הניטור החריגות (שלב 6)', labtest:'נוספו בדיקות ניטור (שלב 6)', testresult:'נוספו תוצאות ניטור (שלב 6)'};
+const FKS = [];
+DATA.schema.forEach(t => (t.fks || []).forEach(fk => FKS.push({from:t.name, to:fk.references, col:fk.columns.join(',')})));
+const EDGE_STEP = e => {
+  const key = e.from + '.' + e.col;
+  if (['prescription.patientid', 'prescription.doctorid'].includes(key)) return 'rekey';
+  if (['patient.wardid'].includes(key)) return 'merge';
+  if (['testorder.prescriptioncode', 'medication.ingredientid', 'monitoringrule.ingredientid', 'monitoringrule.testtypeid'].includes(key)) return 'monitor';
+  return 'base';
+};
+
+function boxEdgePoint(cx, cy, tx, ty){            // where the line from the box centre to (tx,ty) leaves the box
+  const dx = tx - cx, dy = ty - cy, hw = BW / 2 + 3, hh = BH / 2 + 3;
+  const s = Math.min(hw / Math.abs(dx || 1e-9), hh / Math.abs(dy || 1e-9));
+  return [cx + dx * s, cy + dy * s];
+}
+function defsArrows(svg){
+  const defs = svg.append('defs');
+  [['ar', C.muted], ['ar-nw', C.nw], ['ar-sh', C.sh]].forEach(([id, col]) =>
+    defs.append('marker').attr('id', id).attr('viewBox', '0 0 10 10').attr('refX', 9).attr('refY', 5)
+      .attr('markerWidth', 9).attr('markerHeight', 9).attr('orient', 'auto-start-reverse')
+      .append('path').attr('d', 'M0,0 L10,5 L0,10 z').attr('fill', col));
+  const g = defs.append('filter').attr('id', 'glow').attr('x', '-50%').attr('y', '-50%').attr('width', '200%').attr('height', '200%');
+  g.append('feGaussianBlur').attr('stdDeviation', 6).attr('result', 'b');
+  const m = g.append('feMerge'); m.append('feMergeNode').attr('in', 'b'); m.append('feMergeNode').attr('in', 'SourceGraphic');
+}
+function drawBox(g, name, x, y, stroke, fill, count, opacity, highlight){
+  const b = g.append('g').attr('transform', `translate(${x},${y})`).attr('opacity', opacity).attr('data-table', name);
+  b.append('rect').attr('width', BW).attr('height', BH).attr('rx', 11).attr('fill', fill)
+    .attr('stroke', stroke).attr('stroke-width', highlight ? 3.5 : 2)
+    .attr('filter', highlight ? 'url(#glow)' : null);
+  b.append('text').attr('class', 'mono').attr('x', BW / 2).attr('y', 23).attr('text-anchor', 'middle')
+    .attr('font-size', 15).attr('fill', stroke).attr('font-weight', 700).attr('direction', 'ltr').text(name);
+  b.append('text').attr('x', BW / 2).attr('y', 46).attr('text-anchor', 'middle').attr('font-size', 17)
+    .attr('fill', C.ink).attr('font-weight', 500).attr('direction', 'ltr').text(count == null ? '' : fmt(count) + ' rows');
+  return b;
+}
+
+/* ------------------------------------------------------------------ movie */
+const SCENES = [
+  [0,   3,  '0', 'שני בסיסי נתונים נפרדים: המעבדה שלנו ובית המרקחת שקיבלנו'],
+  [3,   6,  '1', 'שחזור: בית המרקחת נטען לסכמה pharmacy, בתוך אותו בסיס עם המעבדה'],
+  [6,   9.5,'2', 'ALTER TABLE … SET SCHEMA public — תשע טבלאות עוברות בלי ליצור אותן מחדש'],
+  [9.5, 12.5,'3','מיזוג מטופלים: 3,000 + 500 = 3,500 · אפס תעודות זהות חופפות'],
+  [12.5,15.5,'4','מיזוג רופאים: 500 + 500 = 1,000 · שני רישיונות כפולים קיבלו סיומת ‎-D2'],
+  [15.5,18.5,'5','מיפוי מפתחות: prescription.patientid מתעודת זהות (varchar) ל־FK מספרי · 20,000 מתוך 20,000'],
+  [18.5,22,  '6','שכבת הניטור: חומר פעיל, כללי ניטור, והקשר Monitors בין מרשם להזמנת בדיקה'],
+  [22,  26,  '7','בסיס אחד: 19 טבלאות · 31 בדיקות Verify עוברות · טביעת אצבע זהה בשני מחשבים']];
+const MOVIE_END = 26, PH_SHIFT = 45, LAB_SHIFT = 50;
+function moviePos(name, t, who){
+  const [fx, fy] = FINAL[name];
+  const split = 1 - prog(t, 6, 9.5);                        // clusters close the gap during step 2
+  if (name === 'patient' || name === 'doctor'){
+    const [a, b] = name === 'patient' ? [9.5, 12.5] : [12.5, 15.5];
+    const k = prog(t, a, b - 0.6);
+    const base = START[(who === 'ph' ? 'ph_' : 'lab_') + name];
+    const start = [base[0] + (who === 'ph' ? -PH_SHIFT : LAB_SHIFT) * split, base[1]];
+    return [lerp(start[0], fx, k), lerp(start[1], fy, k)];
+  }
+  const o = ORIGIN[name];
+  if (o === 'ph') return [fx - PH_SHIFT * split, fy];
+  if (o === 'lab') return [fx + LAB_SHIFT * split, fy];
+  return [fx, fy];
+}
+function renderMovie(svg, t){
+  svg.selectAll('*').remove();
+  defsArrows(svg);
+  svg.append('rect').attr('width', 1600).attr('height', 900).attr('fill', '#fbfcfe');
+  svg.append('text').attr('x', 800).attr('y', 58).attr('text-anchor', 'middle').attr('font-size', 34).attr('font-weight', 700)
+    .attr('fill', C.ink).text('איך שני בסיסי נתונים הפכו לבית חולים אחד');
+  svg.append('text').attr('x', 800).attr('y', 92).attr('text-anchor', 'middle').attr('font-size', 18).attr('fill', C.muted)
+    .text('Integrate.sql בשמונה שלבים · מעבדה (נועה ומוריה) + בית מרקחת (הודיה ועטרה)');
+
+  // frames: separate databases, then schema pharmacy inside one database
+  const sep = 1 - prog(t, 2.6, 3.6), one = prog(t, 3, 4) * (1 - prog(t, 6, 8));
+  const phFrame = 1 - prog(t, 6, 8);
+  if (phFrame > 0.01){
+    const split = 1 - prog(t, 6, 9.5), s = PH_SHIFT * split, sl = LAB_SHIFT * split;
+    svg.append('rect').attr('x', 40 + PH_SHIFT - s).attr('y', 110).attr('width', 585).attr('height', 680).attr('rx', 22)
+      .attr('fill', 'none').attr('stroke', C.ph).attr('stroke-width', 2.5).attr('stroke-dasharray', one > 0.5 ? '10 8' : null)
+      .attr('opacity', phFrame);
+    svg.append('text').attr('x', 377 - s).attr('y', 104).attr('text-anchor', 'middle').attr('font-size', 17)
+      .attr('fill', C.ph).attr('font-weight', 700).attr('opacity', phFrame)
+      .text(t < 3.3 ? 'בסיס נתונים: בית המרקחת' : 'סכמה pharmacy (זמנית)');
+    svg.append('rect').attr('x', 925 + sl).attr('y', 215).attr('width', 590).attr('height', 445).attr('rx', 22)
+      .attr('fill', 'none').attr('stroke', C.lab).attr('stroke-width', 2.5).attr('opacity', phFrame);
+    svg.append('text').attr('x', 1220 + sl).attr('y', 207).attr('text-anchor', 'middle').attr('font-size', 17)
+      .attr('fill', C.lab).attr('font-weight', 700).attr('opacity', phFrame)
+      .text(t < 3.3 ? 'בסיס נתונים: המעבדה' : 'סכמה public (המעבדה)');
+  }
+  if (one > 0.01 || t >= 6){
+    const k = t < 6 ? one : 1 - prog(t, 21.5, 22.5) * 0.0;
+    svg.append('rect').attr('x', 22).attr('y', 100).attr('width', 1556).attr('height', 695).attr('rx', 28)
+      .attr('fill', 'none').attr('stroke', C.ink).attr('stroke-width', 1.5).attr('stroke-dasharray', '4 6').attr('opacity', 0.55 * k);
+    svg.append('text').attr('x', 1560).attr('y', 124).attr('text-anchor', 'end').attr('font-size', 15)
+      .attr('fill', C.ink).attr('opacity', 0.75 * k).attr('direction', 'ltr').text('hospital_integrated');
+  }
+
+  // positions and state of every table at time t
+  const st = {};
+  Object.keys(FINAL).forEach(n => {
+    const o = ORIGIN[n];
+    let [x, y] = moviePos(n, t, 'lab');
+    let op = prog(t, 0.2 + (o === 'ph' ? 0.5 : 0), 1.4 + (o === 'ph' ? 0.5 : 0));
+    let col = ORIGIN_COLOR[o === 'shared' ? 'lab' : o];
+    let count = COUNTS[n];
+    if (o === 'new') op = prog(t, 18.7, 19.8);
+    if (n in BEFORE) count = lerp(BEFORE[n], COUNTS[n], prog(t, n === 'patient' ? 10.5 : n === 'doctor' ? 13.5 : 19.5, n === 'patient' ? 12 : n === 'doctor' ? 15 : 21.5));
+    if (n === 'patient' || n === 'doctor'){
+      const k = prog(t, n === 'patient' ? 11 : 14, n === 'patient' ? 12.5 : 15.5);
+      col = [mixColor(C.lab, C.sh, k), mixColor(C.labBg, C.shBg, k)];
+    }
+    st[n] = {x, y, op, col, count};
+  });
+
+  // edges
+  const vis = e => {
+    const s = EDGE_STEP(e);
+    if (s === 'base') return Math.min(st[e.from].op, st[e.to].op) * (ORIGIN[e.to] === 'shared' && t < 12.5 ? 1 : 1);
+    if (s === 'merge') return prog(t, 11.5, 12.5);
+    if (s === 'rekey') return prog(t, 15.8, 17.2);
+    return prog(t, 19.5, 21);
+  };
+  const eg = svg.append('g');
+  FKS.forEach(e => {
+    const a = st[e.from], b = st[e.to]; if (!a || !b) return;
+    let v = vis(e);
+    // before the merge, lab-to-patient/doctor edges point at the lab copies
+    if (v < 0.02) return;
+    const ax = a.x + BW / 2, ay = a.y + BH / 2, bx = b.x + BW / 2, by = b.y + BH / 2;
+    const p1 = boxEdgePoint(ax, ay, bx, by), p2 = boxEdgePoint(bx, by, ax, ay);
+    const s = EDGE_STEP(e), hot = s === 'monitor' || s === 'rekey';
+    const col = s === 'monitor' ? C.nw : s === 'rekey' ? C.sh : C.muted;
+    const draw = s === 'rekey' ? prog(t, 15.8, 17.4) : s === 'monitor' ? prog(t, 19.5, 21.2) : 1;
+    const x2 = lerp(p1[0], p2[0], draw), y2 = lerp(p1[1], p2[1], draw);
+    eg.append('line').attr('x1', p1[0]).attr('y1', p1[1]).attr('x2', x2).attr('y2', y2)
+      .attr('stroke', col).attr('stroke-width', hot ? 3.2 : 1.6).attr('opacity', v * (hot ? 1 : 0.7))
+      .attr('marker-end', draw > 0.98 ? `url(#${s === 'monitor' ? 'ar-nw' : s === 'rekey' ? 'ar-sh' : 'ar'})` : null);
+    if (e.from === 'testorder' && e.col === 'prescriptioncode' && v > 0.5){
+      eg.append('text').attr('x', (p1[0] + p2[0]) / 2).attr('y', (p1[1] + p2[1]) / 2 - 12).attr('text-anchor', 'middle')
+        .attr('font-size', 16).attr('font-weight', 700).attr('fill', C.nw).attr('opacity', v).attr('direction', 'ltr').text('Monitors');
+    }
+  });
+
+  // the pharmacy copies of patient and doctor that merge into the lab copies
+  const tg = svg.append('g');
+  ['patient', 'doctor'].forEach(n => {
+    const [a, b] = n === 'patient' ? [9.5, 12.5] : [12.5, 15.5];
+    const [x, y] = moviePos(n, t, 'ph');
+    const op = prog(t, 0.7, 1.9) * (1 - prog(t, b - 0.9, b - 0.3));
+    if (op > 0.01) drawBox(tg, n, x, y, C.ph, C.phBg, 500, op, false);
+  });
+  Object.entries(st).forEach(([n, s]) => {
+    if (s.op < 0.01) return;
+    const hot = (n === 'patient' && t > 9.5 && t < 12.8) || (n === 'doctor' && t > 12.5 && t < 15.8) ||
+                (n === 'prescription' && t > 15.5 && t < 18.5) || (ORIGIN[n] === 'new' && t > 18.5 && t < 22) ||
+                (n === 'testorder' && t > 19.5 && t < 22);
+    drawBox(tg, n, s.x, s.y, s.col[0], s.col[1], s.count, s.op, hot);
+  });
+
+  // badges
+  const badge = (x, y, text, col, k) => { if (k < 0.02) return;
+    const g = svg.append('g').attr('opacity', k);
+    const w = text.length * 8.6 + 26;
+    g.append('rect').attr('x', x - w / 2).attr('y', y - 17).attr('width', w).attr('height', 32).attr('rx', 16).attr('fill', col);
+    g.append('text').attr('x', x).attr('y', y + 5).attr('text-anchor', 'middle').attr('fill', '#fff').attr('font-size', 15).attr('font-weight', 500).text(text); };
+  badge(800, 385, '0 תעודות זהות חופפות', C.sh, prog(t, 11, 11.6) * (1 - prog(t, 12.6, 13)));
+  badge(800, 610, 'LIC-13698 → LIC-13698-D2', C.sh, prog(t, 14, 14.6) * (1 - prog(t, 15.6, 16)));
+  badge(565, 375, 'varchar(9) → integer FK', C.sh, prog(t, 16.4, 17) * (1 - prog(t, 18.4, 18.8)));
+  badge(1035, 375, '+1,857 הזמנות ניטור', C.nw, prog(t, 20, 20.6) * (1 - prog(t, 21.8, 22.2)));
+
+  // final: a dot travels along the cross-wing path
+  if (t > 22){
+    const path = ['monitoringrule', 'activeingredient', 'medication', 'prescription', 'testorder', 'labtest', 'testresult', 'labalert'];
+    const k = ((t - 22) / 3.2) % 1, seg = k * (path.length - 1), i = Math.min(Math.floor(seg), path.length - 2), f = seg - i;
+    const A = st[path[i]], B = st[path[i + 1]];
+    svg.append('circle').attr('cx', lerp(A.x, B.x, f) + BW / 2).attr('cy', lerp(A.y, B.y, f) + BH / 2).attr('r', 11)
+      .attr('fill', C.nw).attr('filter', 'url(#glow)').attr('opacity', prog(t, 22, 22.4));
+  }
+
+  // caption and step dots
+  const sc = SCENES.find(s => t >= s[0] && t < s[1]) || SCENES[SCENES.length - 1];
+  const capOp = Math.min(prog(t, sc[0], sc[0] + 0.4), 1 - prog(t, sc[1] - 0.25, sc[1]) * (sc === SCENES[SCENES.length - 1] ? 0 : 1));
+  svg.append('rect').attr('x', 160).attr('y', 800).attr('width', 1280).attr('height', 62).attr('rx', 18).attr('fill', C.ink).attr('opacity', 0.94);
+  svg.append('text').attr('x', 1405).attr('y', 840).attr('text-anchor', 'start').attr('font-size', 22).attr('fill', '#fff')
+    .attr('opacity', capOp).text((sc[2] === '0' ? '' : 'שלב ' + sc[2] + ' · ') + sc[3]);
+  SCENES.forEach((s, i) => {
+    svg.append('circle').attr('cx', 800 - (SCENES.length - 1) * 14 + i * 28).attr('cy', 884).attr('r', 6)
+      .attr('fill', t >= s[0] ? C.ink : '#d1d5db');
+  });
+}
+
+/* ------------------------------------------------------------------ schema map */
+function renderSchema(svg, side){
+  svg.selectAll('*').remove();
+  defsArrows(svg);
+  svg.append('text').attr('x', 800).attr('y', 52).attr('text-anchor', 'middle').attr('font-size', 30).attr('font-weight', 700).attr('fill', C.ink)
+    .text('הסכמה המשולבת: 19 טבלאות ו־22 מפתחות זרים');
+  const legend = [['ph', 'בית המרקחת'], ['shared', 'משותפת (מוזגה)'], ['lab', 'מעבדה'], ['new', 'חדשה']];
+  legend.forEach(([o, l], i) => {
+    const x = 1160 - i * 170;
+    svg.append('rect').attr('x', x).attr('y', 72).attr('width', 18).attr('height', 18).attr('rx', 5).attr('fill', ORIGIN_COLOR[o][1]).attr('stroke', ORIGIN_COLOR[o][0]).attr('stroke-width', 2);
+    svg.append('text').attr('x', x - 8).attr('y', 87).attr('font-size', 16).attr('fill', C.ink).text(l);
+  });
+  const eg = svg.append('g'), bg = svg.append('g');
+  const lines = [];
+  FKS.forEach(e => {
+    const [ax, ay] = FINAL[e.from], [bx, by] = FINAL[e.to];
+    const p1 = boxEdgePoint(ax + BW / 2, ay + BH / 2, bx + BW / 2, by + BH / 2), p2 = boxEdgePoint(bx + BW / 2, by + BH / 2, ax + BW / 2, ay + BH / 2);
+    const s = EDGE_STEP(e), col = s === 'monitor' ? C.nw : s === 'rekey' || s === 'merge' ? C.sh : C.muted;
+    const l = eg.append('line').attr('x1', p1[0]).attr('y1', p1[1]).attr('x2', p2[0]).attr('y2', p2[1]).attr('stroke', col)
+      .attr('stroke-width', s === 'base' ? 1.6 : 2.8).attr('opacity', .8)
+      .attr('marker-end', `url(#${s === 'monitor' ? 'ar-nw' : s === 'base' ? 'ar' : 'ar-sh'})`);
+    lines.push({e, l});
+  });
+  const tables = Object.fromEntries(DATA.schema.map(t => [t.name, t]));
+  Object.entries(FINAL).forEach(([n, [x, y]]) => {
+    const o = ORIGIN[n];
+    const b = drawBox(bg, n, x, y, ORIGIN_COLOR[o][0], ORIGIN_COLOR[o][1], COUNTS[n], 1, false).style('cursor', 'pointer');
+    b.on('click', () => select(n)).on('mouseenter', ev => showTip(ev, `<b>${n}</b><br>${ORIGIN_LABEL[o]}<br>${fmt(COUNTS[n])} שורות`)).on('mouseleave', hideTip);
+  });
+  svg.append('text').attr('x', 800).attr('y', 860).attr('text-anchor', 'middle').attr('font-size', 16).attr('fill', C.muted)
+    .text('החץ יוצא מהטבלה שמחזיקה את המפתח הזר ומגיע לטבלה שאליה הוא מפנה · כתום: קשרים שנוצרו במיזוג · סגול: שכבת הניטור');
+  function select(n){
+    if (!side) return;
+    bg.selectAll('g[data-table] rect').attr('stroke-width', 2).attr('filter', null);
+    bg.select(`g[data-table="${n}"] rect`).attr('stroke-width', 4).attr('filter', 'url(#glow)');
+    lines.forEach(({e, l}) => l.attr('opacity', e.from === n || e.to === n ? 1 : .15));
+    const t = tables[n], o = ORIGIN[n];
+    const fkcols = new Set((t.fks || []).flatMap(f => f.columns)), pk = new Set(t.pk || []);
+    side.innerHTML = `<h3 class="mono" style="direction:ltr;text-align:right">${n}</h3>
+      <p><span class="tag" style="background:${ORIGIN_COLOR[o][0]}">${ORIGIN_LABEL[o]}</span> · ${fmt(COUNTS[n])} שורות</p>
+      ${STEP_TOUCHED[n] ? `<p>${STEP_TOUCHED[n]}</p>` : ''}
+      <table>${t.cols.map(c => `<tr><td class="mono">${pk.has(c.column) ? '🔑 ' : ''}${fkcols.has(c.column) ? '↗ ' : ''}${c.column}</td><td class="mono" style="color:#6b7280">${c.type}${c.notnull ? '' : ' (O)'}</td></tr>`).join('')}</table>
+      ${(t.fks || []).length ? `<p style="margin-top:10px">${t.fks.map(f => `<span class="mono" style="direction:ltr;display:block;text-align:left">${f.columns.join(',')} → ${f.references}</span>`).join('')}</p>` : ''}`;
+  }
+  if (side) select('prescription');
+}
+
+/* ------------------------------------------------------------------ sankey */
+const HE = {Completed:'בוצעה בזמן', Overdue:'לא בוצעה, באיחור', Pending:'ממתינה, עוד בזמן', Future:'מרשם עתידי',
+            Normal:'תוצאה תקינה', Abnormal:'תוצאה חריגה', 'Open alert':'התראה פתוחה', 'No open alert':'התראה טופלה'};
+function renderSankey(svg){
+  svg.selectAll('*').remove();
+  const rows = DATA.sankey, total = d3.sum(rows, r => r.n);
+  svg.append('text').attr('x', 800).attr('y', 52).attr('text-anchor', 'middle').attr('font-size', 30).attr('font-weight', 700).attr('fill', C.ink)
+    .text(`המסע של ${fmt(total)} דרישות ניטור: מהתרופה, דרך המעבדה, עד ההתראה`);
+  svg.append('text').attr('x', 800).attr('y', 84).attr('text-anchor', 'middle').attr('font-size', 17).attr('fill', C.muted)
+    .text('חומר פעיל (בית המרקחת) → מצב הבדיקה → תוצאה (מעבדה) → התראה · מקור: v_medication_monitoring_compliance');
+  const nodes = [], idx = {}, links = {};
+  const node = (id, label, col) => { if (!(id in idx)){ idx[id] = nodes.length; nodes.push({id, label, col}); } return idx[id]; };
+  const ingCol = d3.scaleOrdinal(['#0f766e', '#15803d', '#4d7c0f', '#0e7490', '#166534', '#3f6212', '#64748b']);
+  const stCol = {Completed:C.good, Overdue:C.bad, Pending:C.warn, Future:C.gray};
+  const link = (a, b, n) => { const k = a + '|' + b; links[k] = (links[k] || 0) + n; };
+  const order = d3.rollups(rows, v => d3.sum(v, r => r.n), r => r.ingredient).sort((a, b) => (a[0] === 'other') - (b[0] === 'other') || b[1] - a[1]);
+  order.forEach(([ing]) => node('i:' + ing, ing === 'other' ? 'other (7)' : ing, ingCol(ing)));
+  ['Completed', 'Overdue', 'Pending', 'Future'].forEach(s => node('s:' + s, HE[s], stCol[s]));
+  node('r:Normal', HE.Normal, '#22c55e'); node('r:Abnormal', HE.Abnormal, C.bad);
+  node('a:Open alert', HE['Open alert'], '#b91c1c'); node('a:No open alert', HE['No open alert'], '#f97316');
+  rows.forEach(r => {
+    link(idx['i:' + r.ingredient], idx['s:' + r.status], r.n);
+    if (r.result) link(idx['s:' + r.status], idx['r:' + r.result], r.n);
+    if (r.alert) link(idx['r:' + r.result], idx['a:' + r.alert], r.n);
+  });
+  const graph = {nodes: nodes.map(d => ({...d})), links: Object.entries(links).map(([k, v]) => { const [s, t] = k.split('|').map(Number); return {source:s, target:t, value:v}; })};
+  graph.links = graph.links.filter(l => l.value > 0);
+  const used = new Set(graph.links.flatMap(l => [l.source, l.target]));
+  const keep = graph.nodes.map((n, i) => used.has(i));
+  const remap = []; let k = 0;
+  keep.forEach((v, i) => { if (v) remap[i] = k++; });
+  graph.nodes = graph.nodes.filter((n, i) => keep[i]);
+  graph.links.forEach(l => { l.source = remap[l.source]; l.target = remap[l.target]; });
+  const sk = d3.sankey().nodeWidth(22).nodePadding(18).nodeSort(null).nodeAlign(d3.sankeyLeft).extent([[230, 130], [1380, 870]]);
+  const {nodes: N, links: L} = sk(graph);
+  svg.append('g').selectAll('path').data(L).join('path').attr('d', d3.sankeyLinkHorizontal())
+    .attr('stroke', d => d.target.col).attr('stroke-opacity', .35).attr('fill', 'none').attr('stroke-width', d => Math.max(1, d.width))
+    .on('mousemove', (ev, d) => showTip(ev, `${d.source.label} → ${d.target.label}<br><b>${fmt(d.value)}</b> דרישות (${(100 * d.value / total).toFixed(1)}%)`))
+    .on('mouseleave', hideTip);
+  const g = svg.append('g').selectAll('g').data(N).join('g');
+  g.append('rect').attr('x', d => d.x0).attr('y', d => d.y0).attr('width', d => d.x1 - d.x0).attr('height', d => Math.max(2, d.y1 - d.y0))
+    .attr('fill', d => d.col).attr('rx', 4);
+  g.append('text').attr('x', d => d.x0 < 400 ? d.x0 - 10 : d.x1 + 10).attr('y', d => (d.y0 + d.y1) / 2 - 3)
+    .attr('text-anchor', 'end').attr('direction', d => d.id.startsWith('i:') ? 'ltr' : 'rtl')
+    .attr('font-size', 17).attr('font-weight', 500).attr('fill', C.ink).text(d => d.label);
+  g.append('text').attr('x', d => d.x0 < 400 ? d.x0 - 10 : d.x1 + 10).attr('y', d => (d.y0 + d.y1) / 2 + 17)
+    .attr('text-anchor', d => d.x0 < 400 ? 'end' : 'start').attr('direction', 'ltr').attr('font-size', 14).attr('fill', C.muted)
+    .text(d => fmt(d.value) + '  (' + (100 * d.value / total).toFixed(1) + '%)');
+  const heads = [['חומר פעיל', 240], ['מצב הבדיקה', 620], ['תוצאה (מעבדה)', 1000], ['התראה', 1380]];
+  heads.forEach(([h, x]) => svg.append('text').attr('x', x).attr('y', 112).attr('text-anchor', 'middle').attr('font-size', 16).attr('font-weight', 700).attr('fill', C.muted).text(h));
+}
+
+/* ------------------------------------------------------------------ patient timeline */
+function renderPatient(svg){
+  svg.selectAll('*').remove();
+  const P = DATA.patient, mon = P.monitoring;
+  const byRx = d3.groups(mon, m => m.code).map(([code, ms]) => ({code, ms, ingredient: ms[0].ingredient, issued: new Date(ms[0].issued)}))
+                 .sort((a, b) => a.issued - b.issued || a.code - b.code);
+  svg.append('text').attr('x', 800).attr('y', 50).attr('text-anchor', 'middle').attr('font-size', 30).attr('font-weight', 700).attr('fill', C.ink)
+    .text(`מטופלת אחת, שני אגפים: ${P.patient.name} · מחלקת ${P.patient.ward === 'Dialysis' ? 'דיאליזה' : P.patient.ward}`);
+  const nRes = P.results.length, nAbn = P.results.filter(r => r.abnormal).length;
+  svg.append('text').attr('x', 800).attr('y', 82).attr('text-anchor', 'middle').attr('font-size', 17).attr('fill', C.muted)
+    .text(`${P.prescriptions.length} מרשמים מבית המרקחת · ${byRx.length} מהם מחייבים ניטור (${mon.length} בדיקות) · ${nRes} תוצאות מהמעבדה, ${nAbn} חריגות`);
+  const x = d3.scaleTime().domain([new Date('2026-01-01'), new Date('2027-01-20')]).range([300, 1540]);
+  const rowH = Math.min(32, 640 / byRx.length), top = 150;
+  const y = i => top + i * rowH;
+  const ax = svg.append('g').attr('transform', `translate(0,${top - 18})`);
+  d3.timeMonths(new Date('2026-01-01'), new Date('2027-01-02')).forEach(m => {
+    ax.append('line').attr('x1', x(m)).attr('x2', x(m)).attr('y1', 0).attr('y2', rowH * byRx.length + 18).attr('stroke', '#eef0f4');
+    ax.append('text').attr('x', x(m) + 4).attr('y', -6).attr('font-size', 13).attr('fill', C.muted).attr('direction', 'ltr').attr('text-anchor', 'start')
+      .text(d3.timeFormat('%b %Y')(m));
+  });
+  const asof = new Date('2026-12-01');
+  svg.append('line').attr('x1', x(asof)).attr('x2', x(asof)).attr('y1', top - 12).attr('y2', y(byRx.length) + 10).attr('stroke', C.ink).attr('stroke-dasharray', '5 5');
+  svg.append('text').attr('x', x(asof) + 6).attr('y', y(byRx.length) + 26).attr('text-anchor', 'end').attr('font-size', 13).attr('fill', C.ink).text('תאריך הייחוס של המבטים: 1.12.2026');
+  byRx.forEach((r, i) => {
+    const g = svg.append('g');
+    const due = d3.max(r.ms, m => new Date(m.due));
+    g.append('rect').attr('x', 20).attr('y', y(i) + 2).attr('width', 1560).attr('height', rowH - 4).attr('fill', i % 2 ? '#fafbfd' : '#fff');
+    g.append('text').attr('x', 290).attr('y', y(i) + rowH / 2 + 5).attr('text-anchor', 'end').attr('direction', 'ltr').attr('font-size', 14).attr('fill', C.ink)
+      .text(`${r.ingredient} · #${r.code}`);
+    g.append('rect').attr('x', x(r.issued)).attr('y', y(i) + rowH / 2 - 5).attr('width', Math.max(2, x(due) - x(r.issued))).attr('height', 10).attr('rx', 5)
+      .attr('fill', C.phBg).attr('stroke', C.ph).attr('stroke-width', 1);
+    g.append('circle').attr('cx', x(r.issued)).attr('cy', y(i) + rowH / 2).attr('r', 5).attr('fill', C.ph);
+    const cy = y(i) + rowH / 2;
+    d3.groups(r.ms.filter(m => m.status === 'Completed'), m => m.resulted).forEach(([day, ms]) => {
+      const cx0 = x(new Date(day));
+      ms.forEach((m, j) => {
+        g.append('circle').attr('cx', cx0 + j * 15).attr('cy', cy).attr('r', 7.5).attr('fill', m.abnormal ? C.bad : C.good).attr('stroke', '#fff').attr('stroke-width', 2)
+          .on('mousemove', ev => showTip(ev, `${m.test} · ${m.resulted}<br>${m.abnormal ? 'חריגה' : 'תקינה'} · יעד ${m.due}`)).on('mouseleave', hideTip);
+      });
+      g.append('text').attr('x', cx0 + (ms.length - 1) * 7.5).attr('y', cy - 11).attr('text-anchor', 'middle').attr('font-size', 11)
+        .attr('direction', 'ltr').attr('fill', C.muted).text(ms.map(m => m.test).join(' · '));
+    });
+    r.ms.forEach((m, j) => {
+      if (m.status === 'Completed'){
+        return;
+      } else {
+        const cx = x(new Date(m.due)) + j * 4;
+        const col = m.status === 'Overdue' ? C.bad : C.gray;
+        g.append('path').attr('d', d3.symbol(m.status === 'Overdue' ? d3.symbolX : d3.symbolDiamond, 90)())
+          .attr('transform', `translate(${cx},${cy})`).attr('fill', col).attr('stroke', col).attr('stroke-width', m.status === 'Overdue' ? 2.4 : 1)
+          .on('mousemove', ev => showTip(ev, `${m.test} · יעד ${m.due}<br>${HE[m.status]}`)).on('mouseleave', hideTip);
+      }
+    });
+  });
+  const ly = 860, items = [[C.ph, 'circle', 'הנפקת מרשם (בית המרקחת)'], [C.good, 'circle', 'תוצאה תקינה (מעבדה)'], [C.bad, 'circle', 'תוצאה חריגה'],
+                           [C.bad, 'x', 'בדיקה שלא בוצעה עד היעד'], [C.gray, 'd', 'בדיקה שמועדה עוד לא הגיע']];
+  items.forEach(([col, s, l], i) => {
+    const lx = 1500 - i * 290;
+    if (s === 'circle') svg.append('circle').attr('cx', lx).attr('cy', ly).attr('r', 8).attr('fill', col);
+    else svg.append('path').attr('d', d3.symbol(s === 'x' ? d3.symbolX : d3.symbolDiamond, 90)()).attr('transform', `translate(${lx},${ly})`).attr('fill', col).attr('stroke', col).attr('stroke-width', 2);
+    svg.append('text').attr('x', lx - 16).attr('y', ly + 5).attr('font-size', 15).attr('fill', C.ink).text(l);
+  });
+  svg.append('rect').attr('x', 1300).attr('y', ly + 20).attr('width', 40).attr('height', 10).attr('rx', 5).attr('fill', C.phBg).attr('stroke', C.ph);
+  svg.append('text').attr('x', 1290).attr('y', ly + 30).attr('font-size', 15).attr('fill', C.ink).text('החלון שבו הבדיקה צריכה להתבצע (monitoringrule.maxdaysafterprescription)');
+}
+
+/* ------------------------------------------------------------------ heatmaps */
+function heatmap(svg, {title, subtitle, rows, cols, value, label, color, tipText, legend}){
+  svg.selectAll('*').remove();
+  svg.append('text').attr('x', 800).attr('y', 50).attr('text-anchor', 'middle').attr('font-size', 30).attr('font-weight', 700).attr('fill', C.ink).text(title);
+  svg.append('text').attr('x', 800).attr('y', 82).attr('text-anchor', 'middle').attr('font-size', 17).attr('fill', C.muted).text(subtitle);
+  const left = 300, right = 1560, top = 150, bottom = 820;
+  const cw = (right - left) / cols.length, rh = (bottom - top) / rows.length;
+  cols.forEach((c, j) => svg.append('text').attr('x', left + j * cw + cw / 2).attr('y', top - 12).attr('text-anchor', 'middle')
+    .attr('direction', 'ltr').attr('font-size', cols.length > 12 ? 12 : 14).attr('fill', C.muted).text(c.label));
+  rows.forEach((r, i) => {
+    svg.append('text').attr('x', left - 12).attr('y', top + i * rh + rh / 2 + 5).attr('text-anchor', 'end').attr('direction', 'ltr')
+      .attr('font-size', 14).attr('fill', C.ink).text(r);
+    cols.forEach((c, j) => {
+      const v = value(r, c.key);
+      const g = svg.append('g');
+      g.append('rect').attr('x', left + j * cw + 1).attr('y', top + i * rh + 1).attr('width', cw - 2).attr('height', rh - 2).attr('rx', 4)
+        .attr('fill', v == null ? '#f3f4f6' : color(v))
+        .on('mousemove', ev => showTip(ev, tipText(r, c, v))).on('mouseleave', hideTip);
+      if (v != null) g.append('text').attr('x', left + j * cw + cw / 2).attr('y', top + i * rh + rh / 2 + 5).attr('text-anchor', 'middle')
+        .attr('font-size', 12).attr('direction', 'ltr').attr('fill', d3.hsl(color(v)).l < 0.55 ? '#fff' : C.ink).attr('pointer-events', 'none').text(label(v));
+    });
+  });
+  // legend bar
+  const lg = svg.append('g'), lx = 1060, lw = 480;
+  for (let k = 0; k < 60; k++){
+    const v = legend.domain[0] + (legend.domain[1] - legend.domain[0]) * k / 59;
+    lg.append('rect').attr('x', lx + k * lw / 60).attr('y', 846).attr('width', lw / 60 + 1).attr('height', 14).attr('fill', color(v));
+  }
+  lg.append('text').attr('x', lx).attr('y', 880).attr('font-size', 13).attr('fill', C.muted).attr('text-anchor', 'middle').attr('direction', 'ltr').text(legend.labels[0]);
+  lg.append('text').attr('x', lx + lw).attr('y', 880).attr('font-size', 13).attr('fill', C.muted).attr('text-anchor', 'middle').attr('direction', 'ltr').text(legend.labels[1]);
+  lg.append('text').attr('x', lx - 14).attr('y', 858).attr('font-size', 14).attr('fill', C.ink).attr('text-anchor', 'start').text(legend.title);
+}
+function renderHeatWard(svg){
+  const d = DATA.ward_month, months = [...new Set(d.map(r => r.month))].sort();
+  const wards = d3.rollups(d, v => d3.sum(v, r => r.prescriptions), r => r.wardtype).sort((a, b) => b[1] - a[1]).map(a => a[0]);
+  const m = new Map(d.map(r => [r.wardtype + '|' + r.month, r]));
+  const max = d3.max(d, r => r.prescriptions);
+  heatmap(svg, {
+    title: 'דופק בית המרקחת: מרשמים לפי מחלקה וחודש',
+    subtitle: 'מבט v_ward_month_pharmacy_stats · ינואר–נובמבר 2026 · כל תא: מספר המרשמים, ובריחוף גם אחוז הניפוק שהושלם',
+    rows: wards, cols: months.map(k => ({key:k, label:d3.timeFormat('%b')(new Date(k + '-01'))})),
+    value: (r, c) => m.get(r + '|' + c)?.prescriptions ?? null,
+    label: v => v, color: d3.scaleSequential(d3.interpolateBlues).domain([20, max * 1.1]),
+    tipText: (r, c, v) => { const x = m.get(r + '|' + c.key); return `${r} · ${c.key}<br><b>${v}</b> מרשמים · ${x ? x.completed_pct : 0}% ניפוק הושלם`; },
+    legend: {domain:[20, max], labels:['20', String(max)], title:'מרשמים בחודש'}});
+}
+function renderHeatComp(svg){
+  const d = DATA.compliance;
+  const ings = d3.rollups(d, v => d3.sum(v, r => r.due), r => r.ingredientname).sort((a, b) => b[1] - a[1]).map(a => a[0]);
+  const agg = d3.rollups(d, v => ({due: d3.sum(v, r => r.due), done: d3.sum(v, r => r.completed)}), r => r.wardtype);
+  const wards = agg.sort((a, b) => b[1].done / b[1].due - a[1].done / a[1].due).map(a => a[0]);
+  const m = new Map(d.map(r => [r.wardtype + '|' + r.ingredientname, r]));
+  const all = d3.sum(d, r => r.completed) / d3.sum(d, r => r.due);
+  heatmap(svg, {
+    title: 'עמידה בניטור: איזה אחוז מהבדיקות הנדרשות בוצע בזמן',
+    subtitle: `מבט v_medication_monitoring_compliance · בוצעו ÷ (בוצעו + באיחור) · ממוצע כללי ${(100 * all).toFixed(1)}% · המחלקות ממוינות מהטובה לחלשה`,
+    rows: wards, cols: ings.map(k => ({key:k, label:k.length > 11 ? k.slice(0, 10) + '…' : k})),
+    value: (r, key) => { const x = m.get(r + '|' + key); return x && x.due ? 100 * x.completed / x.due : null; },
+    label: v => v.toFixed(0) + '%', color: d3.scaleSequential(d3.interpolateRdYlGn).domain([10, 70]),
+    tipText: (r, c, v) => { const x = m.get(r + '|' + c.key); return `${r} · ${c.key}<br>${x ? x.completed : 0} בוצעו מתוך ${x ? x.due : 0} (${v == null ? '-' : v.toFixed(1) + '%'})`; },
+    legend: {domain:[10, 70], labels:['10%', '70%'], title:'אחוז בוצע בזמן'}});
+}
+
+/* ------------------------------------------------------------------ wiring */
+const RENDER = {
+  movie: () => renderMovie(d3.select('#movie-svg'), movieT),
+  schema: () => renderSchema(d3.select('#schema-svg'), document.body.classList.contains('static') ? null : document.getElementById('schema-side')),
+  sankey: () => renderSankey(d3.select('#sankey-svg')),
+  patient: () => renderPatient(d3.select('#patient-svg')),
+  'heat-ward': () => renderHeatWard(d3.select('#heat-ward-svg')),
+  'heat-comp': () => renderHeatComp(d3.select('#heat-comp-svg'))};
+let movieT = 0, playing = true, last = null;
+const done = {};
+function show(tab){
+  document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === tab));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === tab));
+  if (!done[tab] || tab === 'movie'){ RENDER[tab](); done[tab] = true; }
+}
+document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => show(b.dataset.tab)));
+const scrub = document.getElementById('scrub'), clock = document.getElementById('clock'), play = document.getElementById('play');
+scrub.addEventListener('input', () => { movieT = +scrub.value; playing = false; play.textContent = '▶ הפעלה'; RENDER.movie(); clock.textContent = movieT.toFixed(1) + 's'; });
+play.addEventListener('click', () => { playing = !playing; play.textContent = playing ? '⏸ השהיה' : '▶ הפעלה'; last = null; if (movieT >= MOVIE_END) movieT = 0; });
+function tick(now){
+  if (playing && document.getElementById('movie').classList.contains('active')){
+    if (last != null) movieT = Math.min(MOVIE_END, movieT + (now - last) / 1000);
+    if (movieT >= MOVIE_END){ playing = false; play.textContent = '↺ שוב'; }
+    scrub.value = movieT; clock.textContent = movieT.toFixed(1) + 's'; RENDER.movie();
+  }
+  last = now; requestAnimationFrame(tick);
+}
+const params = new URLSearchParams(location.search);
+if (params.get('static')){
+  document.body.classList.add('static');
+  const v = params.get('static'); show(v);
+  if (v === 'movie'){ playing = false; window.setMovieTime = t => { movieT = t; RENDER.movie(); }; }
+  document.body.dataset.ready = '1';
+} else {
+  show('movie'); requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>

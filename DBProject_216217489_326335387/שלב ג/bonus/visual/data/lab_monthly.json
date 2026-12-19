@@ -1,0 +1,695 @@
+[
+ {
+  "month": "2026-01",
+  "category": "Chemistry",
+  "results": 769,
+  "avg_hours": 36.1,
+  "abnormal_pct": 9.62
+ },
+ {
+  "month": "2026-01",
+  "category": "Hematology",
+  "results": 561,
+  "avg_hours": 42.43,
+  "abnormal_pct": 5.53
+ },
+ {
+  "month": "2026-01",
+  "category": "Hormones",
+  "results": 51,
+  "avg_hours": 28.02,
+  "abnormal_pct": 17.65
+ },
+ {
+  "month": "2026-01",
+  "category": "Immunology",
+  "results": 442,
+  "avg_hours": 48.23,
+  "abnormal_pct": 15.38
+ },
+ {
+  "month": "2026-01",
+  "category": "Inflammation",
+  "results": 44,
+  "avg_hours": 23.11,
+  "abnormal_pct": 18.18
+ },
+ {
+  "month": "2026-01",
+  "category": "Lipids",
+  "results": 174,
+  "avg_hours": 27.79,
+  "abnormal_pct": 20.69
+ },
+ {
+  "month": "2026-01",
+  "category": "Liver",
+  "results": 92,
+  "avg_hours": 22.22,
+  "abnormal_pct": 20.65
+ },
+ {
+  "month": "2026-01",
+  "category": "Microbiology",
+  "results": 374,
+  "avg_hours": 47.97,
+  "abnormal_pct": 37.97
+ },
+ {
+  "month": "2026-01",
+  "category": "Vitamins",
+  "results": 51,
+  "avg_hours": 27.66,
+  "abnormal_pct": 19.61
+ },
+ {
+  "month": "2026-02",
+  "category": "Chemistry",
+  "results": 708,
+  "avg_hours": 34.6,
+  "abnormal_pct": 20.76
+ },
+ {
+  "month": "2026-02",
+  "category": "Hematology",
+  "results": 560,
+  "avg_hours": 41.76,
+  "abnormal_pct": 4.46
+ },
+ {
+  "month": "2026-02",
+  "category": "Hormones",
+  "results": 34,
+  "avg_hours": 28.86,
+  "abnormal_pct": 17.65
+ },
+ {
+  "month": "2026-02",
+  "category": "Immunology",
+  "results": 391,
+  "avg_hours": 47.21,
+  "abnormal_pct": 17.39
+ },
+ {
+  "month": "2026-02",
+  "category": "Inflammation",
+  "results": 60,
+  "avg_hours": 17.35,
+  "abnormal_pct": 18.33
+ },
+ {
+  "month": "2026-02",
+  "category": "Lipids",
+  "results": 157,
+  "avg_hours": 23.35,
+  "abnormal_pct": 19.75
+ },
+ {
+  "month": "2026-02",
+  "category": "Liver",
+  "results": 173,
+  "avg_hours": 16.69,
+  "abnormal_pct": 24.28
+ },
+ {
+  "month": "2026-02",
+  "category": "Microbiology",
+  "results": 450,
+  "avg_hours": 47.96,
+  "abnormal_pct": 1.11
+ },
+ {
+  "month": "2026-02",
+  "category": "Vitamins",
+  "results": 51,
+  "avg_hours": 29.69,
+  "abnormal_pct": 25.49
+ },
+ {
+  "month": "2026-03",
+  "category": "Chemistry",
+  "results": 840,
+  "avg_hours": 36.55,
+  "abnormal_pct": 16.43
+ },
+ {
+  "month": "2026-03",
+  "category": "Hematology",
+  "results": 573,
+  "avg_hours": 36.55,
+  "abnormal_pct": 20.77
+ },
+ {
+  "month": "2026-03",
+  "category": "Hormones",
+  "results": 34,
+  "avg_hours": 28.84,
+  "abnormal_pct": 26.47
+ },
+ {
+  "month": "2026-03",
+  "category": "Immunology",
+  "results": 527,
+  "avg_hours": 47.84,
+  "abnormal_pct": 0.0
+ },
+ {
+  "month": "2026-03",
+  "category": "Inflammation",
+  "results": 83,
+  "avg_hours": 18.38,
+  "abnormal_pct": 22.89
+ },
+ {
+  "month": "2026-03",
+  "category": "Lipids",
+  "results": 205,
+  "avg_hours": 24.96,
+  "abnormal_pct": 20.49
+ },
+ {
+  "month": "2026-03",
+  "category": "Liver",
+  "results": 156,
+  "avg_hours": 18.07,
+  "abnormal_pct": 17.95
+ },
+ {
+  "month": "2026-03",
+  "category": "Microbiology",
+  "results": 451,
+  "avg_hours": 47.84,
+  "abnormal_pct": 1.33
+ },
+ {
+  "month": "2026-03",
+  "category": "Vitamins",
+  "results": 34,
+  "avg_hours": 29.17,
+  "abnormal_pct": 14.71
+ },
+ {
+  "month": "2026-04",
+  "category": "Chemistry",
+  "results": 693,
+  "avg_hours": 34.65,
+  "abnormal_pct": 10.53
+ },
+ {
+  "month": "2026-04",
+  "category": "Hematology",
+  "results": 710,
+  "avg_hours": 39.84,
+  "abnormal_pct": 16.06
+ },
+ {
+  "month": "2026-04",
+  "category": "Hormones",
+  "results": 51,
+  "avg_hours": 28.67,
+  "abnormal_pct": 17.65
+ },
+ {
+  "month": "2026-04",
+  "category": "Immunology",
+  "results": 374,
+  "avg_hours": 48.19,
+  "abnormal_pct": 0.0
+ },
+ {
+  "month": "2026-04",
+  "category": "Inflammation",
+  "results": 66,
+  "avg_hours": 16.42,
+  "abnormal_pct": 16.67
+ },
+ {
+  "month": "2026-04",
+  "category": "Lipids",
+  "results": 209,
+  "avg_hours": 26.4,
+  "abnormal_pct": 20.1
+ },
+ {
+  "month": "2026-04",
+  "category": "Liver",
+  "results": 135,
+  "avg_hours": 16.36,
+  "abnormal_pct": 22.22
+ },
+ {
+  "month": "2026-04",
+  "category": "Microbiology",
+  "results": 510,
+  "avg_hours": 48.64,
+  "abnormal_pct": 27.45
+ },
+ {
+  "month": "2026-04",
+  "category": "Vitamins",
+  "results": 34,
+  "avg_hours": 28.7,
+  "abnormal_pct": 20.59
+ },
+ {
+  "month": "2026-05",
+  "category": "Chemistry",
+  "results": 895,
+  "avg_hours": 35.85,
+  "abnormal_pct": 9.39
+ },
+ {
+  "month": "2026-05",
+  "category": "Hematology",
+  "results": 596,
+  "avg_hours": 39.43,
+  "abnormal_pct": 6.71
+ },
+ {
+  "month": "2026-05",
+  "category": "Hormones",
+  "results": 51,
+  "avg_hours": 28.68,
+  "abnormal_pct": 21.57
+ },
+ {
+  "month": "2026-05",
+  "category": "Immunology",
+  "results": 510,
+  "avg_hours": 48.41,
+  "abnormal_pct": 26.67
+ },
+ {
+  "month": "2026-05",
+  "category": "Inflammation",
+  "results": 67,
+  "avg_hours": 16.21,
+  "abnormal_pct": 16.42
+ },
+ {
+  "month": "2026-05",
+  "category": "Lipids",
+  "results": 158,
+  "avg_hours": 26.44,
+  "abnormal_pct": 20.25
+ },
+ {
+  "month": "2026-05",
+  "category": "Liver",
+  "results": 141,
+  "avg_hours": 17.68,
+  "abnormal_pct": 20.57
+ },
+ {
+  "month": "2026-05",
+  "category": "Microbiology",
+  "results": 391,
+  "avg_hours": 46.93,
+  "abnormal_pct": 1.79
+ },
+ {
+  "month": "2026-05",
+  "category": "Vitamins",
+  "results": 51,
+  "avg_hours": 28.35,
+  "abnormal_pct": 21.57
+ },
+ {
+  "month": "2026-06",
+  "category": "Chemistry",
+  "results": 676,
+  "avg_hours": 35.15,
+  "abnormal_pct": 31.66
+ },
+ {
+  "month": "2026-06",
+  "category": "Hematology",
+  "results": 595,
+  "avg_hours": 40.42,
+  "abnormal_pct": 17.31
+ },
+ {
+  "month": "2026-06",
+  "category": "Hormones",
+  "results": 34,
+  "avg_hours": 30.18,
+  "abnormal_pct": 14.71
+ },
+ {
+  "month": "2026-06",
+  "category": "Immunology",
+  "results": 459,
+  "avg_hours": 47.72,
+  "abnormal_pct": 0.0
+ },
+ {
+  "month": "2026-06",
+  "category": "Inflammation",
+  "results": 85,
+  "avg_hours": 18.41,
+  "abnormal_pct": 24.71
+ },
+ {
+  "month": "2026-06",
+  "category": "Lipids",
+  "results": 191,
+  "avg_hours": 24.01,
+  "abnormal_pct": 23.04
+ },
+ {
+  "month": "2026-06",
+  "category": "Liver",
+  "results": 180,
+  "avg_hours": 17.81,
+  "abnormal_pct": 17.22
+ },
+ {
+  "month": "2026-06",
+  "category": "Microbiology",
+  "results": 527,
+  "avg_hours": 48.02,
+  "abnormal_pct": 1.52
+ },
+ {
+  "month": "2026-06",
+  "category": "Vitamins",
+  "results": 34,
+  "avg_hours": 29.53,
+  "abnormal_pct": 20.59
+ },
+ {
+  "month": "2026-07",
+  "category": "Chemistry",
+  "results": 851,
+  "avg_hours": 35.42,
+  "abnormal_pct": 9.17
+ },
+ {
+  "month": "2026-07",
+  "category": "Hematology",
+  "results": 634,
+  "avg_hours": 38.49,
+  "abnormal_pct": 18.61
+ },
+ {
+  "month": "2026-07",
+  "category": "Hormones",
+  "results": 41,
+  "avg_hours": 27.89,
+  "abnormal_pct": 26.83
+ },
+ {
+  "month": "2026-07",
+  "category": "Immunology",
+  "results": 433,
+  "avg_hours": 48.22,
+  "abnormal_pct": 0.0
+ },
+ {
+  "month": "2026-07",
+  "category": "Inflammation",
+  "results": 63,
+  "avg_hours": 16.18,
+  "abnormal_pct": 19.05
+ },
+ {
+  "month": "2026-07",
+  "category": "Lipids",
+  "results": 210,
+  "avg_hours": 26.94,
+  "abnormal_pct": 21.9
+ },
+ {
+  "month": "2026-07",
+  "category": "Liver",
+  "results": 134,
+  "avg_hours": 15.47,
+  "abnormal_pct": 19.4
+ },
+ {
+  "month": "2026-07",
+  "category": "Microbiology",
+  "results": 433,
+  "avg_hours": 48.26,
+  "abnormal_pct": 15.94
+ },
+ {
+  "month": "2026-07",
+  "category": "Vitamins",
+  "results": 33,
+  "avg_hours": 29.53,
+  "abnormal_pct": 21.21
+ },
+ {
+  "month": "2026-08",
+  "category": "Chemistry",
+  "results": 791,
+  "avg_hours": 34.73,
+  "abnormal_pct": 11.25
+ },
+ {
+  "month": "2026-08",
+  "category": "Hematology",
+  "results": 560,
+  "avg_hours": 40.1,
+  "abnormal_pct": 6.61
+ },
+ {
+  "month": "2026-08",
+  "category": "Hormones",
+  "results": 48,
+  "avg_hours": 29.37,
+  "abnormal_pct": 20.83
+ },
+ {
+  "month": "2026-08",
+  "category": "Immunology",
+  "results": 416,
+  "avg_hours": 48.52,
+  "abnormal_pct": 30.77
+ },
+ {
+  "month": "2026-08",
+  "category": "Inflammation",
+  "results": 59,
+  "avg_hours": 17.33,
+  "abnormal_pct": 22.03
+ },
+ {
+  "month": "2026-08",
+  "category": "Lipids",
+  "results": 180,
+  "avg_hours": 25.36,
+  "abnormal_pct": 21.67
+ },
+ {
+  "month": "2026-08",
+  "category": "Liver",
+  "results": 147,
+  "avg_hours": 15.66,
+  "abnormal_pct": 17.69
+ },
+ {
+  "month": "2026-08",
+  "category": "Microbiology",
+  "results": 424,
+  "avg_hours": 47.97,
+  "abnormal_pct": 16.51
+ },
+ {
+  "month": "2026-08",
+  "category": "Vitamins",
+  "results": 48,
+  "avg_hours": 29.02,
+  "abnormal_pct": 18.75
+ },
+ {
+  "month": "2026-09",
+  "category": "Chemistry",
+  "results": 759,
+  "avg_hours": 34.66,
+  "abnormal_pct": 27.01
+ },
+ {
+  "month": "2026-09",
+  "category": "Hematology",
+  "results": 565,
+  "avg_hours": 39.12,
+  "abnormal_pct": 5.84
+ },
+ {
+  "month": "2026-09",
+  "category": "Hormones",
+  "results": 32,
+  "avg_hours": 29.03,
+  "abnormal_pct": 18.75
+ },
+ {
+  "month": "2026-09",
+  "category": "Immunology",
+  "results": 432,
+  "avg_hours": 47.42,
+  "abnormal_pct": 0.0
+ },
+ {
+  "month": "2026-09",
+  "category": "Inflammation",
+  "results": 84,
+  "avg_hours": 16.88,
+  "abnormal_pct": 17.86
+ },
+ {
+  "month": "2026-09",
+  "category": "Lipids",
+  "results": 146,
+  "avg_hours": 25.51,
+  "abnormal_pct": 20.55
+ },
+ {
+  "month": "2026-09",
+  "category": "Liver",
+  "results": 175,
+  "avg_hours": 16.69,
+  "abnormal_pct": 24.0
+ },
+ {
+  "month": "2026-09",
+  "category": "Microbiology",
+  "results": 432,
+  "avg_hours": 47.49,
+  "abnormal_pct": 1.62
+ },
+ {
+  "month": "2026-09",
+  "category": "Vitamins",
+  "results": 32,
+  "avg_hours": 27.85,
+  "abnormal_pct": 21.88
+ },
+ {
+  "month": "2026-10",
+  "category": "Chemistry",
+  "results": 729,
+  "avg_hours": 35.01,
+  "abnormal_pct": 9.19
+ },
+ {
+  "month": "2026-10",
+  "category": "Hematology",
+  "results": 605,
+  "avg_hours": 38.62,
+  "abnormal_pct": 27.93
+ },
+ {
+  "month": "2026-10",
+  "category": "Hormones",
+  "results": 24,
+  "avg_hours": 30.5,
+  "abnormal_pct": 25.0
+ },
+ {
+  "month": "2026-10",
+  "category": "Immunology",
+  "results": 416,
+  "avg_hours": 48.39,
+  "abnormal_pct": 0.0
+ },
+ {
+  "month": "2026-10",
+  "category": "Inflammation",
+  "results": 89,
+  "avg_hours": 17.16,
+  "abnormal_pct": 22.47
+ },
+ {
+  "month": "2026-10",
+  "category": "Lipids",
+  "results": 198,
+  "avg_hours": 24.96,
+  "abnormal_pct": 20.71
+ },
+ {
+  "month": "2026-10",
+  "category": "Liver",
+  "results": 148,
+  "avg_hours": 12.58,
+  "abnormal_pct": 17.57
+ },
+ {
+  "month": "2026-10",
+  "category": "Microbiology",
+  "results": 408,
+  "avg_hours": 48.79,
+  "abnormal_pct": 1.23
+ },
+ {
+  "month": "2026-10",
+  "category": "Vitamins",
+  "results": 32,
+  "avg_hours": 29.85,
+  "abnormal_pct": 21.88
+ },
+ {
+  "month": "2026-11",
+  "category": "Chemistry",
+  "results": 141,
+  "avg_hours": 2.5,
+  "abnormal_pct": 19.15
+ },
+ {
+  "month": "2026-11",
+  "category": "Hematology",
+  "results": 81,
+  "avg_hours": 2.5,
+  "abnormal_pct": 23.46
+ },
+ {
+  "month": "2026-11",
+  "category": "Inflammation",
+  "results": 20,
+  "avg_hours": 2.5,
+  "abnormal_pct": 20.0
+ },
+ {
+  "month": "2026-11",
+  "category": "Lipids",
+  "results": 36,
+  "avg_hours": 2.5,
+  "abnormal_pct": 16.67
+ },
+ {
+  "month": "2026-11",
+  "category": "Liver",
+  "results": 76,
+  "avg_hours": 2.5,
+  "abnormal_pct": 21.05
+ },
+ {
+  "month": "2026-12",
+  "category": "Chemistry",
+  "results": 9,
+  "avg_hours": 2.5,
+  "abnormal_pct": 44.44
+ },
+ {
+  "month": "2026-12",
+  "category": "Hematology",
+  "results": 1,
+  "avg_hours": 2.5,
+  "abnormal_pct": 0.0
+ },
+ {
+  "month": "2026-12",
+  "category": "Lipids",
+  "results": 2,
+  "avg_hours": 2.5,
+  "abnormal_pct": 50.0
+ },
+ {
+  "month": "2026-12",
+  "category": "Liver",
+  "results": 2,
+  "avg_hours": 2.5,
+  "abnormal_pct": 0.0
+ }
+]
