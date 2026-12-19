@@ -1,0 +1,17 @@
+== AlterTable.sql
+== Helper_MonitoringDue.sql
+== Function1_MonitoringWorklist.sql
+== Function2_StockForecast.sql
+== Procedure1_GenerateMonitoringOrders.sql
+== Procedure2_PharmacyStockMaintenance.sql
+== Trigger1_PrescriptionStatusGuard.sql
+== Trigger2_MonitoringResultAlert.sql
+== Main1_LabMonitoringRun.sql
+== Main2_PharmacyStockRun.sql
+== Proof_Trigger1_StatusGuard.sql
+== Proof_Trigger2_MonitoringAlert.sql
+== Proof_Exceptions.sql
+== Proof_ExpiredStock.sql
+(12 rows)
+
+psql:TestPrograms.sql:123: NOTICE:  PASS: 12 of 12 Stage D checks

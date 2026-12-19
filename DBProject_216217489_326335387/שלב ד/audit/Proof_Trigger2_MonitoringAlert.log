@@ -1,0 +1,20 @@
+UPDATE 1
+psql:Proof_Trigger2_MonitoringAlert.sql:27: NOTICE:  Alert 3883 (High) opened for prescription 69888
+INSERT 0 1
+ alertid | severity | status | prescriptioncode | prescription_status | reviewrequired |                                                     message                                                     
+---------+----------+--------+------------------+---------------------+----------------+-----------------------------------------------------------------------------------------------------------------
+    3883 | High     | Open   |            69888 | Active              | t              | Monitoring of amoxicillin (Amoxicillin 51), prescription 69888: CRP = 62.500 mg/L is abnormal. Review the dose.
+(1 row)
+
+psql:Proof_Trigger2_MonitoringAlert.sql:44: NOTICE:  Result 27648 corrected to normal: 1 alert(s) resolved
+UPDATE 1
+ alertid | severity |  status  | has_ack_time | reviewrequired 
+---------+----------+----------+--------------+----------------
+    3883 | High     | Resolved | t            | f
+(1 row)
+
+ alerts_linked_to_prescriptions 
+--------------------------------
+                              1
+(1 row)
+

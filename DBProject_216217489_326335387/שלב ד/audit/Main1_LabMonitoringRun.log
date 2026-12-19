@@ -1,0 +1,46 @@
+psql:Main1_LabMonitoringRun.sql:63: NOTICE:  === Main 1: lab monitoring run for Cardiology as of 2026-12-01 ===
+psql:Main1_LabMonitoringRun.sql:63: NOTICE:    Due within horizon / NotOrdered: 3 test(s)
+psql:Main1_LabMonitoringRun.sql:63: NOTICE:    Overdue / NotOrdered: 207 test(s)
+psql:Main1_LabMonitoringRun.sql:63: NOTICE:  Monitoring worklist as of 2026-12-01 (Cardiology): 210 test(s) to order, 0 already ordered
+psql:Main1_LabMonitoringRun.sql:63: NOTICE:  1. prescription 65641 | Nitzan Tzur | epinephrine -> GLU | due 2026-01-10 | 325 days late | STAT
+psql:Main1_LabMonitoringRun.sql:63: NOTICE:  2. prescription 65641 | Nitzan Tzur | epinephrine -> K | due 2026-01-10 | 325 days late | STAT
+psql:Main1_LabMonitoringRun.sql:63: NOTICE:  3. prescription 51996 | Ron Mizrahi | epinephrine -> GLU | due 2026-01-21 | 314 days late | STAT
+psql:Main1_LabMonitoringRun.sql:63: NOTICE:  4. prescription 51996 | Ron Mizrahi | epinephrine -> K | due 2026-01-21 | 314 days late | STAT
+psql:Main1_LabMonitoringRun.sql:63: NOTICE:  5. prescription 68059 | Nofar Kadosh | epinephrine -> GLU | due 2026-01-24 | 311 days late | STAT
+psql:Main1_LabMonitoringRun.sql:63: NOTICE:  6. prescription 68059 | Nofar Kadosh | epinephrine -> K | due 2026-01-24 | 311 days late | STAT
+psql:Main1_LabMonitoringRun.sql:63: NOTICE:  7. prescription 69888 | Noa Shneor | amoxicillin -> CRP | due 2026-02-02 | 302 days late | STAT
+psql:Main1_LabMonitoringRun.sql:63: NOTICE:  8. prescription 69888 | Noa Shneor | amoxicillin -> WBC | due 2026-02-02 | 302 days late | STAT
+psql:Main1_LabMonitoringRun.sql:63: NOTICE:  9. prescription 61780 | Yarden Eliyahu | epinephrine -> GLU | due 2026-02-04 | 300 days late | STAT
+psql:Main1_LabMonitoringRun.sql:63: NOTICE:  10. prescription 61780 | Yarden Eliyahu | epinephrine -> K | due 2026-02-04 | 300 days late | STAT
+psql:Main1_LabMonitoringRun.sql:63: NOTICE:  Tests waiting to be ordered: 210
+psql:Main1_LabMonitoringRun.sql:63: NOTICE:  pr_generate_monitoring_orders: 95 order(s), 210 test(s), 0 skipped, priorities {"STAT": 75, "Urgent": 18, "Routine": 2}
+psql:Main1_LabMonitoringRun.sql:63: NOTICE:    Due within horizon / Ordered: 3 test(s)
+psql:Main1_LabMonitoringRun.sql:63: NOTICE:    Overdue / Ordered: 207 test(s)
+psql:Main1_LabMonitoringRun.sql:63: NOTICE:  Monitoring worklist as of 2026-12-01 (Cardiology): 0 test(s) to order, 210 already ordered
+psql:Main1_LabMonitoringRun.sql:63: NOTICE:  Before: 210 | orders opened: 95 | tests scheduled: 210 | skipped: 0 | after: 0
+psql:Main1_LabMonitoringRun.sql:63: NOTICE:  Check passed: the worklist shrank by exactly the number of scheduled tests.
+DO
+ orderid | priority | prescriptioncode | patientid |        tests        |    scheduled_for    |                                                 notes                                                  
+---------+----------+------------------+-----------+---------------------+---------------------+--------------------------------------------------------------------------------------------------------
+    6858 | STAT     |            65641 |      3235 | GLU, K              | 2026-12-02 07:30:00 | Automatic monitoring of epinephrine for prescription 65641: GLU, K (worst delay 325 days)
+    6859 | STAT     |            51996 |      3055 | GLU, K              | 2026-12-02 07:30:00 | Automatic monitoring of epinephrine for prescription 51996: GLU, K (worst delay 314 days)
+    6860 | STAT     |            68059 |      3492 | GLU, K              | 2026-12-02 07:30:00 | Automatic monitoring of epinephrine for prescription 68059: GLU, K (worst delay 311 days)
+    6861 | STAT     |            69888 |      3126 | CRP, WBC            | 2026-12-02 07:30:00 | Automatic monitoring of amoxicillin for prescription 69888: CRP, WBC (worst delay 302 days)
+    6862 | STAT     |            61780 |      3408 | GLU, K              | 2026-12-02 07:30:00 | Automatic monitoring of epinephrine for prescription 61780: GLU, K (worst delay 300 days)
+    6863 | STAT     |            59048 |      3408 | WBC                 | 2026-12-02 07:30:00 | Automatic monitoring of metamizole for prescription 59048: WBC (worst delay 296 days)
+    6864 | STAT     |            54086 |      3488 | GLU, HBA1C          | 2026-12-02 07:30:00 | Automatic monitoring of semaglutide for prescription 54086: GLU, HBA1C (worst delay 292 days)
+    6865 | STAT     |            67283 |      3480 | ALT, AST, CHOL, LDL | 2026-12-02 07:30:00 | Automatic monitoring of simvastatin for prescription 67283: ALT, AST, CHOL, LDL (worst delay 289 days)
+    6866 | STAT     |            61449 |      3036 | GLU, HBA1C, K       | 2026-12-02 07:30:00 | Automatic monitoring of insulin glargine for prescription 61449: GLU, HBA1C, K (worst delay 283 days)
+    6867 | STAT     |            64443 |      3415 | WBC                 | 2026-12-02 07:30:00 | Automatic monitoring of metamizole for prescription 64443: WBC (worst delay 283 days)
+    6868 | STAT     |            68166 |      3008 | GLU, K              | 2026-12-02 07:30:00 | Automatic monitoring of epinephrine for prescription 68166: GLU, K (worst delay 283 days)
+    6869 | STAT     |            68841 |      3072 | HGB, PLT            | 2026-12-02 07:30:00 | Automatic monitoring of aspirin for prescription 68841: HGB, PLT (worst delay 283 days)
+    6870 | STAT     |            60977 |      3463 | CREA, HBA1C         | 2026-12-02 07:30:00 | Automatic monitoring of metformin for prescription 60977: CREA, HBA1C (worst delay 270 days)
+    6871 | STAT     |            59693 |      3488 | ALT, AST, CHOL, LDL | 2026-12-02 07:30:00 | Automatic monitoring of simvastatin for prescription 59693: ALT, AST, CHOL, LDL (worst delay 268 days)
+    6872 | STAT     |            57157 |      3373 | ALT, CRP, WBC       | 2026-12-02 07:30:00 | Automatic monitoring of adalimumab for prescription 57157: ALT, CRP, WBC (worst delay 267 days)
+    6873 | STAT     |            65273 |      3036 | GLU, K              | 2026-12-02 07:30:00 | Automatic monitoring of epinephrine for prescription 65273: GLU, K (worst delay 267 days)
+    6874 | STAT     |            69786 |      3408 | ALT, AST, CHOL, LDL | 2026-12-02 07:30:00 | Automatic monitoring of simvastatin for prescription 69786: ALT, AST, CHOL, LDL (worst delay 266 days)
+    6875 | STAT     |            51555 |      3285 | ALT, AST            | 2026-12-02 07:30:00 | Automatic monitoring of acetaminophen for prescription 51555: ALT, AST (worst delay 265 days)
+    6876 | STAT     |            66963 |      3410 | GLU, K              | 2026-12-02 07:30:00 | Automatic monitoring of epinephrine for prescription 66963: GLU, K (worst delay 265 days)
+    6877 | STAT     |            61895 |      3111 | ALT, AST            | 2026-12-02 07:30:00 | Automatic monitoring of acetaminophen for prescription 61895: ALT, AST (worst delay 263 days)
+(20 rows)
+

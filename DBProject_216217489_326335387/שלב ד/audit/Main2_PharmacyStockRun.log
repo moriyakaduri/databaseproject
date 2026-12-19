@@ -1,0 +1,39 @@
+psql:Main2_PharmacyStockRun.sql:59: NOTICE:  === Main 2: pharmacy stock run as of 2026-12-01, horizon 60 days ===
+psql:Main2_PharmacyStockRun.sql:59: NOTICE:  1. batch 86 (Cetirizine 100 500mg, Lorazepam 45 1g, Ozempic 137 500mg) | stock 21 / min 14 | 1.19 per day | 17.6 days of cover | in 60 days: 0 | Reorder | order 70
+psql:Main2_PharmacyStockRun.sql:59: NOTICE:  2. batch 441 (Infliximab 111 250mg, Optalgin 48 50mg) | stock 36 / min 23 | 1.14 per day | 31.6 days of cover | in 60 days: 0 | Reorder | order 60
+psql:Main2_PharmacyStockRun.sql:59: NOTICE:  3. batch 421 (Oxycodone 17 10mg, Ritalin 145 1g) | stock 70 / min 18 | 2.01 per day | 34.8 days of cover | in 60 days: 0 | Reorder | order 70
+psql:Main2_PharmacyStockRun.sql:59: NOTICE:  4. batch 162 (Epinephrine 76 1g, Ibuprofen 190 1g, Ozempic 93 250mg) | stock 54 / min 31 | 1.33 per day | 40.6 days of cover | in 60 days: 0 | Reorder | order 60
+psql:Main2_PharmacyStockRun.sql:59: NOTICE:  5. batch 124 (Hepatitis B Vaccine 1 10mg, Trastuzumab 18 20mg) | stock 34 / min 35 | 0.81 per day | 42.0 days of cover | in 60 days: 0 | Critical | order 50
+psql:Main2_PharmacyStockRun.sql:59: NOTICE:  pr_pharmacy_stock_maintenance: 500 batch(es) checked, 51 flagged, 22 new request(s), 0 withdrawn, 0 unit(s) written off
+psql:Main2_PharmacyStockRun.sql:59: NOTICE:    Available   : 449 batch(es), 124030 unit(s)
+psql:Main2_PharmacyStockRun.sql:59: NOTICE:    ExpiringSoon: 29 batch(es), 7159 unit(s)
+psql:Main2_PharmacyStockRun.sql:59: NOTICE:    Reorder     : 18 batch(es), 884 unit(s)
+psql:Main2_PharmacyStockRun.sql:59: NOTICE:    Critical    : 4 batch(es), 123 unit(s)
+psql:Main2_PharmacyStockRun.sql:59: NOTICE:  Checked 500, flagged 51, new purchase requests 22, units written off 0
+DO
+ requestid | inventoryid |   batchnumber   | batchstatus | quantityinstock | minimumthreshold | requestedqty |  reason  | createdon  |                                                     note                                                      
+-----------+-------------+-----------------+-------------+-----------------+------------------+--------------+----------+------------+---------------------------------------------------------------------------------------------------------------
+         1 |          58 | BATCH-2026-A058 | Critical    |              40 |               48 |           10 | Critical | 2026-12-01 | (no medication linked): 40 in stock, 0.00 per day, no use days of cover
+         6 |         124 | BATCH-2026-A124 | Critical    |              34 |               35 |           50 | Critical | 2026-12-01 | Hepatitis B Vaccine 1 10mg, Trastuzumab 18 20mg: 34 in stock, 0.81 per day, 42.0 days of cover
+         7 |         129 | BATCH-2026-B129 | Critical    |              28 |               35 |           40 | Critical | 2026-12-01 | Ketamine 139 1g, Simvastatin 71 250mg: 28 in stock, 0.53 per day, 52.8 days of cover
+        16 |         349 | BATCH-2026-B349 | Critical    |              21 |               39 |           20 | Critical | 2026-12-01 | (no medication linked): 21 in stock, 0.00 per day, no use days of cover
+         2 |          65 | BATCH-2026-B065 | Reorder     |              33 |               25 |           40 | Reorder  | 2026-12-01 | Diazepam 40 20mg, Diazepam 88 50mg: 33 in stock, 0.64 per day, 51.6 days of cover
+         3 |          79 | BATCH-2026-B079 | Reorder     |              54 |               48 |           10 | Reorder  | 2026-12-01 | Morphine 29 1g: 54 in stock, 0.22 per day, 245.5 days of cover
+         4 |          83 | BATCH-2026-B083 | Reorder     |              69 |               46 |           30 | Reorder  | 2026-12-01 | Oxycodone 8 250mg: 69 in stock, 0.82 per day, 84.1 days of cover
+         5 |          86 | BATCH-2026-A086 | Reorder     |              21 |               14 |           70 | Reorder  | 2026-12-01 | Cetirizine 100 500mg, Lorazepam 45 1g, Ozempic 137 500mg: 21 in stock, 1.19 per day, 17.6 days of cover
+         8 |         145 | BATCH-2026-B145 | Reorder     |              47 |               45 |           20 | Reorder  | 2026-12-01 | Amoxicillin 37 20mg: 47 in stock, 0.30 per day, 156.7 days of cover
+         9 |         154 | BATCH-2026-A154 | Reorder     |              81 |               22 |           50 | Reorder  | 2026-12-01 | Amoxicillin 124 1g, Aspirin 75 10mg, Ozempic 21 50mg: 81 in stock, 1.68 per day, 48.2 days of cover
+        10 |         162 | BATCH-2026-A162 | Reorder     |              54 |               31 |           60 | Reorder  | 2026-12-01 | Epinephrine 76 1g, Ibuprofen 190 1g, Ozempic 93 250mg: 54 in stock, 1.33 per day, 40.6 days of cover
+        11 |         170 | BATCH-2026-A170 | Reorder     |              24 |               16 |           30 | Reorder  | 2026-12-01 | Optalgin 82 50mg, Oxycodone 119 50mg: 24 in stock, 0.57 per day, 42.1 days of cover
+        12 |         180 | BATCH-2026-A180 | Reorder     |              61 |               30 |           10 | Reorder  | 2026-12-01 | Cetirizine 141 10mg: 61 in stock, 0.65 per day, 93.8 days of cover
+        13 |         213 | BATCH-2026-B213 | Reorder     |              47 |               26 |           10 | Reorder  | 2026-12-01 | Trastuzumab 96 500mg: 47 in stock, 0.47 per day, 100.0 days of cover
+        14 |         273 | BATCH-2026-B273 | Reorder     |              73 |               35 |           60 | Reorder  | 2026-12-01 | Amlodipine 87 250mg, Infliximab 15 20mg: 73 in stock, 1.58 per day, 46.2 days of cover
+        15 |         328 | BATCH-2026-A328 | Reorder     |              58 |               30 |           40 | Reorder  | 2026-12-01 | Diazepam 47 50mg, Metformin 139 10mg, Omeprazole 94 50mg: 58 in stock, 1.01 per day, 57.4 days of cover
+        17 |         357 | BATCH-2026-B357 | Reorder     |              28 |               20 |           30 | Reorder  | 2026-12-01 | Epinephrine 30 250mg: 28 in stock, 0.56 per day, 50.0 days of cover
+        18 |         421 | BATCH-2026-B421 | Reorder     |              70 |               18 |           70 | Reorder  | 2026-12-01 | Oxycodone 17 10mg, Ritalin 145 1g: 70 in stock, 2.01 per day, 34.8 days of cover
+        19 |         425 | BATCH-2026-B425 | Reorder     |              46 |               26 |           30 | Reorder  | 2026-12-01 | Morphine 101 10mg: 46 in stock, 0.71 per day, 64.8 days of cover
+        20 |         441 | BATCH-2026-B441 | Reorder     |              36 |               23 |           60 | Reorder  | 2026-12-01 | Infliximab 111 250mg, Optalgin 48 50mg: 36 in stock, 1.14 per day, 31.6 days of cover
+        21 |         470 | BATCH-2026-A470 | Reorder     |              37 |               17 |           10 | Reorder  | 2026-12-01 | Diazepam 18 250mg, Trastuzumab 49 500mg: 37 in stock, 0.41 per day, 90.2 days of cover
+        22 |         500 | BATCH-2026-A500 | Reorder     |              45 |               29 |           20 | Reorder  | 2026-12-01 | Calcitonin 107 250mg, Methadone 112 50mg, Pantoprazole 67 10mg: 45 in stock, 0.46 per day, 97.8 days of cover
+(22 rows)
+

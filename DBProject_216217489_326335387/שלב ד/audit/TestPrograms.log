@@ -1,0 +1,17 @@
+ checkno | ok |                                name                                |                                                     detail                                                      
+---------+----+--------------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------
+       1 | t  | required functions and procedures exist                            | fn_monitoring_worklist:f, fn_stock_forecast:f, pr_generate_monitoring_orders:p, pr_pharmacy_stock_maintenance:p
+       2 | t  | two triggers, one of them on UPDATE                                | trg_monitoring_result_alert, trg_prescription_status_guard
+       3 | t  | Cardiology worklist is empty after Main 1                          | 0 test(s) left
+       4 | t  | every automatic order has at least one lab test and a prescription | 95 automatic order(s)
+       5 | t  | Trigger 1 wrote history and cancelled the scheduled tests          | history=1 scheduled_left=0
+       6 | t  | Trigger 1 rejects Active -> Pending                                | 
+       7 | t  | Trigger 2 opened and then resolved one cross-wing alert            | 3883:Resolved
+       8 | t  | batchstatus equals the forecast status for every batch             | 0 mismatch(es) of 500
+       9 | t  | every Reorder/Critical batch has exactly one open request          | 22 batch(es)
+      10 | t  | expired-stock demonstration left no write-off and no expired batch | 
+      11 | t  | every procedure run is logged with an end time                     | 3 run(s)
+      12 | t  | Stage C row counts and views still work                            | patient, doctor, prescription, three Stage C views
+(12 rows)
+
+psql:TestPrograms.sql:123: NOTICE:  PASS: 12 of 12 Stage D checks

@@ -1,0 +1,33 @@
+name: Stage D programs
+on:
+  push:
+    paths:
+      - 'DBProject_216217489_326335387/שלב ד/**'
+      - '.github/workflows/stage-d-programs.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  programs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: DBProject_216217489_326335387/שלב ד
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare isolated test configuration
+        run: |
+          cp .env.example .env
+          sed -i 's/^POSTGRES_PASSWORD=$/POSTGRES_PASSWORD=stage-d-ci-local-only/;s/^PGADMIN_DEFAULT_PASSWORD=$/PGADMIN_DEFAULT_PASSWORD=stage-d-ci-web-only/' .env
+      - name: Restore backup3, run every program, the proofs and the checks
+        shell: pwsh
+        run: ./stage-d.ps1 rebuild
+      - name: Restore the submitted backup4 and run the checks on it
+        shell: pwsh
+        run: ./stage-d.ps1 restore-test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage-d-logs
+          path: DBProject_216217489_326335387/שלב ד/build/*.log

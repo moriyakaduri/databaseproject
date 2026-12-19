@@ -1,0 +1,21 @@
+ prescriptioncode | status | statuschangedat | scheduled_tests 
+------------------+--------+-----------------+-----------------
+            50472 | Active |                 |               3
+(1 row)
+
+psql:Proof_Trigger1_StatusGuard.sql:16: NOTICE:  Prescription 50472 cancelled: 3 scheduled monitoring test(s) cancelled too
+UPDATE 1
+ prescriptioncode |  status   |      statuschangedat       | oldstatus | newstatus | changedby |       note       | cancelled_tests 
+------------------+-----------+----------------------------+-----------+-----------+-----------+------------------+-----------------
+            50472 | Cancelled | 2026-12-19 20:28:53.628319 | Active    | Cancelled | staged    | UPDATE by staged |               3
+(1 row)
+
+psql:Proof_Trigger1_StatusGuard.sql:45: NOTICE:  Rejected as expected. SQLSTATE HS001: Illegal status change for prescription 50472: Cancelled -> Active | HINT: Cancelled is a final status and cannot change.
+DO
+psql:Proof_Trigger1_StatusGuard.sql:61: NOTICE:  Rejected as expected: Illegal status change for prescription 50004: Completed -> Pending | HINT: Completed is a final status and cannot change.
+DO
+ prescriptioncode |  status   
+------------------+-----------
+            50472 | Cancelled
+(1 row)
+

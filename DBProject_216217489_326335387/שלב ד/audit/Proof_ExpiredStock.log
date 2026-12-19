@@ -1,0 +1,49 @@
+BEGIN
+psql:Proof_ExpiredStock.sql:6: NOTICE:  Batch 58: an open request already exists, quantity kept at the larger value
+psql:Proof_ExpiredStock.sql:6: NOTICE:  Batch 65: an open request already exists, quantity kept at the larger value
+psql:Proof_ExpiredStock.sql:6: NOTICE:  Batch 86: an open request already exists, quantity kept at the larger value
+psql:Proof_ExpiredStock.sql:6: NOTICE:  Batch 124: an open request already exists, quantity kept at the larger value
+psql:Proof_ExpiredStock.sql:6: NOTICE:  Batch 129: an open request already exists, quantity kept at the larger value
+psql:Proof_ExpiredStock.sql:6: NOTICE:  Batch 145: an open request already exists, quantity kept at the larger value
+psql:Proof_ExpiredStock.sql:6: NOTICE:  Batch 162: an open request already exists, quantity kept at the larger value
+psql:Proof_ExpiredStock.sql:6: NOTICE:  Batch 170: an open request already exists, quantity kept at the larger value
+psql:Proof_ExpiredStock.sql:6: NOTICE:  Batch 328: an open request already exists, quantity kept at the larger value
+psql:Proof_ExpiredStock.sql:6: NOTICE:  Batch 349: an open request already exists, quantity kept at the larger value
+psql:Proof_ExpiredStock.sql:6: NOTICE:  Batch 357: an open request already exists, quantity kept at the larger value
+psql:Proof_ExpiredStock.sql:6: NOTICE:  Batch 441: an open request already exists, quantity kept at the larger value
+psql:Proof_ExpiredStock.sql:6: NOTICE:  pr_pharmacy_stock_maintenance: 500 batch(es) checked, 73 flagged, 22 new request(s), 10 withdrawn, 5024 unit(s) written off
+ p_checked | p_flagged | p_reorders | p_written_off 
+-----------+-----------+------------+---------------
+       500 |        73 |         22 |          5024
+(1 row)
+
+ movementid | inventoryid |   batchnumber   | expirationdate | written_off | now_in_stock | batchstatus |                    note                     
+------------+-------------+-----------------+----------------+-------------+--------------+-------------+---------------------------------------------
+          1 |           2 | BATCH-2026-A002 | 2027-01-04     |         455 |            0 | Expired     | Batch BATCH-2026-A002 expired on 2027-01-04
+          2 |          26 | BATCH-2026-A026 | 2027-01-01     |         313 |            0 | Expired     | Batch BATCH-2026-A026 expired on 2027-01-01
+          3 |          36 | BATCH-2026-A036 | 2027-01-10     |         255 |            0 | Expired     | Batch BATCH-2026-A036 expired on 2027-01-10
+          4 |          40 | BATCH-2026-A040 | 2027-01-13     |          78 |            0 | Expired     | Batch BATCH-2026-A040 expired on 2027-01-13
+          5 |          71 | BATCH-2026-B071 | 2027-01-05     |         359 |            0 | Expired     | Batch BATCH-2026-B071 expired on 2027-01-05
+          6 |         106 | BATCH-2026-A106 | 2027-01-15     |         234 |            0 | Expired     | Batch BATCH-2026-A106 expired on 2027-01-15
+          7 |         130 | BATCH-2026-A130 | 2027-01-15     |         363 |            0 | Expired     | Batch BATCH-2026-A130 expired on 2027-01-15
+          8 |         146 | BATCH-2026-A146 | 2027-01-11     |         154 |            0 | Expired     | Batch BATCH-2026-A146 expired on 2027-01-11
+          9 |         184 | BATCH-2026-A184 | 2027-01-01     |          82 |            0 | Expired     | Batch BATCH-2026-A184 expired on 2027-01-01
+         10 |         250 | BATCH-2026-A250 | 2027-01-19     |         179 |            0 | Expired     | Batch BATCH-2026-A250 expired on 2027-01-19
+         11 |         251 | BATCH-2026-B251 | 2027-01-18     |         115 |            0 | Expired     | Batch BATCH-2026-B251 expired on 2027-01-18
+         12 |         274 | BATCH-2026-A274 | 2027-01-08     |         362 |            0 | Expired     | Batch BATCH-2026-A274 expired on 2027-01-08
+         13 |         298 | BATCH-2026-A298 | 2027-01-07     |         391 |            0 | Expired     | Batch BATCH-2026-A298 expired on 2027-01-07
+         14 |         347 | BATCH-2026-B347 | 2027-01-04     |          79 |            0 | Expired     | Batch BATCH-2026-B347 expired on 2027-01-04
+         15 |         361 | BATCH-2026-B361 | 2027-01-17     |         323 |            0 | Expired     | Batch BATCH-2026-B361 expired on 2027-01-17
+         16 |         392 | BATCH-2026-A392 | 2027-01-11     |         227 |            0 | Expired     | Batch BATCH-2026-A392 expired on 2027-01-11
+         17 |         422 | BATCH-2026-A422 | 2027-01-17     |         457 |            0 | Expired     | Batch BATCH-2026-A422 expired on 2027-01-17
+         18 |         442 | BATCH-2026-A442 | 2027-01-17     |         191 |            0 | Expired     | Batch BATCH-2026-A442 expired on 2027-01-17
+         19 |         446 | BATCH-2026-A446 | 2027-01-12     |          65 |            0 | Expired     | Batch BATCH-2026-A446 expired on 2027-01-12
+         20 |         468 | BATCH-2026-A468 | 2027-01-16     |         342 |            0 | Expired     | Batch BATCH-2026-A468 expired on 2027-01-16
+(20 rows)
+
+ROLLBACK
+ write_offs_kept 
+-----------------
+               0
+(1 row)
+

@@ -1,0 +1,43 @@
+# Stage D runs in its own Docker project, separate from Stage C:
+# its own PostgreSQL (port 55434), its own pgAdmin (port 18082) and its own volumes.
+# Stage C's folder is mounted read-only only to read backup3.dump.
+name: hospital_stage_d
+services:
+  db:
+    image: postgres:16.16
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-staged}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: postgres
+      POSTGRES_INITDB_ARGS: "--locale=C --encoding=UTF8"
+      PGCLIENTENCODING: UTF8
+      PGUSER: ${POSTGRES_USER:-staged}
+    ports:
+      - "127.0.0.1:${STAGE_D_DB_PORT:-55434}:5432"
+    volumes:
+      - stage_d_data:/var/lib/postgresql/data
+      - ..:/stage:ro
+      - "../../שלב ג:/stage_c:ro"
+      - ../build:/build
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d postgres"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  pgadmin:
+    image: dpage/pgadmin4
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL:-staged@example.com}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD:?Set PGADMIN_DEFAULT_PASSWORD in .env}
+      # A cookie name of its own, so signing in here does not sign you out of the other pgAdmin windows.
+      PGADMIN_CONFIG_SESSION_COOKIE_NAME: "'pga4_session_stage_d'"
+    ports:
+      - "127.0.0.1:${STAGE_D_PGADMIN_PORT:-18082}:80"
+    volumes:
+      - stage_d_pgadmin:/var/lib/pgadmin
+      - ./servers.json:/pgadmin4/servers.json:ro
+
+volumes:
+  stage_d_data:
+  stage_d_pgadmin:
