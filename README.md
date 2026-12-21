@@ -3768,6 +3768,8 @@ python3 render.py
 
 # שלב ד׳ — תוכניות PL/pgSQL
 
+[עותק דוח שלב ד׳ בתיקיית ההגשה](DBProject_216217489_326335387/שלב%20ד/README.md)
+
 **מה עשינו:** על עותק של הבסיס המשולב (hospital_stage4) כתבנו ב־PL/pgSQL שתי פונקציות, שתי פרוצדורות, שני טריגרים ושתי תוכניות ראשיות. הן מזמינות בדיקות ניטור שחסרות למרשמים פעילים ומנהלות את מלאי בית המרקחת. כל שינויי הטבלאות נמצאים ב־AlterTable.sql, ו־12 בדיקות אוטומטיות מוודאות שהתוכניות עובדות. גיבוי: backup4.
 
 [↑ לתוכן העניינים](#contents)
@@ -5214,15 +5216,8 @@ psql -d hospital_stage4 -f TestPrograms.sql
 | backup4 | [backup4.dump](DBProject_216217489_326335387/שלב%20ד/backup4.dump), [backup4.sql](DBProject_216217489_326335387/שלב%20ד/backup4.sql) | הושלם, שוחזר ונבדק |
 | דוח: תיאור, קוד והוכחה לכל תוכנית | [פונקציות, פרוצדורות, טריגרים ותוכניות ראשיות](#programs) | הושלם |
 | הצגה למרצה של תוכנית אחת מכל סוג | סדרה א׳: F1, P1, T1, M1 | ממתין לשיעור |
-| תג `stage-d-final` | GitHub | ממתין לאישור המרצה |
+| תג הגשה | [stage-d-final](https://github.com/moriyakaduri/databaseproject/tree/stage-d-final) | כולל את קובצי שלב ד׳ והדוח |
 
-**אחרי אישור המרצה:**
-
-```powershell
-git pull --ff-only
-git tag -a stage-d-final -m "Stage D submission: PL/pgSQL programs"
-git push origin stage-d-final
-```
 
 <a name="program-defense"></a>
 
@@ -5270,4 +5265,4 @@ T2 מעדכן ב־`prescription` רק את `reviewrequired`, ו־T1 מוגדר `
 | א׳ | [סכמה ואכלוס](#schema) | [stage-a-2026-11-08](https://github.com/moriyakaduri/databaseproject/tree/stage-a-2026-11-08) · הוגש והוצג בהגנה |
 | ב׳ | [שאילתות ואילוצים](#queries) | [stage-b-final](https://github.com/moriyakaduri/databaseproject/tree/stage-b-final) · הוגש והוצג בהגנה |
 | ג׳ | [אינטגרציה ומבטים](#integration) | [stage-c-final](https://github.com/moriyakaduri/databaseproject/tree/stage-c-final) · פרטי האישור מופיעים ב[רשימת דרישות ההגשה](#integration-delivery) |
-| ד׳ | [תוכניות PL/pgSQL](#programs) | התוכניות והבדיקות הושלמו, ממתינות להצגה למרצה |
+| ד׳ | [תוכניות PL/pgSQL](#programs) | [stage-d-final](https://github.com/moriyakaduri/databaseproject/tree/stage-d-final) · התוכניות והבדיקות הושלמו, ממתינות להצגה למרצה |
