@@ -1485,8 +1485,8 @@ WHERE a.status='Open' AND a.createdat>=TIMESTAMP '2026-06-01'
 
 צילומי ממשק אמיתיים שנשמרו בזמן ההרצות על codex_stage_b_20261112. הם מוצגים כאן במלואם, לרבות צילומי ביניים; ההסברים לפי דרישות המרצה נמצאים ב־[דוח הראשי](#query-files). [מניפסט SHA-256](DBProject_216217489_326335387/שלב%20ב/audit/screenshot_manifest.json). רוחב הדפדפן מוגבל וחלק מהעמודות דורשות גלילה אופקית.
 
-<details>
-<summary><b>85 צילומי pgAdmin של השאילתות והבדיקות — לחצו כדי לפתוח</b></summary>
+<details dir="rtl">
+<summary><b>לחצו כדי לפתוח את 85 צילומי ה־pgAdmin של השאילתות והבדיקות</b></summary>
 
 **00-test-database.jpg**
 
