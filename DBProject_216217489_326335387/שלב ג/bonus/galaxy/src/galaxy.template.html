@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>גלקסיית האינטגרציה · שלב ג · בונוס B16</title>
+<style>
+/*__FONTS__*/
+:root {
+  --bg:#050814; --panel:rgba(12,18,38,.86); --line:rgba(148,163,184,.18); --ink:#e2e8f0; --muted:#94a3b8;
+  --lab:#60a5fa; --ph:#4ade80; --new:#c084fc; --sh:#fb923c; --bad:#f87171;
+}
+* { box-sizing:border-box; }
+html, body { margin:0; height:100%; background:var(--bg); color:var(--ink); font-family:Rubik, system-ui, sans-serif; overflow:hidden; }
+canvas#sky { position:fixed; inset:0; width:100vw; height:100vh; display:block; cursor:grab; }
+canvas#sky.drag { cursor:grabbing; }
+.panel { position:fixed; top:14px; right:14px; width:340px; max-height:calc(100vh - 28px); overflow:auto;
+  background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px 16px; backdrop-filter:blur(6px); }
+.panel::-webkit-scrollbar { width:6px; } .panel::-webkit-scrollbar-thumb { background:#334155; border-radius:3px; }
+h1 { font-size:20px; margin:0 0 2px; font-weight:700; letter-spacing:.2px; }
+.sub { color:var(--muted); font-size:12.5px; margin-bottom:12px; }
+.card { border-top:1px solid var(--line); padding:11px 0 4px; }
+.card h2 { font-size:13px; font-weight:500; color:var(--muted); margin:0 0 8px; }
+.morph { display:flex; align-items:center; gap:8px; font-size:12.5px; }
+.morph input { flex:1; accent-color:var(--new); direction:ltr; }
+.buttons { display:flex; gap:6px; margin-top:9px; flex-wrap:wrap; }
+button { font:inherit; font-size:12.5px; color:var(--ink); background:#1e293b; border:1px solid #334155; border-radius:8px;
+  padding:6px 10px; cursor:pointer; }
+button:hover { background:#273449; } button.primary { background:#6d28d9; border-color:#7c3aed; } button.primary:hover { background:#7c3aed; }
+.stats { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+.stat { background:rgba(30,41,59,.55); border:1px solid var(--line); border-radius:10px; padding:7px 9px; }
+.stat b { display:block; font-size:19px; font-weight:700; direction:ltr; text-align:right; font-variant-numeric:tabular-nums; }
+.stat span { font-size:11.5px; color:var(--muted); }
+.stat.wide { grid-column:1 / -1; }
+.toggles { display:grid; grid-template-columns:1fr 1fr; gap:4px 10px; font-size:12.5px; }
+.toggles label { display:flex; align-items:center; gap:6px; cursor:pointer; }
+.dot { display:inline-block; width:9px; height:9px; border-radius:50%; flex:none; }
+.legend { display:grid; grid-template-columns:1fr 1fr; gap:4px 10px; font-size:12px; color:#cbd5e1; }
+.legend div { display:flex; align-items:center; gap:6px; }
+.finder input { width:100%; font:inherit; font-size:12.5px; color:var(--ink); background:#0f172a; border:1px solid #334155;
+  border-radius:8px; padding:6px 8px; margin-bottom:6px; }
+.finder .row { display:flex; gap:6px; align-items:center; font-size:12px; color:var(--muted); }
+.finder .row span { width:22px; flex:none; }
+.hops { margin-top:8px; font-size:12.5px; }
+.hop { display:flex; gap:7px; align-items:baseline; padding:3px 0; }
+.hop i { font-style:normal; color:var(--muted); font-size:11px; direction:ltr; min-width:48px; }
+.hop .via { color:var(--muted); font-size:11px; margin-inline-start:auto; }
+.note { color:var(--muted); font-size:11.5px; line-height:1.5; }
+.ok { color:var(--ph); } .no { color:var(--bad); }
+#tip { position:fixed; pointer-events:none; background:rgba(2,6,23,.92); border:1px solid #334155; border-radius:9px;
+  padding:7px 9px; font-size:12.5px; display:none; max-width:280px; z-index:5; }
+#tip small { display:block; color:var(--muted); font-size:11px; margin-top:2px; }
+#sqlpanel { position:fixed; left:14px; bottom:14px; width:min(620px, calc(100vw - 390px)); max-height:62vh; overflow:auto;
+  background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:12px 14px; display:none; direction:ltr; }
+#sqlpanel h3 { font-size:13px; margin:12px 0 5px; color:#cbd5e1; font-weight:500; }
+#sqlpanel h3:first-of-type { margin-top:2px; }
+#sqlpanel table { border-collapse:collapse; font-size:11.5px; width:100%; }
+#sqlpanel th, #sqlpanel td { border-bottom:1px solid var(--line); padding:3px 6px; text-align:left; white-space:nowrap; }
+#sqlpanel th { color:var(--muted); font-weight:500; }
+#sqlpanel td.num { text-align:right; font-variant-numeric:tabular-nums; }
+#sqlpanel .hint { direction:rtl; text-align:right; color:var(--muted); font-size:12px; }
+.corner { position:fixed; left:14px; top:14px; display:flex; gap:6px; }
+.help { position:fixed; left:14px; bottom:14px; color:#64748b; font-size:11.5px; }
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<div class="corner">
+  <button id="btnSql">📜 ההוכחות ב-SQL</button>
+  <button id="btnRotate">⏸ עצירת סיבוב</button>
+</div>
+<div class="help" id="help">גרירה: סיבוב · גלגלת: זום · ריחוף: פרטים · לחיצה על כוכב: נקודת מוצא/יעד למסלול</div>
+<div id="sqlpanel"></div>
+<div id="tip"></div>
+
+<aside class="panel">
+  <h1>גלקסיית האינטגרציה</h1>
+  <div class="sub" id="subtitle"></div>
+
+  <div class="card">
+    <h2>לפני ← → אחרי האינטגרציה</h2>
+    <div class="morph"><span>לפני</span><input id="morph" type="range" min="0" max="1000" value="0"><span>אחרי</span></div>
+    <div class="buttons">
+      <button class="primary" id="btnPlay">▶ הפעל את האינטגרציה</button>
+      <button id="btnBefore">⟲ חזרה ללפני</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 id="statsTitle">מה SQL מוכיח</h2>
+    <div class="stats" id="stats"></div>
+  </div>
+
+  <div class="card finder">
+    <h2>מסלול קצר ביותר בין שתי ישויות · סעיף G5</h2>
+    <div class="row"><span>מ־</span><input id="from" list="names" autocomplete="off"></div>
+    <div class="row"><span>אל</span><input id="to" list="names" autocomplete="off"></div>
+    <datalist id="names"></datalist>
+    <div class="buttons">
+      <button class="primary" id="btnPath">חשב מסלול</button>
+      <button id="btnCopy">העתק SQL ל-pgAdmin</button>
+      <button id="btnClear">נקה</button>
+    </div>
+    <div class="hops" id="hops"></div>
+  </div>
+
+  <div class="card">
+    <h2>תצוגה</h2>
+    <div class="toggles">
+      <label><input type="checkbox" id="tLab" checked><span class="dot" style="background:var(--lab)"></span>קשרי מעבדה</label>
+      <label><input type="checkbox" id="tPh" checked><span class="dot" style="background:var(--ph)"></span>קשרי בית מרקחת</label>
+      <label><input type="checkbox" id="tNew" checked><span class="dot" style="background:var(--new)"></span>גשרי האינטגרציה</label>
+      <label><input type="checkbox" id="tAlerts"><span class="dot" style="background:var(--bad)"></span>התראות פתוחות</label>
+      <label><input type="checkbox" id="tLabels" checked>תוויות</label>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>מקרא</h2>
+    <div class="legend">
+      <div><span class="dot" style="background:#60a5fa"></span>מטופל מעבדה</div>
+      <div><span class="dot" style="background:#4ade80"></span>מטופל בית מרקחת</div>
+      <div><span class="dot" style="background:#38bdf8"></span>סוג בדיקה</div>
+      <div><span class="dot" style="background:#a3e635"></span>תרופה</div>
+      <div><span class="dot" style="background:#bfdbfe"></span>רופא מעבדה</div>
+      <div><span class="dot" style="background:#bbf7d0"></span>רופא בית מרקחת</div>
+      <div><span class="dot" style="background:#fb923c"></span>בדיקת־שער (משותפת)</div>
+      <div><span class="dot" style="background:#34d399"></span>מחלקה</div>
+      <div><span class="dot" style="background:#c084fc"></span>חומר פעיל (חדש)</div>
+      <div><span class="dot" style="background:#64748b"></span>רופא ללא שום קשר</div>
+    </div>
+    <p class="note">המיקום במרחב הוא תמונה של הגרף (פיזיקת כוחות על הקשרים של כל עולם), לא נתון: למרחק אין משמעות קלינית.
+      כל ישות וכל קשר נשלפו מ-hospital_integrated באותן שאילתות שב-Galaxy.sql.</p>
+  </div>
+</aside>
+
+<script>
+const META = /*__META__*/;
+const BIN = /*__BIN__*/;
+
+// ---------- data ----------
+function decode(b64, Type) {
+  const bin = atob(b64), u8 = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+  return new Type(u8.buffer);
+}
+const N = META.keys.length;
+const POS = decode(BIN.pos, Int16Array);               // before (3N) then after (3N)
+const LA = decode(BIN.la, Uint16Array), LB = decode(BIN.lb, Uint16Array), LW = decode(BIN.lw, Uint8Array);
+const M = LA.length;
+const KINDS = META.kinds, WORLDS = META.worlds;        // names
+const kind = META.kind, world = META.world;            // per node index
+const KIND_HE = {'patient':'מטופל', 'doctor':'רופא', 'test type':'סוג בדיקה', 'medication':'תרופה', 'ward':'מחלקה', 'active ingredient':'חומר פעיל'};
+const WORLD_HE = {'lab':'עולם המעבדה', 'pharmacy':'עולם בית המרקחת', 'integration':'נוצר באינטגרציה'};
+const isGate = new Uint8Array(N); META.gateways.forEach(i => isGate[i] = 1);
+const isIng = new Uint8Array(N); META.ingredients.forEach(i => isIng[i] = 1);
+const degree = new Uint16Array(N); for (let e = 0; e < M; e++) { degree[LA[e]]++; degree[LB[e]]++; }
+const keyIndex = new Map(META.keys.map((k, i) => [k, i]));
+const result = id => META.sql.find(s => s.id === id).rows;
+
+// adjacency (CSR) with the world of every half-edge, neighbours sorted by key like ORDER BY ... COLLATE "C"
+const start = new Uint32Array(N + 1);
+for (let e = 0; e < M; e++) { start[LA[e] + 1]++; start[LB[e] + 1]++; }
+for (let i = 0; i < N; i++) start[i + 1] += start[i];
+const nb = new Uint16Array(2 * M), nbw = new Uint8Array(2 * M), fill = start.slice(0, N);
+for (let e = 0; e < M; e++) {
+  nb[fill[LA[e]]] = LB[e]; nbw[fill[LA[e]]++] = LW[e];
+  nb[fill[LB[e]]] = LA[e]; nbw[fill[LB[e]]++] = LW[e];
+}
+const INTEGRATION = WORLDS.indexOf('integration');
+const RULED = META.ingredients.filter(i => { for (let k = start[i]; k < start[i + 1]; k++) if (isGate[nb[k]]) return true; return false; });
+
+// Breadth-first search, then walk back from the target to the smallest key one hop closer:
+// the same rule as Galaxy.sql §G5, so both give the same path.
+function shortestPath(src, dst, withIntegration) {
+  const dist = new Int16Array(N).fill(-1);
+  dist[src] = 0;
+  let frontier = [src];
+  while (frontier.length && dist[dst] < 0) {
+    const next = [];
+    for (const u of frontier)
+      for (let k = start[u]; k < start[u + 1]; k++) {
+        if (!withIntegration && nbw[k] === INTEGRATION) continue;
+        const v = nb[k];
+        if (dist[v] < 0) { dist[v] = dist[u] + 1; next.push(v); }
+      }
+    frontier = next;
+  }
+  if (dist[dst] < 0) return null;
+  const path = [dst];
+  let cur = dst;
+  while (cur !== src) {
+    let best = -1;
+    for (let k = start[cur]; k < start[cur + 1]; k++) {
+      if (!withIntegration && nbw[k] === INTEGRATION) continue;
+      const v = nb[k];
+      if (dist[v] === dist[cur] - 1 && (best < 0 || META.keys[v] < META.keys[best])) best = v;
+    }
+    cur = best; path.push(cur);
+  }
+  return path.reverse();
+}
+function linkWorld(a, b) {
+  for (let k = start[a]; k < start[a + 1]; k++) if (nb[k] === b) return WORLDS[nbw[k]];
+  return null;
+}
+
+// ---------- canvas ----------
+const cv = document.getElementById('sky'), ctx = cv.getContext('2d');
+let W = 0, H = 0, DPR = 1;
+function resize(w, h, dpr) {
+  DPR = dpr || Math.min(window.devicePixelRatio || 1, 2);
+  W = w || window.innerWidth; H = h || window.innerHeight;
+  cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+  if (w) { cv.style.width = w + 'px'; cv.style.height = h + 'px'; }
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+}
+
+const COLOR = {
+  labPatient:'#60a5fa', labDoctor:'#bfdbfe', test:'#38bdf8', gate:'#fb923c',
+  phPatient:'#4ade80', phDoctor:'#bbf7d0', med:'#a3e635', ward:'#34d399', ing:'#c084fc', lonely:'#64748b', alert:'#f87171', path:'#fde68a'
+};
+function sprite(color, hot, size = 64) {
+  const c = document.createElement('canvas'); c.width = c.height = size;
+  const g = c.getContext('2d'), r = size / 2, grad = g.createRadialGradient(r, r, 0, r, r, r);
+  grad.addColorStop(0, hot ? '#ffffff' : color); grad.addColorStop(hot ? 0.14 : 0.2, color);
+  grad.addColorStop(0.38, color + (hot ? '88' : '55')); grad.addColorStop(1, color + '00');
+  g.fillStyle = grad; g.fillRect(0, 0, size, size);
+  return c;
+}
+const HOT = new Set(['gate', 'ing', 'ward', 'alert', 'path']);
+const SPR = {}; for (const [k, v] of Object.entries(COLOR)) SPR[k] = sprite(v, HOT.has(k));
+const ALPHA = {labPatient:0.5, phPatient:0.55, labDoctor:0.7, phDoctor:0.55, test:0.75, med:0.6, ward:0.95, gate:1, ing:1, lonely:0.45};
+
+const style = new Array(N), baseSize = new Float32Array(N);
+for (let i = 0; i < N; i++) {
+  const k = KINDS[kind[i]], w = WORLDS[world[i]];
+  let s = 'lonely', z = 2.2;
+  if (isGate[i]) { s = 'gate'; z = 13; }
+  else if (isIng[i]) { s = 'ing'; z = 12; }
+  else if (degree[i] === 0) { s = 'lonely'; z = 2.4; }
+  else if (k === 'patient') { s = w === 'lab' ? 'labPatient' : 'phPatient'; z = 2.6; }
+  else if (k === 'doctor') { s = w === 'lab' ? 'labDoctor' : 'phDoctor'; z = 3.4; }
+  else if (k === 'test type') { s = 'test'; z = 4.2; }
+  else if (k === 'medication') { s = 'med'; z = 3.4; }
+  else if (k === 'ward') { s = 'ward'; z = 9; }
+  style[i] = s; baseSize[i] = z;
+}
+
+// stable pseudo-random numbers
+function hash(n) { n = (n ^ 61) ^ (n >>> 16); n = n + (n << 3); n ^= n >>> 4; n = Math.imul(n, 0x27d4eb2d); n ^= n >>> 15; return (n >>> 0) / 4294967296; }
+const beamAt = new Float32Array(M); for (let e = 0; e < M; e++) beamAt[e] = 0.28 + 0.55 * hash(e + 7);
+const STARS = Array.from({length: 420}, (_, i) => [hash(i * 3 + 1), hash(i * 3 + 2), 0.15 + 0.6 * hash(i * 3 + 3)]);
+
+const view = { yaw:-0.55, pitch:0.32, zoom:1, t:0, auto:true, lab:true, ph:true, nw:true, alerts:false, labels:true };
+let path = null, pathFrom = keyIndex.get('P:17'), pathTo = keyIndex.get('M:1201'), caption = null, pathReveal = 1;
+const SX = new Float32Array(N), SY = new Float32Array(N), SS = new Float32Array(N), SZ = new Float32Array(N), SA = new Float32Array(N);
+
+const ease = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+let edgeStride = 1, slowFrames = 0;
+
+function project(time) {
+  const m = ease(view.t), cy = Math.cos(view.yaw), sy = Math.sin(view.yaw), cp = Math.cos(view.pitch), sp = Math.sin(view.pitch);
+  const side = !FILM && W > 900 ? 360 : 0;
+  const scale = Math.min(W - side, H * 1.9) * 0.36 * view.zoom, ox = (W - side) / 2, oy = H / 2;
+  const f = 3.2, B = 3 * N;
+  for (let i = 0; i < N; i++) {
+    const j = 3 * i;
+    const x = (POS[j] + (POS[B + j] - POS[j]) * m) / 10000;
+    const y = (POS[j + 1] + (POS[B + j + 1] - POS[j + 1]) * m) / 10000;
+    const z = (POS[j + 2] + (POS[B + j + 2] - POS[j + 2]) * m) / 10000;
+    const x1 = x * cy + z * sy, z1 = -x * sy + z * cy;
+    const y2 = y * cp - z1 * sp, z2 = y * sp + z1 * cp;
+    const s = f / (f - z2);
+    SX[i] = ox + x1 * s * scale; SY[i] = oy - y2 * s * scale; SS[i] = s; SZ[i] = z2;
+    SA[i] = isIng[i] ? clamp((m - 0.3) / 0.4) : 1;
+  }
+  return m;
+}
+
+function strokeLinks(worldIndex, color, alpha, stride, m) {
+  ctx.strokeStyle = color; ctx.globalAlpha = alpha; ctx.beginPath();
+  const integration = worldIndex === INTEGRATION;
+  for (let e = 0; e < M; e += (integration ? 1 : stride)) {
+    if (LW[e] !== worldIndex) continue;
+    if (integration && beamAt[e] > m) continue;
+    const a = LA[e], b = LB[e];
+    ctx.moveTo(SX[a], SY[a]); ctx.lineTo(SX[b], SY[b]);
+  }
+  ctx.stroke();
+}
+
+function label(text, x, y, color, size = 12, weight = 500, alpha = 1, align = 'center') {
+  ctx.globalAlpha = alpha; ctx.font = `${weight} ${size}px Rubik, sans-serif`; ctx.textAlign = align; ctx.textBaseline = 'middle';
+  ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(5,8,20,.85)'; ctx.strokeText(text, x, y);
+  ctx.fillStyle = color; ctx.fillText(text, x, y);
+}
+
+function centroid(list) {
+  let x = 0, y = 0; for (const i of list) { x += SX[i]; y += SY[i]; } return [x / list.length, y / list.length];
+}
+const LAB_PATIENTS = [], PH_PATIENTS = [];
+for (let i = 0; i < N; i++) if (KINDS[kind[i]] === 'patient') (WORLDS[world[i]] === 'lab' ? LAB_PATIENTS : PH_PATIENTS).push(i);
+
+function draw(time) {
+  const t0 = performance.now();
+  const m = project(time);
+  ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+  const bg = ctx.createRadialGradient(W * 0.45, H * 0.5, 0, W * 0.45, H * 0.5, Math.max(W, H) * 0.75);
+  bg.addColorStop(0, '#0b1230'); bg.addColorStop(1, '#03050d');
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+  for (const [x, y, a] of STARS) { ctx.globalAlpha = a * (FILM ? 0.8 : 0.6 + 0.4 * Math.sin(time * 0.7 + x * 40)); ctx.fillStyle = '#cbd5e1'; ctx.fillRect(x * W, y * H, 1.2, 1.2); }
+
+  ctx.lineWidth = 0.6;
+  if (view.lab) strokeLinks(WORLDS.indexOf('lab'), '#60a5fa', 0.07 * edgeStride, edgeStride, m);
+  if (view.ph) strokeLinks(WORLDS.indexOf('pharmacy'), '#4ade80', 0.028 * edgeStride, edgeStride, m);
+  if (view.nw && m > 0.25) { ctx.lineWidth = 0.7; strokeLinks(INTEGRATION, '#c084fc', 0.12, 1, m); }
+
+  // stars (entities): small ones painted, bright ones added as light
+  for (const pass of [0, 1]) {
+    ctx.globalCompositeOperation = pass ? 'lighter' : 'source-over';
+    for (let i = 0; i < N; i++) {
+      if (SA[i] <= 0.01 || HOT.has(style[i]) !== (pass === 1)) continue;
+      let s = baseSize[i] * SS[i] * Math.sqrt(view.zoom);
+      let spr = SPR[style[i]];
+      if (isGate[i]) { s *= 0.45 + 0.55 * m; if (m < 0.5) spr = SPR.test; }
+      ctx.globalAlpha = SA[i] * ALPHA[style[i]];
+      ctx.drawImage(spr, SX[i] - s, SY[i] - s, 2 * s, 2 * s);
+    }
+  }
+  ctx.globalCompositeOperation = 'lighter';
+
+  // alert pulses: abnormal result of a pharmacy patient -> gateway test type -> active ingredient
+  if (view.alerts && m > 0.92) {
+    const fade = clamp((m - 0.92) / 0.08), spr = SPR.alert;
+    META.alerts.forEach((a, k) => {
+      const ph = (time * 0.22 + hash(k + 99)) % 1, [p, g, ing] = a;
+      let x, y;
+      if (ph < 0.62) { const u = ph / 0.62; x = SX[p] + (SX[g] - SX[p]) * u; y = SY[p] + (SY[g] - SY[p]) * u; }
+      else { const u = (ph - 0.62) / 0.38; x = SX[g] + (SX[ing] - SX[g]) * u; y = SY[g] + (SY[ing] - SY[g]) * u; }
+      const s = (a[3] === 'High' ? 7 : 5.5) * Math.sqrt(view.zoom);
+      ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = fade;
+      ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(x, y, s * 0.42, 0, 6.2832); ctx.fill();
+      ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = fade * 0.8; ctx.drawImage(spr, x - s, y - s, 2 * s, 2 * s);
+    });
+  }
+
+  // the selected shortest path
+  if (path && path.length > 1) {
+    const segs = (path.length - 1) * pathReveal;
+    ctx.globalAlpha = 1; ctx.lineWidth = 2.6; ctx.strokeStyle = COLOR.path; ctx.setLineDash([7, 5]); ctx.lineDashOffset = -time * 30;
+    ctx.beginPath(); ctx.moveTo(SX[path[0]], SY[path[0]]);
+    for (let k = 1; k < path.length; k++) {
+      const u = clamp(segs - (k - 1)); if (u <= 0) break;
+      const a = path[k - 1], b = path[k];
+      ctx.lineTo(SX[a] + (SX[b] - SX[a]) * u, SY[a] + (SY[b] - SY[a]) * u);
+    }
+    ctx.stroke(); ctx.setLineDash([]);
+    path.forEach((i, k) => { if (k <= segs + 0.001) { const s = 16 * SS[i]; ctx.globalAlpha = 1; ctx.drawImage(SPR.path, SX[i] - s, SY[i] - s, 2 * s, 2 * s); } });
+  }
+
+  ctx.globalCompositeOperation = 'source-over';
+  if (view.labels) {
+    const [lx, ly] = centroid(LAB_PATIENTS), [px, py] = centroid(PH_PATIENTS);
+    label('עולם המעבדה', lx, ly - 0.36 * Math.min(W, H), '#93c5fd', 16, 700, 0.9);
+    label('עולם בית המרקחת', px, py - 0.3 * Math.min(W, H), '#86efac', 16, 700, 0.9);
+    if (m > 0.55) {
+      const a = clamp((m - 0.55) / 0.3) * (path ? 0.35 : 1);
+      for (const g of META.gateways) label(META.labels[g].split(' - ')[0], SX[g] - 9 * SS[g], SY[g], '#fdba74', 12, 700, a, 'right');
+      for (const i of RULED) label(META.labels[i], SX[i] + 8 * SS[i], SY[i], '#d8b4fe', 11, 500, a * 0.9, 'left');
+    }
+  }
+  if (path && path.length > 1) {
+    path.forEach((i, k) => {
+      if (k > (path.length - 1) * pathReveal + 0.001) return;
+      pill(META.labels[i], SX[i], SY[i] + (k % 2 ? 24 : -24) * SS[i]);
+    });
+  }
+  if (caption) drawCaption(caption);
+  ctx.globalAlpha = 1;
+
+  const spent = performance.now() - t0;
+  if (!FILM) {
+    if (spent > 34) { if (++slowFrames > 8 && edgeStride < 4) { edgeStride++; slowFrames = 0; } } else slowFrames = 0;
+  }
+}
+
+function pill(text, x, y) {
+  ctx.globalAlpha = 1; ctx.font = '700 13px Rubik, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const w = ctx.measureText(text).width + 16;
+  ctx.fillStyle = 'rgba(66,32,6,.92)'; ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 1;
+  roundRect(x - w / 2, y - 11, w, 22, 11); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#fef3c7'; ctx.fillText(text, x, y + 0.5);
+}
+function drawCaption([title, sub]) {
+  ctx.globalAlpha = 1; ctx.direction = 'rtl'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  const x = W / 2, y = H - 64;
+  ctx.font = '700 28px Rubik, sans-serif'; const w1 = ctx.measureText(title).width;
+  ctx.font = '400 17px Rubik, sans-serif'; const w2 = sub ? ctx.measureText(sub).width : 0;
+  const w = Math.max(w1, w2) + 48;
+  ctx.fillStyle = 'rgba(3,6,18,.78)'; ctx.strokeStyle = 'rgba(192,132,252,.45)'; ctx.lineWidth = 1;
+  roundRect(x - w / 2, y - 40, w, sub ? 76 : 52, 14); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#f1f5f9'; ctx.font = '700 28px Rubik, sans-serif'; ctx.fillText(title, x, y - 4);
+  if (sub) { ctx.fillStyle = '#cbd5e1'; ctx.font = '400 17px Rubik, sans-serif'; ctx.fillText(sub, x, y + 24); }
+  ctx.direction = 'inherit';
+}
+function roundRect(x, y, w, h, r) {
+  ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+}
+
+// ---------- panel ----------
+const fmt = n => Number(n).toLocaleString('en-US');
+const g1 = result('g1'), g2 = result('g2'), g3 = result('g3'), g4 = result('g4'), g6 = result('g6'), g7 = result('g7');
+const linkTotal = g7.reduce((s, r) => s + r.links, 0);
+document.getElementById('subtitle').textContent =
+  `בונוס B16 · שלב ג · ${fmt(N)} ישויות · ${fmt(linkTotal)} קשרים · נבנה מ-hospital_integrated`;
+const bridgeLinks = g7.find(r => r.world === 'integration').links;
+const reach = g3.map(r => r.reached), linked = g3[0].linked_entities, farthest = Math.max(...g4.map(r => r.farthest_hops || 0));
+
+function renderStats() {
+  const after = ease(view.t) >= 0.5;
+  const shared = g1.find(r => r.entity === 'patients').in_both_worlds + g1.find(r => r.entity === 'doctors').in_both_worlds;
+  const items = after ? [
+    ['1', 'גלקסיה אחת: כל ישות מקושרת נגישה מכל ישות אחרת'],
+    [fmt(reach[2]) + ' / ' + fmt(linked), 'ישויות שאפשר להגיע אליהן מ-Uri Cohen (100%)'],
+    [fmt(bridgeLinks), 'קשרים שהאינטגרציה בנתה'],
+    [String(g6.length), 'בדיקות־שער ששני העולמות חולקים'],
+    ['≤ ' + farthest, 'צעדים בין כל שתי ישויות מקושרות'],
+    [fmt(g2.find(r => r.bridge.startsWith('open alerts')).links), 'התראות פתוחות שזורמות בגשר'],
+  ] : [
+    ['2', 'גלקסיות נפרדות, בלי אף קשר ביניהן'],
+    [String(shared), 'מטופלים ורופאים משותפים לשני העולמות'],
+    [fmt(reach[0]) + ' / ' + fmt(linked), `נגישות מ-Uri Cohen (מעבדה): רק ${g3[0].pct_of_linked}%`],
+    [fmt(reach[1]) + ' / ' + fmt(linked), `נגישות מ-Shira Kadosh (בית מרקחת): רק ${g3[1].pct_of_linked}%`],
+    ['0', 'מסלולים בין העולמות'],
+    [fmt(g3[4].reached), 'רופאים בלי שום קשר (אבק בשולי הגלקסיה)'],
+  ];
+  document.getElementById('statsTitle').textContent = after ? 'אחרי: מה SQL מוכיח · Galaxy.sql §G2–§G4' : 'לפני: מה SQL מוכיח · Galaxy.sql §G1, §G3';
+  document.getElementById('stats').innerHTML = items.map(([v, l], k) =>
+    `<div class="stat${k === 0 ? ' wide' : ''}"><b>${v}</b><span>${l}</span></div>`).join('');
+}
+
+const names = document.getElementById('names');
+names.innerHTML = META.keys.map((k, i) => `<option value="${escapeHtml(META.labels[i])} (${k})"></option>`).join('');
+function escapeHtml(s) { return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c])); }
+function display(i) { return `${META.labels[i]} (${META.keys[i]})`; }
+function parseEntity(text) {
+  const m = /\(([A-Z]:\d+)\)\s*$/.exec(text) || /^([A-Z]:\d+)$/.exec(text.trim());
+  if (m && keyIndex.has(m[1])) return keyIndex.get(m[1]);
+  const lower = text.trim().toLowerCase();
+  const i = META.labels.findIndex(l => l.toLowerCase() === lower);
+  return i >= 0 ? i : null;
+}
+const fromBox = document.getElementById('from'), toBox = document.getElementById('to'), hopsBox = document.getElementById('hops');
+fromBox.value = display(pathFrom); toBox.value = display(pathTo);
+const ICON = {'patient':'👤', 'doctor':'🩺', 'test type':'🧪', 'medication':'💊', 'ward':'🏥', 'active ingredient':'⚗️'};
+const VIA_HE = {'lab':'קשר מעבדה', 'pharmacy':'קשר בית מרקחת', 'integration':'גשר אינטגרציה'};
+
+function findPath() {
+  const a = parseEntity(fromBox.value), b = parseEntity(toBox.value);
+  if (a === null || b === null) { hopsBox.innerHTML = '<span class="no">לא נמצאה ישות בשם הזה</span>'; return; }
+  pathFrom = a; pathTo = b;
+  const after = ease(view.t) >= 0.5;
+  path = shortestPath(a, b, after);
+  pathReveal = 1;
+  if (!path) {
+    hopsBox.innerHTML = `<span class="no">אין שום מסלול ${after ? '' : 'לפני האינטגרציה'} בין שתי הישויות.</span>` +
+      (after ? '' : '<div class="note">הזיזו את המחוון ל"אחרי" ולחצו שוב: האינטגרציה בונה את הגשר.</div>');
+    return;
+  }
+  hopsBox.innerHTML = `<div class="ok">${path.length - 1} צעדים ${after ? 'אחרי' : 'לפני'} האינטגרציה</div>` + path.map((i, k) => {
+    const via = k ? VIA_HE[linkWorld(path[k - 1], i)] : '';
+    return `<div class="hop"><i>${META.keys[i]}</i><span>${ICON[KINDS[kind[i]]]} ${escapeHtml(META.labels[i])}</span><span class="via">${via}</span></div>`;
+  }).join('') + (after ? '<div class="note">אותו מסלול בדיוק מחזירה Galaxy.sql §G5 עם שני המפתחות האלה.</div>' : '');
+}
+function sqlFor(a, b) {
+  return META.g5.replace(`VALUES ('P:17', 'M:1201')`, `VALUES ('${META.keys[a]}', '${META.keys[b]}')`);
+}
+async function copySql() {
+  const a = parseEntity(fromBox.value), b = parseEntity(toBox.value);
+  if (a === null || b === null) return;
+  const text = sqlFor(a, b);
+  try { await navigator.clipboard.writeText(text); }
+  catch (e) { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+  const btn = document.getElementById('btnCopy'), old = btn.textContent; btn.textContent = '✓ הועתק — הדביקו ב-Query Tool'; setTimeout(() => btn.textContent = old, 2200);
+}
+
+function sqlPanel() {
+  const box = document.getElementById('sqlpanel');
+  const rows = META.sql.map(s => {
+    const cols = s.rows.length ? Object.keys(s.rows[0]) : [];
+    const body = s.rows.map(r => '<tr>' + cols.map(c => {
+      const v = r[c]; const num = typeof v === 'number';
+      return `<td class="${num ? 'num' : ''}">${v === null ? '' : escapeHtml(num ? fmt(v) : v)}</td>`;
+    }).join('') + '</tr>').join('');
+    return `<h3>§${s.id.toUpperCase()} · ${escapeHtml(s.title)}</h3><table><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr>${body}</table>`;
+  }).join('');
+  box.innerHTML = `<div class="hint">אלה התוצאות של bonus/galaxy/Galaxy.sql על hospital_integrated. כל סעיף הוא SELECT אחד ואפשר להריץ אותו ב-pgAdmin.</div>` + rows;
+}
+
+// ---------- interaction ----------
+let dragging = null, hoverIndex = -1, playing = null;
+const tip = document.getElementById('tip');
+cv.addEventListener('pointerdown', e => { dragging = {x:e.clientX, y:e.clientY, yaw:view.yaw, pitch:view.pitch, moved:false}; cv.classList.add('drag'); cv.setPointerCapture(e.pointerId); });
+cv.addEventListener('pointermove', e => {
+  if (dragging) {
+    const dx = e.clientX - dragging.x, dy = e.clientY - dragging.y;
+    if (Math.abs(dx) + Math.abs(dy) > 3) dragging.moved = true;
+    view.yaw = dragging.yaw + dx * 0.006; view.pitch = clamp(dragging.pitch + dy * 0.006, -1.4, 1.4);
+    return;
+  }
+  hoverIndex = nearest(e.clientX, e.clientY);
+  if (hoverIndex < 0) { tip.style.display = 'none'; return; }
+  const i = hoverIndex, k = KINDS[kind[i]];
+  let extra = `${degree[i]} קשרים`;
+  if (isGate[i]) {
+    const r = g6.find(x => x.testcode === META.labels[i].split(' - ')[0]);
+    if (r) extra = `בדיקת־שער: ${r.lab_patients} מטופלי מעבדה · ${r.pharmacy_patients} מטופלי בית מרקחת · ${r.open_alerts} התראות פתוחות`;
+  }
+  tip.innerHTML = `${ICON[k]} <b>${escapeHtml(META.labels[i])}</b><small>${KIND_HE[k]} · ${WORLD_HE[WORLDS[world[i]]]} · ${META.keys[i]}</small><small>${extra}</small>`;
+  tip.style.display = 'block';
+  tip.style.left = Math.min(e.clientX + 14, W - 290) + 'px'; tip.style.top = (e.clientY + 14) + 'px';
+});
+let clickNext = 'from';
+cv.addEventListener('pointerup', e => {
+  if (dragging && !dragging.moved) {
+    const i = nearest(e.clientX, e.clientY);
+    if (i >= 0 && clickNext === 'from') {
+      fromBox.value = display(i); clickNext = 'to'; path = null;
+      hopsBox.innerHTML = '<div class="note">עכשיו בחרו יעד: לחיצה על כוכב נוסף.</div>';
+    } else if (i >= 0) {
+      toBox.value = display(i); clickNext = 'from'; findPath();
+    }
+  }
+  dragging = null; cv.classList.remove('drag');
+});
+cv.addEventListener('wheel', e => { e.preventDefault(); view.zoom = clamp(view.zoom * Math.exp(-e.deltaY * 0.0012), 0.5, 6); }, {passive:false});
+function nearest(x, y) {
+  let best = -1, bd = Infinity;
+  for (let i = 0; i < N; i++) {
+    if (SA[i] < 0.3) continue;
+    const dx = SX[i] - x, dy = SY[i] - y, r = Math.max(7, baseSize[i] * SS[i] * 0.7);
+    const d = (dx * dx + dy * dy) / (r * r);
+    if (d < 1 && d < bd) { bd = d; best = i; }
+  }
+  return best;
+}
+const morph = document.getElementById('morph');
+morph.addEventListener('input', () => { view.t = morph.value / 1000; stopPlay(); renderStats(); });
+document.getElementById('btnPlay').onclick = () => play(1);
+document.getElementById('btnBefore').onclick = () => play(0);
+document.getElementById('btnPath').onclick = findPath;
+document.getElementById('btnCopy').onclick = copySql;
+document.getElementById('btnClear').onclick = () => { path = null; hopsBox.innerHTML = ''; };
+document.getElementById('btnRotate').onclick = e => { view.auto = !view.auto; e.target.textContent = view.auto ? '⏸ עצירת סיבוב' : '▶ סיבוב אוטומטי'; };
+document.getElementById('btnSql').onclick = () => { const b = document.getElementById('sqlpanel'); b.style.display = b.style.display === 'block' ? 'none' : 'block'; document.getElementById('help').style.display = b.style.display === 'block' ? 'none' : 'block'; };
+for (const [id, key] of [['tLab', 'lab'], ['tPh', 'ph'], ['tNew', 'nw'], ['tAlerts', 'alerts'], ['tLabels', 'labels']])
+  document.getElementById(id).addEventListener('change', e => view[key] = e.target.checked);
+function play(target) {
+  stopPlay();
+  const from = view.t, t0 = performance.now(), ms = 5200 * Math.abs(target - from) + 1;
+  playing = setInterval(() => {
+    const u = clamp((performance.now() - t0) / ms);
+    view.t = from + (target - from) * u; morph.value = Math.round(view.t * 1000); renderStats();
+    if (u >= 1) { stopPlay(); if (target === 1 && !path) findPath(); }
+  }, 30);
+}
+function stopPlay() { if (playing) clearInterval(playing); playing = null; }
+
+// ---------- film (used by render.py to make the movie, frame by frame) ----------
+let FILM = false;
+const SCRIPT = [
+  [0.0, 4.2, ['לפני האינטגרציה: שני עולמות נפרדים', '0 מטופלים משותפים · 0 רופאים משותפים · אין אף מסלול בין העולמות']],
+  [4.2, 10.0, ['האינטגרציה בונה גשר', '13 בדיקות־שער · 28 חומרים פעילים חדשים · 3,464 קשרים חדשים']],
+  [10.0, 14.2, ['725 התראות פתוחות זורמות על הגשר', 'תוצאה חריגה של מטופל בית מרקחת ← בדיקת־שער ← החומר הפעיל שמחייב ניטור']],
+  [14.2, 19.6, ['המסלול הקצר ביותר, ב-SQL עם WITH RECURSIVE', 'Uri Cohen → CA Calcium → calcitonin → Calcitonin 2 · בדיוק כמו Galaxy.sql §G5']],
+  [19.6, 24.0, ['אחרי: גלקסיה אחת', 'מכל מטופל אפשר להגיע ל-100% מ-5,168 הישויות המקושרות, בלי יותר מ-6 צעדים']],
+];
+window.__filmLength = 24.0;
+window.__film = function (sec, w, h) {
+  if (!FILM) { FILM = true; resize(w, h, 1); edgeStride = 1; document.querySelector('.panel').style.display = 'none';
+    document.querySelector('.corner').style.display = 'none'; document.getElementById('help').style.display = 'none'; }
+  view.yaw = -0.95 + sec * 0.045; view.pitch = 0.30 + 0.06 * Math.sin(sec * 0.25); view.zoom = 1.1 + 0.06 * Math.sin(sec * 0.2);
+  view.t = clamp((sec - 4.6) / 5.0);
+  view.alerts = sec >= 10.0 && sec < 14.6;
+  if (sec >= 14.2 && sec < 19.6) { if (!path) path = shortestPath(keyIndex.get('P:17'), keyIndex.get('M:1201'), true); pathReveal = clamp((sec - 14.6) / 2.4); }
+  else path = null;
+  const step = SCRIPT.find(([a, b]) => sec >= a && sec < b) || SCRIPT[SCRIPT.length - 1];
+  caption = step[2];
+  draw(sec);
+  return cv.toDataURL('image/jpeg', 0.9);
+};
+window.__still = function (state, w, h) {
+  FILM = true; resize(w, h, 1); edgeStride = 1;
+  document.querySelector('.panel').style.display = 'none'; document.querySelector('.corner').style.display = 'none'; document.getElementById('help').style.display = 'none';
+  Object.assign(view, state.view); path = state.path ? shortestPath(keyIndex.get(state.path[0]), keyIndex.get(state.path[1]), true) : null; pathReveal = 1;
+  caption = state.caption || null; draw(state.time || 3);
+  return cv.toDataURL('image/png');
+};
+window.__shortestPath = (a, b, withIntegration) => { const p = shortestPath(keyIndex.get(a), keyIndex.get(b), withIntegration); return p && p.map(i => META.keys[i]); };
+
+// ---------- start ----------
+resize(); renderStats(); sqlPanel();
+window.addEventListener('resize', () => { if (!FILM) resize(); });
+let last = performance.now();
+function loop(now) {
+  if (FILM) return;
+  const dt = (now - last) / 1000; last = now;
+  if (view.auto && !dragging) view.yaw += dt * 0.07;
+  draw(now / 1000);
+  requestAnimationFrame(loop);
+}
+document.fonts.ready.then(() => { if (!FILM) { findPath(); requestAnimationFrame(loop); } });
+</script>
+</body>
+</html>

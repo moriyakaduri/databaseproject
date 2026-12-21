@@ -1,0 +1,399 @@
+[
+ {
+  "id": "g1",
+  "title": "Before the integration: two worlds with nothing in common",
+  "rows": [
+   {
+    "entity": "patients",
+    "from_lab": 3000,
+    "from_pharmacy": 500,
+    "in_both_worlds": 0,
+    "created_by_integration": 0
+   },
+   {
+    "entity": "doctors",
+    "from_lab": 500,
+    "from_pharmacy": 500,
+    "in_both_worlds": 0,
+    "created_by_integration": 0
+   },
+   {
+    "entity": "test types",
+    "from_lab": 500,
+    "from_pharmacy": 0,
+    "in_both_worlds": 0,
+    "created_by_integration": 0
+   },
+   {
+    "entity": "medications",
+    "from_lab": 0,
+    "from_pharmacy": 500,
+    "in_both_worlds": 0,
+    "created_by_integration": 0
+   },
+   {
+    "entity": "wards",
+    "from_lab": 0,
+    "from_pharmacy": 20,
+    "in_both_worlds": 0,
+    "created_by_integration": 0
+   },
+   {
+    "entity": "active ingredients",
+    "from_lab": 0,
+    "from_pharmacy": 0,
+    "in_both_worlds": 0,
+    "created_by_integration": 28
+   }
+  ]
+ },
+ {
+  "id": "g2",
+  "title": "The bridge layer that the integration built between the two worlds",
+  "rows": [
+   {
+    "bridge": "medication -> active ingredient",
+    "links": 500,
+    "built_by": "IntegrationData.sql: activeingredient"
+   },
+   {
+    "bridge": "active ingredient -> test type (monitoring rule)",
+    "links": 29,
+    "built_by": "IntegrationData.sql: monitoringrule"
+   },
+   {
+    "bridge": "prescription -> test order",
+    "links": 1857,
+    "built_by": "testorder.prescriptioncode"
+   },
+   {
+    "bridge": "lab tests ordered for pharmacy patients",
+    "links": 4177,
+    "built_by": "labtest via the new orders"
+   },
+   {
+    "bridge": "distinct pharmacy patient -> test type pairs",
+    "links": 2935,
+    "built_by": "graph edges of the integration"
+   },
+   {
+    "bridge": "gateway test types used by both worlds",
+    "links": 13,
+    "built_by": "lab test types shared after the integration"
+   },
+   {
+    "bridge": "open alerts on abnormal monitoring results",
+    "links": 725,
+    "built_by": "v_medication_monitoring_compliance + labalert"
+   }
+  ]
+ },
+ {
+  "id": "g3",
+  "title": "Proof by graph search (WITH RECURSIVE): what one patient can reach before and after",
+  "rows": [
+   {
+    "scenario": "before - from lab patient Uri Cohen (P:17)",
+    "lab_entities": 3620,
+    "pharmacy_entities": 0,
+    "integration_entities": 0,
+    "reached": 3620,
+    "linked_entities": 5168,
+    "pct_of_linked": 70.0
+   },
+   {
+    "scenario": "before - from pharmacy patient Shira Kadosh (P:3001)",
+    "lab_entities": 0,
+    "pharmacy_entities": 1520,
+    "integration_entities": 0,
+    "reached": 1520,
+    "linked_entities": 5168,
+    "pct_of_linked": 29.4
+   },
+   {
+    "scenario": "after - from lab patient Uri Cohen (P:17)",
+    "lab_entities": 3620,
+    "pharmacy_entities": 1520,
+    "integration_entities": 28,
+    "reached": 5168,
+    "linked_entities": 5168,
+    "pct_of_linked": 100.0
+   },
+   {
+    "scenario": "after - from pharmacy patient Shira Kadosh (P:3001)",
+    "lab_entities": 3620,
+    "pharmacy_entities": 1520,
+    "integration_entities": 28,
+    "reached": 5168,
+    "linked_entities": 5168,
+    "pct_of_linked": 100.0
+   },
+   {
+    "scenario": "never linked - entities with no link in either world",
+    "lab_entities": 380,
+    "pharmacy_entities": 0,
+    "integration_entities": 0,
+    "reached": 380,
+    "linked_entities": 5168,
+    "pct_of_linked": null
+   }
+  ]
+ },
+ {
+  "id": "g4",
+  "title": "Degrees of separation after the integration: hops from Uri Cohen (P:17) to every entity",
+  "rows": [
+   {
+    "world": "lab",
+    "kind": "test type",
+    "entities": 500,
+    "reachable": 500,
+    "nearest_hops": 1,
+    "farthest_hops": 5,
+    "avg_hops": 3.5
+   },
+   {
+    "world": "lab",
+    "kind": "doctor",
+    "entities": 500,
+    "reachable": 120,
+    "nearest_hops": 1,
+    "farthest_hops": 5,
+    "avg_hops": 3.53
+   },
+   {
+    "world": "lab",
+    "kind": "patient",
+    "entities": 3000,
+    "reachable": 3000,
+    "nearest_hops": 0,
+    "farthest_hops": 6,
+    "avg_hops": 3.74
+   },
+   {
+    "world": "integration",
+    "kind": "active ingredient",
+    "entities": 28,
+    "reachable": 28,
+    "nearest_hops": 2,
+    "farthest_hops": 4,
+    "avg_hops": 3.93
+   },
+   {
+    "world": "pharmacy",
+    "kind": "ward",
+    "entities": 20,
+    "reachable": 20,
+    "nearest_hops": 3,
+    "farthest_hops": 3,
+    "avg_hops": 3.0
+   },
+   {
+    "world": "pharmacy",
+    "kind": "doctor",
+    "entities": 500,
+    "reachable": 500,
+    "nearest_hops": 3,
+    "farthest_hops": 3,
+    "avg_hops": 3.0
+   },
+   {
+    "world": "pharmacy",
+    "kind": "medication",
+    "entities": 500,
+    "reachable": 500,
+    "nearest_hops": 3,
+    "farthest_hops": 3,
+    "avg_hops": 3.0
+   },
+   {
+    "world": "pharmacy",
+    "kind": "patient",
+    "entities": 500,
+    "reachable": 500,
+    "nearest_hops": 2,
+    "farthest_hops": 4,
+    "avg_hops": 3.54
+   }
+  ]
+ },
+ {
+  "id": "g5",
+  "title": "Shortest path between any two entities (change the two keys in params)",
+  "rows": [
+   {
+    "step": 0,
+    "entity": "👤 Uri Cohen",
+    "key": "P:17",
+    "kind": "patient",
+    "world": "lab",
+    "link_from_previous": null
+   },
+   {
+    "step": 1,
+    "entity": "🧪 CA - Calcium",
+    "key": "T:8",
+    "kind": "test type",
+    "world": "lab",
+    "link_from_previous": "lab"
+   },
+   {
+    "step": 2,
+    "entity": "⚗️ calcitonin",
+    "key": "I:6",
+    "kind": "active ingredient",
+    "world": "integration",
+    "link_from_previous": "integration"
+   },
+   {
+    "step": 3,
+    "entity": "💊 Calcitonin 2",
+    "key": "M:1201",
+    "kind": "medication",
+    "world": "pharmacy",
+    "link_from_previous": "integration"
+   }
+  ]
+ },
+ {
+  "id": "g6",
+  "title": "The gateway test types: the only places where the two worlds meet",
+  "rows": [
+   {
+    "testcode": "ALT",
+    "testname": "Alanine Transaminase",
+    "lab_patients": 300,
+    "pharmacy_patients": 334,
+    "monitored_ingredients": "acetaminophen, adalimumab, infliximab, simvastatin",
+    "open_alerts": 102,
+    "pharmacy_patients_bar": "█████████████████████████████████"
+   },
+   {
+    "testcode": "WBC",
+    "testname": "White Blood Cells",
+    "lab_patients": 300,
+    "pharmacy_patients": 329,
+    "monitored_ingredients": "adalimumab, amoxicillin, infliximab, metamizole",
+    "open_alerts": 72,
+    "pharmacy_patients_bar": "████████████████████████████████"
+   },
+   {
+    "testcode": "GLU",
+    "testname": "Glucose",
+    "lab_patients": 300,
+    "pharmacy_patients": 311,
+    "monitored_ingredients": "epinephrine, insulin glargine, semaglutide",
+    "open_alerts": 89,
+    "pharmacy_patients_bar": "███████████████████████████████"
+   },
+   {
+    "testcode": "HBA1C",
+    "testname": "Hemoglobin A1c",
+    "lab_patients": 300,
+    "pharmacy_patients": 294,
+    "monitored_ingredients": "insulin glargine, metformin, semaglutide",
+    "open_alerts": 84,
+    "pharmacy_patients_bar": "█████████████████████████████"
+   },
+   {
+    "testcode": "CRP",
+    "testname": "C-Reactive Protein",
+    "lab_patients": 300,
+    "pharmacy_patients": 262,
+    "monitored_ingredients": "adalimumab, amoxicillin, infliximab",
+    "open_alerts": 62,
+    "pharmacy_patients_bar": "██████████████████████████"
+   },
+   {
+    "testcode": "K",
+    "testname": "Potassium",
+    "lab_patients": 300,
+    "pharmacy_patients": 248,
+    "monitored_ingredients": "epinephrine, insulin glargine",
+    "open_alerts": 60,
+    "pharmacy_patients_bar": "████████████████████████"
+   },
+   {
+    "testcode": "CREA",
+    "testname": "Creatinine",
+    "lab_patients": 300,
+    "pharmacy_patients": 226,
+    "monitored_ingredients": "ibuprofen, metformin",
+    "open_alerts": 50,
+    "pharmacy_patients_bar": "██████████████████████"
+   },
+   {
+    "testcode": "AST",
+    "testname": "Aspartate Transaminase",
+    "lab_patients": 300,
+    "pharmacy_patients": 221,
+    "monitored_ingredients": "acetaminophen, simvastatin",
+    "open_alerts": 50,
+    "pharmacy_patients_bar": "██████████████████████"
+   },
+   {
+    "testcode": "HGB",
+    "testname": "Hemoglobin",
+    "lab_patients": 300,
+    "pharmacy_patients": 218,
+    "monitored_ingredients": "aspirin, ibuprofen",
+    "open_alerts": 66,
+    "pharmacy_patients_bar": "█████████████████████"
+   },
+   {
+    "testcode": "PLT",
+    "testname": "Platelets",
+    "lab_patients": 300,
+    "pharmacy_patients": 128,
+    "monitored_ingredients": "aspirin",
+    "open_alerts": 25,
+    "pharmacy_patients_bar": "████████████"
+   },
+   {
+    "testcode": "CHOL",
+    "testname": "Total Cholesterol",
+    "lab_patients": 300,
+    "pharmacy_patients": 125,
+    "monitored_ingredients": "simvastatin",
+    "open_alerts": 28,
+    "pharmacy_patients_bar": "████████████"
+   },
+   {
+    "testcode": "LDL",
+    "testname": "LDL Cholesterol",
+    "lab_patients": 300,
+    "pharmacy_patients": 125,
+    "monitored_ingredients": "simvastatin",
+    "open_alerts": 23,
+    "pharmacy_patients_bar": "████████████"
+   },
+   {
+    "testcode": "CA",
+    "testname": "Calcium",
+    "lab_patients": 300,
+    "pharmacy_patients": 114,
+    "monitored_ingredients": "calcitonin",
+    "open_alerts": 14,
+    "pharmacy_patients_bar": "███████████"
+   }
+  ]
+ },
+ {
+  "id": "g7",
+  "title": "The graph that the 3D page draws: entities and links per world",
+  "rows": [
+   {
+    "world": "lab",
+    "links": 27000
+   },
+   {
+    "world": "pharmacy",
+    "links": 38983
+   },
+   {
+    "world": "integration",
+    "links": 3464
+   }
+  ]
+ }
+]
