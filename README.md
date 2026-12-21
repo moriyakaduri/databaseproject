@@ -1485,6 +1485,9 @@ WHERE a.status='Open' AND a.createdat>=TIMESTAMP '2026-06-01'
 
 צילומי ממשק אמיתיים שנשמרו בזמן ההרצות על codex_stage_b_20261112. הם מוצגים כאן במלואם, לרבות צילומי ביניים; ההסברים לפי דרישות המרצה נמצאים ב־[דוח הראשי](#query-files). [מניפסט SHA-256](DBProject_216217489_326335387/שלב%20ב/audit/screenshot_manifest.json). רוחב הדפדפן מוגבל וחלק מהעמודות דורשות גלילה אופקית.
 
+<details>
+<summary><b>85 צילומי pgAdmin של השאילתות והבדיקות — לחצו כדי לפתוח</b></summary>
+
 **00-test-database.jpg**
 
 ![00-test-database.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/00-test-database.jpg)
@@ -1825,6 +1828,8 @@ WHERE a.status='Open' AND a.createdat>=TIMESTAMP '2026-06-01'
 
 ![tx-rollback-inside-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/tx-rollback-inside-run.jpg)
 
+</details>
+
 <a name="stage-c"></a>
 
 # שלב ג׳ — אינטגרציה עם בית המרקחת ומבטים
@@ -1859,15 +1864,9 @@ WHERE a.status='Open' AND a.createdat>=TIMESTAMP '2026-06-01'
 8. **אימות.** שאילתות שלב ב׳ של שני האגפים רצו על הבסיס המשולב. `Verify.sql` בודק 31 תנאים, וטביעת אצבע של כל טבלה משווה בין מחשבים ובין גיבוי לשחזור.
 9. **גיבוי.** `backup3` בשני פורמטים, ששוחזר בשורת פקודה וב־pgAdmin בשני המחשבים.
 
-```mermaid
-flowchart LR
-  A["גיבוי המעבדה"] --> D["מיזוג על עותק"]
-  B["גיבוי בית המרקחת"] --> S["DSD מקור"]
-  S --> E["ERD בהינדוס לאחור"]
-  A --> J["ERD ו-DSD משולבים"]
-  E --> J --> D
-  D --> V["מבטים ובדיקות"] --> F["backup3"]
-```
+![שלבי האינטגרציה](DBProject_216217489_326335387/שלב%20ג/diagrams/mermaid/integration-steps.png)
+
+[קוד המקור של התרשים ב־Mermaid](DBProject_216217489_326335387/שלב%20ג/diagrams/mermaid/integration-steps.mmd)
 
 **מספרים שכדאי לזכור:**
 
@@ -2124,22 +2123,9 @@ SELECT jsonb_build_object(                            -- אורזים הכול �
 - נוספה ישות ACTIVEINGREDIENT (חומר פעיל), וקשר N:1 מ־MEDICATION אליה.
 - נוסף MONITORINGRULE: קשר M:N בין ACTIVEINGREDIENT ל־TESTTYPE עם המאפיינים `maxdaysafterprescription`, `rationale` ו־`evidenceurl`. ה־PK שלו הוא (ingredientid, testtypeid), כלומר בדיוק כלל R3.
 
-```mermaid
-erDiagram
-    WARD o|--o{ PATIENT : houses
-    PATIENT ||--o{ PRESCRIPTION : receives
-    DOCTOR ||--o{ PRESCRIPTION : issues
-    MEDICATION ||--o{ PRESCRIPTION : ordered
-    DISPENSING o|--o{ PRESCRIPTION : fulfills
-    PRESCRIPTION o|--o{ TESTORDER : motivates
-    PATIENT ||--o{ TESTORDER : receives
-    ACTIVEINGREDIENT ||--o{ MEDICATION : relates
-    ACTIVEINGREDIENT ||--o{ MONITORINGRULE : defines
-    TESTTYPE ||--o{ MONITORINGRULE : specifies
-    TESTORDER ||--o{ LABTEST : includes
-    LABTEST ||--o| TESTRESULT : produces
-    TESTRESULT ||--o{ LABALERT : triggers
-```
+![ה־ERD המשולב בתרשים Mermaid](DBProject_216217489_326335387/שלב%20ג/diagrams/mermaid/integrated-erd.png)
+
+[קוד המקור של התרשים ב־Mermaid](DBProject_216217489_326335387/שלב%20ג/diagrams/mermaid/integrated-erd.mmd)
 
 **ממצאי איכות נתונים** (תועדו, לא תוקנו):
 
@@ -3066,7 +3052,7 @@ GROUP BY ns.nspname, tbl.relname ORDER BY tbl.relname
 | **B7** מעבדת שאילתות | שאלה בעברית → SQL → תוצאה ותוכנית EXPLAIN | ממשק Streamlit שמריץ רק SQL שנבדק מראש, עם משתמש לקריאה בלבד | [הוראות](#bonus-query-lab) · [צילום](DBProject_216217489_326335387/שלב%20ג/screenshots/query-lab/offline.jpg) |
 | **B8** טבלאות זרות (FDW) | שיטה א׳ של המרצה, כהדגמה על שני שרתים | השוואה מעשית בין שיטות האינטגרציה | [הדגמה](#bonus-fdw) |
 | **B9** CI ב־GitHub Actions | בכל push שרת של GitHub בונה, בודק ומשחזר | בדיקה אוטומטית בכל שינוי | [workflow](.github/workflows/stage-c-integration.yml) |
-| **B10** תרשימים ב־GitHub | גרסאות Mermaid שמוצגות ישירות בדוח | הדוח קריא בלי לפתוח קבצים | למעלה בדוח |
+| **B10** תרשימים ב־GitHub | תרשימי Mermaid שמוצגים ישירות בדוח כתמונה, עם קובץ המקור | הדוח קריא בלי לפתוח קבצים | למעלה בדוח |
 | **B11** סרטון האינטגרציה | שמונת השלבים של `Integrate.sql` כאנימציה של 27 שניות | רואים את האינטגרציה קורית, עם המספרים האמיתיים | [GIF](DBProject_216217489_326335387/שלב%20ג/bonus/visual/images/integration-movie.gif) · [MP4](DBProject_216217489_326335387/שלב%20ג/bonus/visual/images/integration-movie.mp4) |
 | **B12** חוקר אינטראקטיבי | דף HTML אחד שעובד בלי אינטרנט: סרטון שאפשר לעצור, מפת סכמה לחיצה ותרשימים עם ריחוף | אפשר לפתוח בהגנה ולענות על שאלות מתוך הנתונים | [explorer/index.html](DBProject_216217489_326335387/שלב%20ג/bonus/visual/explorer/index.html) |
 | **B13** מסע דרישות הניטור | תרשים Sankey של 10,458 דרישות ניטור: תרופה → בדיקה → תוצאה → התראה | מראה בתמונה אחת למה צריך את שני האגפים יחד | [תמונה](DBProject_216217489_326335387/שלב%20ג/bonus/visual/images/monitoring-sankey.png) |
@@ -3837,28 +3823,9 @@ python3 render.py
 
 ### תהליך הריצה והקשרים בין התוכניות
 
-```mermaid
-flowchart LR
-  subgraph LAB["מעבדה"]
-    M1["Main 1"] --> F1["F1 fn_monitoring_worklist<br/>REF CURSOR"]
-    M1 --> P1["P1 pr_generate_monitoring_orders"]
-    P1 -->|INSERT| TO["testorder + labtest"]
-    TR["testresult"] -->|INSERT / UPDATE| T2["T2 trg_monitoring_result_alert"]
-    T2 -->|INSERT / UPDATE| LA["labalert"]
-  end
-  subgraph PH["בית מרקחת"]
-    M2["Main 2"] --> F2["F2 fn_stock_forecast"]
-    M2 --> P2["P2 pr_pharmacy_stock_maintenance"]
-    P2 --> F2
-    P2 -->|UPDATE / INSERT / DELETE| MW["medwarehouse, reorder_request, stock_movement"]
-    PR["prescription"] -->|UPDATE status| T1["T1 trg_prescription_status_guard"]
-    T1 -->|INSERT| HI["prescription_status_history"]
-  end
-  F1 --> H["fn_monitoring_due"]
-  P1 --> H
-  T1 -->|"UPDATE: מבטל בדיקות"| TO
-  T2 -->|"UPDATE: reviewrequired"| PR
-```
+![תהליך הריצה והקשרים בין התוכניות](DBProject_216217489_326335387/שלב%20ד/diagrams/program-flow.png)
+
+[קוד המקור של התרשים ב־Mermaid](DBProject_216217489_326335387/שלב%20ד/diagrams/program-flow.mmd)
 
 החצים שחוצים בין האגפים הם בדיוק החיבורים שבנינו בשלב ג׳: `testorder.prescriptioncode` (הקשר Monitors) ו־`labalert.prescriptioncode` (חדש בשלב ד׳).
 

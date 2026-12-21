@@ -1,0 +1,20 @@
+flowchart LR
+  subgraph LAB["מעבדה"]
+    M1["Main 1"] --> F1["F1 fn_monitoring_worklist<br/>REF CURSOR"]
+    M1 --> P1["P1 pr_generate_monitoring_orders"]
+    P1 -->|INSERT| TO["testorder + labtest"]
+    TR["testresult"] -->|INSERT / UPDATE| T2["T2 trg_monitoring_result_alert"]
+    T2 -->|INSERT / UPDATE| LA["labalert"]
+  end
+  subgraph PH["בית מרקחת"]
+    M2["Main 2"] --> F2["F2 fn_stock_forecast"]
+    M2 --> P2["P2 pr_pharmacy_stock_maintenance"]
+    P2 --> F2
+    P2 -->|UPDATE / INSERT / DELETE| MW["medwarehouse, reorder_request, stock_movement"]
+    PR["prescription"] -->|UPDATE status| T1["T1 trg_prescription_status_guard"]
+    T1 -->|INSERT| HI["prescription_status_history"]
+  end
+  F1 --> H["fn_monitoring_due"]
+  P1 --> H
+  T1 -->|"UPDATE: מבטל בדיקות"| TO
+  T2 -->|"UPDATE: reviewrequired"| PR

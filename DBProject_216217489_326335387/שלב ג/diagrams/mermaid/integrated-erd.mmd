@@ -1,0 +1,14 @@
+erDiagram
+    WARD o|--o{ PATIENT : houses
+    PATIENT ||--o{ PRESCRIPTION : receives
+    DOCTOR ||--o{ PRESCRIPTION : issues
+    MEDICATION ||--o{ PRESCRIPTION : ordered
+    DISPENSING o|--o{ PRESCRIPTION : fulfills
+    PRESCRIPTION o|--o{ TESTORDER : motivates
+    PATIENT ||--o{ TESTORDER : receives
+    ACTIVEINGREDIENT ||--o{ MEDICATION : relates
+    ACTIVEINGREDIENT ||--o{ MONITORINGRULE : defines
+    TESTTYPE ||--o{ MONITORINGRULE : specifies
+    TESTORDER ||--o{ LABTEST : includes
+    LABTEST ||--o| TESTRESULT : produces
+    TESTRESULT ||--o{ LABALERT : triggers
