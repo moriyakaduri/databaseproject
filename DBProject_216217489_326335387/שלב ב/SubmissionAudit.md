@@ -4,15 +4,15 @@
 
 | דרישה | מימוש וראיות |
 |---|---|
-| תיקיית שלב ב׳ וקובצי ההגשה | Queries.sql, Constraints.sql, RollbackCommit.sql, Index.sql, backup2.dump ו־README.md בתיקייה זו |
+| תיקיית שלב ב׳ וקובצי ההגשה | Queries.sql, Constraints.sql, RollbackCommit.sql, Index.sql, backup2.dump ו[תיעוד השאילתות ב־README הראשי](../../README.md#queries) |
 | 8 SELECT, ארבע מהן בשתי דרכים | 12 המימושים Q1A–Q4B ו־Q5–Q8 ב־[Queries.sql](Queries.sql); כל מימוש מחזיר נתונים ויותר משתי עמודות |
-| מורכבות, צירופים, צבירה, תתי־שאילתות ותאריכים | הפירוט והקוד לכל שאילתה ב־[דוח](README.md); EXTRACT לשנה/חודש/יום, ספירות וסיכומים בין ישויות |
+| מורכבות, צירופים, צבירה, תתי־שאילתות ותאריכים | הפירוט והקוד לכל שאילתה ב־[דוח](../../README.md#query-files); EXTRACT לשנה/חודש/יום, ספירות וסיכומים בין ישויות |
 | שקילות ויעילות ארבעת הזוגות | EXCEPT ALL בשני הכיוונים לכל זוג ללא הבדלים; תוכניות וזמנים, דיון בעברית והסתייגות מהפרשים קטנים במדידה יחידה |
 | 3 DELETE ו־3 UPDATE | D1–D3, U1–U3; צילומי הרצה, אותן רשומות לפני/אחרי, ביטול ובדיקת התאמה מלאה ב־[07_mutations.txt](audit/07_mutations.txt) |
 | ROLLBACK ו־COMMIT בכל שלב | [RollbackCommit.sql](RollbackCommit.sql), צילומי לפני/בתוך/אחרי; restored=true ו־persisted=true ב־[08_transactions.txt](audit/08_transactions.txt) |
 | שלושה אילוצים חדשים ושגיאות מכוונות | [Constraints.sql](Constraints.sql), צילומי ALTER ושלוש שגיאות בשם האילוץ הנכון וקוד 23514 ב־[06_expected_errors.txt](audit/06_expected_errors.txt) |
 | שלושה אינדקסים ומדידה לפני/אחרי | [Index.sql](Index.sql), שש תוכניות וצילומים; חמש חזרות בכל צד ב־[10_repeated_index_plans.txt](audit/10_repeated_index_plans.txt), נימוקים ודיון גם במדידה שהאטה |
-| דוח README בעברית עם קוד וצילומים | [הדוח הראשי](README.md), [נספח כל 85 צילומי pgAdmin](screenshots/README.md), אימות SHA-256 של כל תמונה |
+| דוח README בעברית עם קוד וצילומים | [הדוח הראשי](../../README.md#query-files), [נספח כל 85 צילומי pgAdmin](screenshots/README.md), אימות SHA-256 של כל תמונה |
 | תרשימים מעודכנים | ERD ו־DSD מלאים משולבים בדוח; מקורות ERDPlus, PNG ו־SVG ב־[diagrams](diagrams/README.md); כל 53 טיפוסי העמודות הושוו לסכמה |
 | גיבוי מעודכן backup2 | [backup2.dump](backup2.dump), שחזור מקומי נפרד והשוואת כל הרשומות והמבנה ב־[13_restore_comparison.txt](audit/13_restore_comparison.txt) |
 | שמירת תיקוני שלב א׳ והאכלוס | [StageAChanges.md](StageAChanges.md); 8 טבלאות, 66,657 רשומות, לפחות 500 לטבלה ושתי טבלאות מעל 20,000, שני DATE ללא ישות Date |
@@ -24,6 +24,6 @@ Download image ב־ERDPlus נכשל גם בלחיצה ידנית. התרשימי
 
 בגלל רוחב ממשק הצילום, חלק מצילומי pgAdmin מציגים את העמודות השמאליות בלבד. הקוד המלא והפלטים הטקסטואליים כוללים את יתר העמודות. התמונות מקוריות ולא נערכו להוספת נתונים. כל 85 הצילומים נכללים בנספח; צילומי בדיקת ERDPlus מופיעים בנפרד בדוח.
 
-backup2 שוחזר ונבדק באותו מחשב בבסיס נפרד, וב־15.11.2026 שוחזר ונבדק גם במחשב אחר (המחשב של מוריה) לפי [ההוראות](PullAndRestore.md): Restore ב־pgAdmin הסתיים בהצלחה, ספירות הטבלאות תואמות ובדיקת PartnerValidation החזירה PASS. ראו [הסעיף בדוח](README.md#10-גיבוי-backup2-ושחזור) ואת הצילומים בתיקייה [screenshots/partner-restore](screenshots/partner-restore/).
+backup2 שוחזר ונבדק באותו מחשב בבסיס נפרד, וב־15.11.2026 שוחזר ונבדק גם במחשב אחר (המחשב של מוריה) לפי [ההוראות](PullAndRestore.md): Restore ב־pgAdmin הסתיים בהצלחה, ספירות הטבלאות תואמות ובדיקת PartnerValidation החזירה PASS. ראו [הסעיף בדוח](../../README.md#backup2) ואת הצילומים בתיקייה [screenshots/partner-restore](screenshots/partner-restore/).
 
 בדיקות שינוי הנתונים, השגיאות המכוונות והמדידות תועדו ביומנים הקיימים. בדיקת הסיום מריצה את 12 מימושי ה־SELECT, משווה שוב את ארבעת הזוגות, מאמתת שחזור, ספירות, תאריכים, אילוצים ואינדקסים, ובודקת את שלמות התמונות והגיבוי; היא אינה משנה את הנתונים.

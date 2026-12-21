@@ -11,7 +11,7 @@ from urllib.parse import unquote
 B=Path(__file__).resolve().parent.parent
 A=B.parent/'שלב א'
 ROOT=B.parent.parent
-required=['Queries.sql','Constraints.sql','RollbackCommit.sql','Index.sql','StageA_Migration.sql','StageAChanges.md','README.md','backup2.dump']
+required=['Queries.sql','Constraints.sql','RollbackCommit.sql','Index.sql','StageA_Migration.sql','StageAChanges.md','backup2.dump']
 for name in required: assert (B/name).is_file() and (B/name).stat().st_size,name
 q=(B/'Queries.sql').read_text(encoding='utf-8')
 keys=re.findall(r'^-- (Q\d[A-B]?|[DU]\d):',q,re.M)
@@ -30,7 +30,8 @@ for before,after in zip(old,new):
     assert after['certificationexpireson']
 
 links=0
-for doc in [ROOT/'README.md',A/'README.md',A/'DataDictionary.md',B/'README.md',B/'StageAChanges.md']:
+report = ROOT/'README.md'
+for doc in [report,A/'DataDictionary.md',B/'StageAChanges.md']:
     # Markdown references in SQL/code are absent from these generated blocks.
     for target in re.findall(r'\]\(([^)]+)\)',doc.read_text(encoding='utf-8-sig')):
         if re.match(r'https?://|#',target): continue
@@ -45,7 +46,8 @@ manifest=json.loads((B/'audit/screenshot_manifest.json').read_text(encoding='utf
 assert len(manifest)==85
 for item in manifest:
     assert hashlib.sha256((B/'screenshots'/item['file']).read_bytes()).hexdigest()==item['sha256']
-doc=(B/'README.md').read_text(encoding='utf-8')
+doc = report.read_text(encoding='utf-8').split('<a name="updated-schema"></a>', 1)[1]
+doc = doc.split('<a name="data-dictionary"></a>', 1)[0]
 assert '**[צילום ' not in doc
 original_erd=json.loads((A/'ERD/ERD.erdplus').read_text(encoding='utf-8-sig'))
 revised_erd=json.loads((B/'diagrams/ERD-revised.erdplus').read_text(encoding='utf-8'))

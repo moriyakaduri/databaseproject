@@ -7,7 +7,7 @@ from urllib.parse import unquote
 stage = Path(__file__).resolve().parent.parent
 root = stage.parent.parent
 required = [
-    'README.md', 'DataDictionary.md', 'RestoreOnPartnerComputer.md',
+    'DataDictionary.md', 'RestoreOnPartnerComputer.md',
     'createTables.sql', 'dropTables.sql', 'insertTables.sql', 'selectAll.sql',
     'ERD/ERD.erdplus', 'ERD/approved-erd.jpeg', 'DSD/DSD.erdplus', 'DSD/approved-dsd.png',
     'SQLInsert/baseSeed.sql', 'SQLInsert/extendCatalog.sql',
@@ -22,8 +22,11 @@ required = [
 for name in required:
     assert (stage / name).is_file() and (stage / name).stat().st_size, name
 
+report = root / 'README.md'
+assert '<a name="lab-schema"></a>' in report.read_text(encoding='utf-8-sig')
+
 checked = 0
-for doc in [root / 'README.md', *stage.rglob('*.md')]:
+for doc in [report, *stage.rglob('*.md')]:
     for target in re.findall(r'\]\(([^)]+)\)', doc.read_text(encoding='utf-8-sig')):
         if re.match(r'https?://|#', target):
             continue

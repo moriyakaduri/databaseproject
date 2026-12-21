@@ -44,12 +44,15 @@ verify_restored_copy()
 backup_hash = hashlib.sha256((B/'backup2.dump').read_bytes()).hexdigest()
 assert backup_hash == '6fcacd9ef01f0bad38d48ff35348453af207af81723bd78855ac054150ff6a98'
 manifest = json.loads((B/'audit/screenshot_manifest.json').read_text(encoding='utf-8'))
-gallery = (B/'screenshots/README.md').read_text(encoding='utf-8')
+report = (B.parents[1] / 'README.md').read_text(encoding='utf-8')
+stage_path = B.name.replace(' ', '%20')
+gallery = report.split('<a name="query-photo-gallery"></a>', 1)[1]
+gallery = gallery.split('<a name="integration-photos"></a>', 1)[0]
 for item in manifest:
     assert hashlib.sha256((B/'screenshots'/item['file']).read_bytes()).hexdigest() == item['sha256']
-    assert f']({item["file"]})' in gallery
+    assert f'/{stage_path}/screenshots/{item["file"]})' in gallery
 for filename in ['updated-erd.png','updated-dsd.png']:
-    assert f'diagrams/{filename}' in (B/'README.md').read_text(encoding='utf-8')
+    assert f'/{stage_path}/diagrams/{filename}' in report
 
 files = [B/name for name in ['Queries.sql','Constraints.sql','RollbackCommit.sql','Index.sql','StageA_Migration.sql','PartnerValidation.sql','backup2.dump']]
 files += [A/'createTables.sql',A/'SQLInsert/baseSeed.sql',A/'DataImportFiles/technicians.csv',A/'DataImportFiles/import.sql']

@@ -21,7 +21,7 @@ cd databaseproject
 git fetch origin --tags
 ```
 
-הדוח נמצא ב־`DBProject_216217489_326335387/שלב ב/README.md`, ונספח כל הצילומים ב־`screenshots/README.md`. משיכת Git מורידה את הקבצים; טעינת הגיבוי לבסיס הנתונים היא הפעולה הבאה.
+התיעוד זמין ב[שאילתות ובדיקות בפרויקט](../../README.md#queries), כולל [גלריית הצילומים](../../README.md#query-photo-gallery). משיכת Git מורידה את הקבצים; טעינת הגיבוי לבסיס הנתונים היא הפעולה הבאה.
 
 ## שחזור backup2 ב־pgAdmin
 
