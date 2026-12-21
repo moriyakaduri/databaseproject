@@ -4,7 +4,7 @@
 
 מערכת בסיסי נתונים למעבדת בית חולים, לניהול הזמנות בדיקה, תוצאות והתראות. הבסיס המשולב מחבר בין המעבדה לבית המרקחת ומאפשר לעקוב אחר בדיקות ניטור הנדרשות למרשמים פעילים ולנהל מלאי תרופות.
 
-**ניווט מהיר** · [סקירת המערכת](#overview) · [סכמה ותרשימים](#schema) · [שאילתות](#queries) · [אינטגרציה](#integration) · [מבטים](#reports-and-views) · [תוכניות PL/pgSQL](#programs) · [תוכן העניינים המלא](#contents)
+**ניווט מהיר** · [שלב א׳](#stage-a) · [שלב ב׳](#stage-b) · [שלב ג׳](#stage-c) · [שלב ד׳](#stage-d) · [סיכום ההגשה](#submission) · [תוכן העניינים](#contents)
 
 **מיני פרויקט בבסיסי נתונים · Hospital Laboratory Information System**
 
@@ -25,58 +25,118 @@
 
 ## תוכן עניינים
 
-- [סקירת המערכת](#overview)
-  - [אפיון ארבעת המסכים](#application-screens)
-- [סכמה, תרשימים ומילון נתונים](#schema)
-  - [תכנון בסיס הנתונים של המעבדה](#lab-schema)
-  - [מילון נתונים](#data-dictionary)
-  - [נרמול ותלויות פונקציונליות](#normalization)
-- [הקמה ואכלוס](#setup)
-  - [יצירת בסיס הנתונים](#create-database)
-  - [אכלוס בשלוש שיטות](#seed-data)
-- [שאילתות, טרנזקציות, אילוצים ואינדקסים](#queries)
-  - [שאילתות SELECT בשתי צורות (Q1–Q4)](#select-alternatives)
-  - [שאילתות SELECT נוספות (Q5–Q8)](#select-additional)
-  - [שאילתות DELETE](#delete-queries)
-  - [שאילתות UPDATE](#update-queries)
-  - [טרנזקציות, Rollback ו־Commit](#transactions)
-  - [אילוצים](#constraints)
-  - [אינדקסים ומדידות ביצועים](#indexes)
-- [אינטגרציה בין המעבדה לבית המרקחת](#integration)
-  - [הינדוס לאחור ותרשימי שני האגפים](#reverse-engineering)
-  - [החלטות האינטגרציה](#integration-design)
-  - [מימוש האינטגרציה ב־Integrate.sql](#integration-sql)
-  - [אכלוס הבסיס המשולב](#integrated-data)
-- [מבטים ושאילתות על הבסיס המשולב](#reports-and-views)
-  - [מבטים למעבדה, לבית המרקחת ולניטור](#views)
-  - [שאילתות על המבטים](#view-queries)
-  - [שאילתות המעבדה על הבסיס המשולב](#queries-on-integrated-db)
-- [פונקציות, פרוצדורות, טריגרים ותוכניות PL/pgSQL](#programs)
-  - [תוכניות לניטור ולניהול מלאי](#program-overview)
-  - [תהליך הריצה והקשרים בין התוכניות](#program-flow)
-  - [קובצי PL/pgSQL](#program-files)
-  - [בדיקות אוטומטיות לתוכניות](#program-tests)
-- [הוראות הרצה](#run)
-  - [הקמה והרצה של בסיס המעבדה](#run-lab)
-  - [סדר הרצת השאילתות והאילוצים](#run-queries)
-  - [הרצת האינטגרציה ב־Docker](#run-integration)
-  - [הפעלת סביבת התוכניות](#backup4)
-- [בדיקות תקינות, גיבוי ושחזור](#restore)
-  - [גיבוי ושחזור בסיס המעבדה המקורי](#backup1)
-  - [גיבוי ושחזור בסיס המעבדה המעודכן](#backup2)
-  - [גיבוי ואימות הבסיס המשולב](#backup3)
-  - [אימות הבסיס המשולב במחשב של מוריה](#integration-partner-restore)
-  - [גיבוי ושחזור סביבת התוכניות](#backup4)
-- [צילומי הרצה ותוצאות](#evidence)
-  - [גלריית צילומי השאילתות ובדיקות PostgreSQL](#query-photo-gallery)
-  - [צילומי המבטים והשאילתות על הבסיס המשולב](#integration-photos)
-- [הרחבות והדגמות](#extensions)
-  - [הפקת החוקר, התרשימים והסרטון](#bonus-visual)
-  - [מימוש והפקת גלקסיית האינטגרציה](#bonus-galaxy)
-- [הגשה והכנה להגנה](#delivery)
+- **[שלב א׳ — תכנון, הקמה ואכלוס בסיס המעבדה](#stage-a)**
+  - [סקירת המערכת](#overview)
+    - [מבוא](#scope)
+    - [אפיון ארבעת המסכים](#application-screens)
+  - [סכמה, תרשימים ומילון נתונים](#schema)
+    - [תכנון בסיס הנתונים של המעבדה](#lab-schema)
+    - [נרמול ותלויות פונקציונליות](#normalization)
+    - [מילון נתונים](#data-dictionary)
+    - [שדות ומפתחות בטבלאות המעבדה](#lab-fields)
+  - [הקמה ואכלוס](#setup)
+    - [יצירת בסיס הנתונים](#create-database)
+    - [אכלוס בשלוש שיטות](#seed-data)
+  - [הוראות הרצה](#run)
+    - [הקמה והרצה של בסיס המעבדה](#run-lab)
+    - [סביבת Docker לשחזור המעבדה](#run-lab-docker)
+  - [בדיקות תקינות, גיבוי ושחזור](#restore)
+    - [בדיקות תקינות](#lab-validation)
+    - [גיבוי ושחזור בסיס המעבדה המקורי](#backup1)
+  - [צילומי הרצה ותוצאות](#evidence)
+    - [צילומי האכלוס והבדיקות](#lab-evidence)
+    - [שחזור במחשב השני — צילומים](#backup1-screenshots)
+    - [מפתח צילומי ההקמה והאכלוס](#lab-photo-index)
+  - [הגשה והכנה להגנה](#delivery)
+    - [מצב דרישות ההגשה](#lab-delivery)
+- **[שלב ב׳ — שאילתות, טרנזקציות, אילוצים ואינדקסים](#stage-b)**
+  - [עדכון הסכמה והתרשימים](#schema-b)
+    - [תרשימי המעבדה המעודכנים](#updated-schema)
+    - [תוקף הסמכת טכנאים ועדכון הסכמה](#lab-migration)
+    - [מקורות התרשימים ואימותם](#lab-diagram-sources)
+  - [שאילתות, טרנזקציות, אילוצים ואינדקסים](#queries)
+    - [שאילתות וקובצי SQL](#query-files)
+    - [שאילתות SELECT בשתי צורות (Q1–Q4)](#select-alternatives)
+    - [שאילתות SELECT נוספות (Q5–Q8)](#select-additional)
+    - [שאילתות DELETE](#delete-queries)
+    - [שאילתות UPDATE](#update-queries)
+    - [טרנזקציות, Rollback ו־Commit](#transactions)
+    - [אילוצים](#constraints)
+    - [אינדקסים ומדידות ביצועים](#indexes)
+  - [הוראות הרצה](#run-b)
+    - [סדר הרצת השאילתות והאילוצים](#run-queries)
+  - [גיבוי ושחזור](#restore-b)
+    - [גיבוי ושחזור בסיס המעבדה המעודכן](#backup2)
+  - [צילומי הרצה ותוצאות](#evidence-b)
+    - [גלריית צילומי השאילתות ובדיקות PostgreSQL](#query-photo-gallery)
+- **[שלב ג׳ — אינטגרציה עם בית המרקחת ומבטים](#stage-c)**
+  - [אינטגרציה בין המעבדה לבית המרקחת](#integration)
+    - [מה השתנה בחיבור בין המעבדה לבית המרקחת](#integration-overview)
+    - [קובצי האינטגרציה](#integration-files)
+    - [בסיסי הנתונים של שני האגפים](#source-databases)
+    - [הינדוס לאחור ותרשימי שני האגפים](#reverse-engineering)
+    - [החלטות האינטגרציה](#integration-design)
+    - [מימוש האינטגרציה ב־Integrate.sql](#integration-sql)
+    - [אכלוס הבסיס המשולב](#integrated-data)
+  - [מבטים ושאילתות על הבסיס המשולב](#reports-and-views)
+    - [מבטים למעבדה, לבית המרקחת ולניטור](#views)
+    - [שאילתות על המבטים](#view-queries)
+    - [שאילתות המעבדה על הבסיס המשולב](#queries-on-integrated-db)
+  - [הוראות הרצה](#run-c)
+    - [הרצת האינטגרציה ב־Docker](#run-integration)
+  - [גיבוי, שחזור ואימות](#restore-c)
+    - [גיבוי ואימות הבסיס המשולב](#backup3)
+    - [אימות הבסיס המשולב במחשב של מוריה](#integration-partner-restore)
+  - [צילומי הרצה ותוצאות](#evidence-c)
+    - [צילומי המבטים והשאילתות על הבסיס המשולב](#integration-photos)
+  - [הרחבות והדגמות](#extensions)
+    - [הרחבות והדגמות על הבסיס המשולב](#bonus-overview)
+    - [הדגמת טבלאות זרות](#bonus-fdw)
+    - [מימוש והפקת גלקסיית האינטגרציה](#bonus-galaxy)
+    - [תרחיש ניטור בין האגפים](#bonus-monitoring)
+    - [מדידות ביצוע של המבט הממומש](#bonus-mview)
+    - [הפעלת מעבדת השאילתות](#bonus-query-lab)
+    - [מקורות נתוני הייחוס](#bonus-real-data)
+    - [שחזור סביבת האינטגרציה](#bonus-reproducibility)
+    - [תפקידי משתמש והרשאות למבטים](#bonus-security)
+    - [הפקת החוקר, התרשימים והסרטון](#bonus-visual)
+  - [הגשה והכנה להגנה](#delivery-c)
+    - [העברת גיבוי המעבדה לצוות המקבל](#receiving-team)
+    - [דרישות ההגשה לאינטגרציה](#integration-delivery)
+    - [שאלות להגנה על האינטגרציה](#integration-defense)
+- **[שלב ד׳ — תוכניות PL/pgSQL](#stage-d)**
+  - [פונקציות, פרוצדורות, טריגרים ותוכניות PL/pgSQL](#programs)
+    - [תוכניות לניטור ולניהול מלאי](#program-overview)
+    - [קובצי PL/pgSQL](#program-files)
+    - [תהליך הריצה והקשרים בין התוכניות](#program-flow)
+    - [שינויי הסכמה לתוכניות](#program-schema)
+    - [חישוב מועדי ניטור ב־fn_monitoring_due](#monitoring-due)
+    - [פונקציית רשימת עבודת ניטור](#monitoring-worklist)
+    - [פונקציית תחזית מלאי](#stock-forecast)
+    - [פרוצדורת יצירת הזמנות ניטור](#monitoring-orders)
+    - [פרוצדורת תחזוקת מלאי](#stock-maintenance)
+    - [טריגר לשמירה על מעברי סטטוס של מרשמים](#status-trigger)
+    - [טריגר ליצירת התראה מתוצאת ניטור](#result-trigger)
+    - [תוכנית ראשית לניטור המעבדה](#monitoring-run)
+    - [תוכנית ראשית למלאי בית המרקחת](#stock-run)
+    - [אלמנטים של PL/pgSQL בתוכניות](#programming-elements)
+  - [הרצה, גיבוי ובדיקות](#restore-d)
+    - [הרצה, גיבוי ושחזור של סביבת התוכניות](#backup4)
+    - [בדיקות חריגות](#exceptions)
+    - [בדיקות אוטומטיות לתוכניות](#program-tests)
+  - [הגשה והכנה להגנה](#delivery-d)
+    - [דרישות ההגשה לתוכניות](#program-delivery)
+    - [שאלות להגנה על תוכניות PL/pgSQL](#program-defense)
+- **[סיכום ההגשה](#submission)**
   - [סטטוס ההגשה](#submission-status)
-  - [שאלות להגנה על האינטגרציה](#integration-defense)
-  - [שאלות להגנה על תוכניות PL/pgSQL](#program-defense)
+
+<a name="stage-a"></a>
+
+# שלב א׳ — תכנון, הקמה ואכלוס בסיס המעבדה
+
+**מה עשינו:** תכננו את בסיס הנתונים של המעבדה: שמונה טבלאות, ERD ו־DSD, נרמול ל־3NF ומילון נתונים. יצרנו את הטבלאות ואכלסנו 66,657 רשומות בשלוש שיטות: SQL, Python ו־CSV. גיבינו ושחזרנו בשורת הפקודה וב־pgAdmin, ושחזרנו גם במחשב השני. תג ההגשה: `stage-a-2026-11-08`.
+
+[↑ לתוכן העניינים](#contents)
 
 <a name="overview"></a>
 
@@ -174,96 +234,6 @@
 **3NF:** לפי התלויות העסקיות של המודל אין תלות לא־טריוויאלית בין שדות שאינם מפתח באותה טבלה. פרטי מטופל ורופא נשמרים רק בישויות שלהם; קטלוג בדיקה נפרד ממופע בדיקה; פרטי עובד נפרדים מתהליך הביצוע. כך שינוי טלפון של רופא אינו דורש עדכון בכל הזמנה, ושינוי שם בדיקה אינו מחייב שינוי בכל תוצאה.
 
 Unit בתוצאה היא היחידה שבה התוצאה דווחה בפועל, בעוד DefaultUnit היא ברירת מחדל בקטלוג. אין הנחה שיחידת כל תוצאה חייבת תמיד להשתוות לברירת המחדל, ולכן אין להסיק תלות TestTypeID → Unit בטבלת התוצאות. באופן דומה שם בדיקה אינו מוגדר ייחודי ואין להניח שהוא קובע קטגוריה; IsAbnormal אינו מחושב מ־NumericValue בלבד משום שהקשר הבדיקה קובע את המשמעות. בהנחות אלה הסכמה מקיימת 3NF. הוספת כללים עסקיים חדשים עשויה לדרוש בחינה מחודשת, ולא בוצעה במסגרת המבנה המאושר.
-
-<a name="updated-schema"></a>
-
-### תרשימי המעבדה המעודכנים
-
-בעקבות דרישת המרצה לשני מאפיינים משמעותיים מסוג DATE, הוספנו לטבלה LABTECHNICIAN את העמודה **CertificationExpiresOn** — תאריך תוקף ההסמכה של עובד המעבדה. השדה השני מסוג DATE הוא PATIENT.DateOfBirth. השינוי בוצע בפקודת ALTER TABLE:
-
-```sql
-BEGIN;
-ALTER TABLE labtechnician ADD COLUMN certificationexpireson DATE;
-UPDATE labtechnician
-SET certificationexpireson = DATE '2026-01-01' + (365 + technicianid % 730);
-ALTER TABLE labtechnician ALTER COLUMN certificationexpireson SET NOT NULL;
-COMMIT;
-```
-
-העמודה החדשה משמשת בשאילתה Q6 ובעדכון U3. גם קובצי האכלוס של שלב א׳ עודכנו כך שיכניסו אותה; הפירוט נמצא ב־[StageAChanges.md](#lab-migration). השינוי שומר על 3NF, כי תאריך התוקף תלוי רק במפתח הטכנאי.
-
-תרשימי ה־ERD וה־DSD עודכנו בהתאם (השדות מסוג DATE מסומנים בירוק). התמונות הופקו מקובצי המקור של ERDPlus שבתיקייה [diagrams](DBProject_216217489_326335387/שלב%20ב/diagrams/): [ERD-revised.erdplus](DBProject_216217489_326335387/שלב%20ב/diagrams/ERD-revised.erdplus) ו־[DSD-stage-b-verified.erdplus](DBProject_216217489_326335387/שלב%20ב/diagrams/DSD-stage-b-verified.erdplus).
-
-#### ERD מעודכן
-
-![ERD מעודכן](DBProject_216217489_326335387/שלב%20ב/diagrams/updated-erd.png)
-
-#### DSD מעודכן
-
-![DSD מעודכן](DBProject_216217489_326335387/שלב%20ב/diagrams/updated-dsd.png)
-
-<a name="lab-migration"></a>
-
-### תוקף הסמכת טכנאים ועדכון הסכמה
-
-אין טבלת DAT/Date בסכמה. נשמרו שמונה הטבלאות וכל המפתחות והקשרים. `patient.dateofbirth` נשאר DATE. נוספה עמודה שנייה משמעותית מסוג DATE:
-
-```sql
--- בתוך CREATE TABLE LABTECHNICIAN, אחרי CertificationNumber:
-CertificationExpiresOn DATE NOT NULL,
-```
-
-בבסיס קיים משתמשים פעם אחת ב-[StageA_Migration.sql](DBProject_216217489_326335387/שלב%20ב/StageA_Migration.sql), אחרי גיבוי. הקובץ נבדק על עותק של הבסיס המקורי. בבסיס ריק משתמשים ב-createTables.sql המעודכן; אין להריץ את המיגרציה לאחריו, כי העמודה כבר קיימת. אין ערך DEFAULT קבוע לתוקף רישיון; האכלוס מספק תאריכים מפורשים.
-
-#### התאמת האכלוס
-
-1. `SQLInsert/baseSeed.sql`: נוספה CertificationExpiresOn לרשימת עמודות הכנסת הטכנאים, ונוסף הביטוי `DATE '2026-01-01' + (365 + i % 730)` ל-SELECT.
-2. `DataImportFiles/technicians.csv`: נוספה עמודת certificationexpireson עם אותו חישוב לפי מזהה הטכנאי; 420 הרשומות והערכים הישנים נשמרו.
-3. `DataImportFiles/import.sql`: נוספה certificationexpireson לרשימת עמודות COPY.
-4. `Programing/generate_data.py` ו-generated.sql אינם מכניסים טכנאים, ולכן אין צורך לשנותם. ספירות הפלט נשמרו.
-
-לא שונו TIMESTAMP ל-DATE, כדי לא לאבד שעות הזמנה, התחלה, סיום ותוצאות. TEXT ו-BOOLEAN הם טיפוסי PostgreSQL מתאימים להערות ארוכות ולדגלים; מספרי טלפון ומספרי זיהוי נשארים VARCHAR לשמירת אפסים מובילים. הערך המספרי של התוצאה נשאר NUMERIC(12,3).
-
-#### ERD / DSD
-
-בישות LabTechnician יש להוסיף מאפיין רגיל CertificationExpiresOn. בטבלת LABTECHNICIAN בתרשים DSD יש להוסיף עמודה באותו שם, טיפוס DATE, חובה, ללא PK/FK/UNIQUE. אין שינוי בקשרים או בריבוי. בקובצי DSD המקוריים יש טיפוסי INT כמצייני מקום גם לשדות אחרים; לפני ייצוא התרשים המעודכן יש להתאים את הטיפוסים ל-createTables.sql, לרבות DATE לתאריך לידה, VARCHAR למחרוזות ו-NUMERIC לערך תוצאה.
-
-קובצי התרשימים והתמונות המקוריים נשמרו. עדיין נדרש עדכון וייצוא ב-ERDPlus, ובדיקה חזותית של approved-erd.jpeg ושל approved-dsd.png. אין לייחס לתמונות הישנות אישור לתוספת החדשה.
-
-#### בדיקה שנערכה
-
-הקמה מאפס ב-PostgreSQL 16.15: patient=3,000; doctor=500; testtype=500; labtechnician=500; testorder=5,000; labtest=30,000; testresult=24,000; labalert=3,157. סך הכול 66,657. נבדקו מפתחות, NULL, אילוצים, מועדים וקשרים. המיגרציה נבדקה על עותק נפרד ונמצאה משמרת כל ערך קודם. בסיס הנתונים המקורי לא שונה.
-
-ניתוח 3NF וההנחות העסקיות מפורטים ב-[דוח שלב ב׳](#query-files). הגיבויים והראיות הישנים נשמרו כגרסה היסטורית; backup2 הוא גיבוי מעודכן של בסיס הבדיקה החדש.
-
-<a name="lab-diagram-sources"></a>
-
-### מקורות התרשימים ואימותם
-
-#### התרשימים המלאים המעודכנים
-
-קובצי המקור יובאו ונבדקו ב-ERDPlus. לאחר שגם המשתמשת דיווחה שהורדה ידנית באמצעות Download image נכשלת, נוצרו התמונות הבאות מקובצי המקור המאומתים באמצעות מחולל מקומי. **אלה תמונות מלאות של המודל המעודכן, ולא צילומי מסך או הורדות PNG מקוריות מהאתר.** פריסת הרכיבים הורחבה לשיפור הקריאות; הישויות, השדות, המפתחות והקשרים נשמרו. התמונות הישנות של שלב א׳ נשמרו ללא שינוי ואינן מייצגות את העמודה החדשה.
-
-##### ERD מעודכן
-
-התרשים כולל שמונה ישויות, 46 מאפיינים ושבעה קשרים. שני מאפייני DATE משמעותיים מודגשים בירוק. קו תוקף ההסמכה מחובר ישירות לטכנאי, ומיקומו שונה בתצוגה המקומית כדי שלא יחצה את מאפיין המפתח. ריבוי הקשרים נשמר מהמקור שנבדק באתר.
-
-![ERD מלא מעודכן](DBProject_216217489_326335387/שלב%20ב/diagrams/updated-erd.png)
-
-[PNG ברזולוציה מלאה](DBProject_216217489_326335387/שלב%20ב/diagrams/updated-erd.png) · [JPEG](DBProject_216217489_326335387/שלב%20ב/diagrams/updated-erd.jpeg) · [SVG וקטורי](DBProject_216217489_326335387/שלב%20ב/diagrams/updated-erd.svg) · [מקור ERDPlus](DBProject_216217489_326335387/שלב%20ב/diagrams/ERD-revised.erdplus)
-
-##### DSD מעודכן
-
-התרשים מציג את כל שמונה הטבלאות, 53 העמודות ושבעת המפתחות הזרים, לרבות טיפוסים, אורכי מחרוזות, אפשרות NULL, מפתחות ראשיים וייחודיות. TechnicianID בבדיקה הוא אופציונלי, ולכן מסומן 0..1 בצד הטכנאי; LabTestID בתוצאה ייחודי, ולכן נשמר הקשר 1 מול 0..1 בין בדיקה לתוצאה. UQ נבדק מול createTables.sql. התמונות נבדקו חזותית לאחר יצירתן.
-
-![DSD מלא מעודכן](DBProject_216217489_326335387/שלב%20ב/diagrams/updated-dsd.png)
-
-[PNG ברזולוציה מלאה](DBProject_216217489_326335387/שלב%20ב/diagrams/updated-dsd.png) · [SVG וקטורי](DBProject_216217489_326335387/שלב%20ב/diagrams/updated-dsd.svg) · [מקור ERDPlus סופי](DBProject_216217489_326335387/שלב%20ב/diagrams/DSD-stage-b-verified.erdplus)
-
-יצירה חוזרת: `python audit/render_verified_diagrams.py`. רישום תכולה, ספירות ו-SHA-256 נמצא ב-[local_diagram_rendering.json](DBProject_216217489_326335387/שלב%20ב/audit/local_diagram_rendering.json). אין צורך להמשיך לנסות את כפתור ההורדה לצורך צפייה בתמונות האלה. אם תידרש דווקא הורדה מקורית מהאתר, התקלה בכפתור נותרה פתוחה ויש לבדוק אותה בדפדפן אחר או מול האתר.
-
-
-פקודת Download image נכשלה דרך כלי השליטה וגם בלחיצה ידנית של המשתמשת. לכן נוצרו תמונות מלאות מקומית מקובצי המקור שאומתו באתר; הן מוצגות בסעיף התרשימים המלאים להלן, עם ציון אופן הפקתן. הצילומים הבאים נשמרו כראיות לבדיקה באתר בלבד.
 
 <a name="data-dictionary"></a>
 
@@ -456,6 +426,319 @@ CertificationExpiresOn DATE NOT NULL,
 בכל טבלה לפחות 500 רשומות. שתי הטבלאות LABTEST ו־TESTRESULT עוברות כל אחת את רף 20,000 הרשומות. נשמרו צילומי מסך של יומני ההרצה האמיתיים לצד קובצי המקור והפלט. אלה צילומי תצוגת היומנים השמורים ב־VS Code, ולא צילום מסוף בזמן ההרצה המקורית.
 
 [לתוכן העניינים](#contents)
+
+<a name="run"></a>
+
+## הוראות הרצה
+
+<a name="run-lab"></a>
+
+### הקמה והרצה של בסיס המעבדה
+
+הקבצים מתאימים ל־PostgreSQL 16. אפשר להשתמש ב־psql מותקן או ב־psql שבתוך מכולת PostgreSQL. יש לעבוד על בסיס חדש וריק, ולא להריץ אכלוס מחדש בבסיס הראשי. הסקריפטים מכניסים מזהים קבועים בכוונה, והרצה כפולה נכשלת במקום לדרוס רשומות.
+
+#### הקמה באמצעות psql
+
+מתוך תיקיית `שלב א`, כאשר פרטי החיבור מוגדרים במחשב המקומי:
+
+```powershell
+createdb -U YOUR_LOCAL_USER stage_a_submission
+psql -U YOUR_LOCAL_USER -d stage_a_submission -v ON_ERROR_STOP=1 -f createTables.sql
+psql -U YOUR_LOCAL_USER -d stage_a_submission -v ON_ERROR_STOP=1 -f insertTables.sql
+psql -U YOUR_LOCAL_USER -d stage_a_submission -v ON_ERROR_STOP=1 -f selectAll.sql
+```
+
+`insertTables.sql` הוא סקריפט psql, ומשתמש ב־`\ir`, ב־`\cd` וב־`\copy`. אין להדביק אותו בשלמותו לעורך השאילתות של pgAdmin, שאינו מפרש פקודות psql. קובצי createTables.sql, extendCatalog.sql, baseSeed.sql ו־generated.sql הם SQL רגיל. לצורך ייבוא CSV ב־pgAdmin ניתן לבחור Import/Export על LABTECHNICIAN, לציין CSV עם Header ולהתאים את חמש העמודות לפי סדרן; התהליך המתועד בפרויקט נעשה בפועל דרך psql.
+
+#### יצירה חוזרת של פלט Python
+
+```powershell
+python Programing/generate_data.py
+```
+
+יש לשמור את `orders.csv` לצד התוכנית. הפקודה יוצרת מחדש את generated.sql בלבד; היא אינה מתחברת לבסיס הנתונים ואינה מכניסה נתונים עד שהפלט מורץ בנפרד. בסביבה שבה אין Python ב־Windows אפשר להשתמש ב־Python שכבר קיים במכולת pgAdmin, כפי שנעשה במהלך הפרויקט.
+
+#### הרצה ב־Docker הקיים
+
+יש להעתיק את תיקיית `שלב א` אל מכולת PostgreSQL, למשל ל־`/tmp/stage_a_submission`, ואז להריץ את psql משם. בתוך המכולה אפשר להשתמש ב־POSTGRES_USER המוגדר בסביבה, בלי להציג סיסמאות:
+
+```sh
+createdb -U "$POSTGRES_USER" stage_a_submission
+cd /tmp/stage_a_submission
+psql -U "$POSTGRES_USER" -d stage_a_submission -v ON_ERROR_STOP=1 -f createTables.sql
+psql -U "$POSTGRES_USER" -d stage_a_submission -v ON_ERROR_STOP=1 -f insertTables.sql
+```
+
+לשחזור גיבוי Custom משתמשים ב־pg_restore, ולא בפתיחת קובץ הגיבוי בעורך SQL. אין צורך להריץ createTables.sql לפני שחזור גיבוי מלא, משום שהגיבוי כולל גם סכמה וגם נתונים.
+
+<a name="run-lab-docker"></a>
+
+### סביבת Docker לשחזור המעבדה
+
+קובץ docker-compose.yml המצורף מפנה לשירות PostgreSQL 16 נפרד ומרכיב את תיקיית ההגשה לקריאה בלבד ב־/submission. ברירות המחדל הן פורטים מקומיים 55432 ו־18080, כדי לא להתנגש בסביבה המקורית. יש להעתיק את .env.example לקובץ .env ולבחור סיסמאות מקומיות; הקובץ המלא אינו מיועד ל־Git. סביבת הייצור הלימודית הקיימת לא הוחלפה ולא אופסה.
+
+הפקודות מתוך תיקיית שלב א לאחר הגדרת .env הן:
+
+```powershell
+docker compose -p stage_a_review up -d
+docker compose -p stage_a_review exec -w /submission db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -v ON_ERROR_STOP=1 -f createTables.sql'
+docker compose -p stage_a_review exec -w /submission db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -v ON_ERROR_STOP=1 -f insertTables.sql'
+```
+
+אין להריץ את שלבי ההקמה פעמיים באותו בסיס. תהליך האכלוס המלא נבדק כבר בבסיס זמני באמצעות אותה גרסת PostgreSQL; תצורת Compose החדשה מיועדת להרצה עצמאית ואינה מפעילה SQL ישן אוטומטית.
+
+<a name="restore"></a>
+
+## בדיקות תקינות, גיבוי ושחזור
+
+<a name="lab-validation"></a>
+
+### בדיקות תקינות
+
+הסקריפט [validate.sql](DBProject_216217489_326335387/שלב%20א/audit/validate.sql) סורק את כל הטבלאות, בודק את ספי הכמויות, PK ו־UNIQUE, את כל מפתחות הזרים, את שדות NOT NULL ואת אילוצי CHECK. בדיקות חריגה מחזירות שגיאה בסריקות המבניות; שאילתות בדיקת הסטטוסים והתאריכים מדווחות את מספר ההפרות.
+
+| בדיקה | תוצאה שנצפתה |
+|---|---|
+| מספר טבלאות | 8 |
+| מינימום 500 בכל טבלה | עבר |
+| לפחות שתי טבלאות עם 20,000 | עבר |
+| כפילויות במפתחות ראשיים/ייחודיים | 0 |
+| מפתחות זרים שבורים | 0 |
+| הפרות NOT NULL ו־CHECK | 0 |
+| בדיקה שתוכננה לפני ההזמנה | 0 |
+| תחילת ביצוע לפני תכנון / סיום לפני התחלה | 0 |
+| תוצאה לבדיקה שלא הושלמה או לפני סיומה | 0 |
+| בדיקה שהושלמה ללא תוצאה | 0 |
+| התראה לפני התוצאה או על תוצאה שאינה חריגה | 0 |
+| אישור התראה לפני יצירתה / אי־התאמת מצב למועד | 0 |
+| אי־התאמה בין סטטוס בדיקה למועדיה | 0 |
+| JOIN של תוצאות, בדיקות, הזמנות, מטופלים, רופאים, סוגים ועובדים | 24,000 תוצאות |
+
+התוצאות המלאות נשמרו ב־[final_validation.txt](DBProject_216217489_326335387/שלב%20א/audit/final_validation.txt). אותה חבילת בדיקות הורצה לאחר שחזור מהסקריפטים ולאחר שחזור גיבויים. התאריכים והסטטוסים נבדקו כנתונים; לא נוספו אילוצים חדשים לסכמה המאושרת.
+
+נשמרו טביעות MD5 של כל תוכן הרשומות המקוריות, ממוינות לפי המפתח הראשי, לפני האכלוס ואחריו. [לפני](DBProject_216217489_326335387/שלב%20א/audit/original_fingerprints_before.txt) ו־[אחרי](DBProject_216217489_326335387/שלב%20א/audit/original_fingerprints_after.txt) זהים. בדיקה זו תומכת בכך שכל 27,777 הרשומות המקוריות נשמרו ללא שינוי; היא אינה מבוססת על ספירת רשומות בלבד.
+
+<a name="backup1"></a>
+
+### גיבוי ושחזור בסיס המעבדה המקורי
+
+#### גיבוי התחלתי
+
+לפני התוספות נוצר [backup_initial_2026-11-08.dump](DBProject_216217489_326335387/שלב%20א/Backup/backup_initial_2026-11-08.dump) בפורמט Custom של pg_dump. הגיבוי שוחזר לבסיס הניסוי לפני בדיקת האכלוס.
+
+#### גיבוי סופי בשורת הפקודה
+
+נוצר [backup_cli_2026-11-08.dump](DBProject_216217489_326335387/שלב%20א/Backup/backup_cli_2026-11-08.dump) באמצעות pg_dump במכולת PostgreSQL, בפורמט Custom וללא בעלות והרשאות. הוא שוחזר אל `stage_a_restore_cli_20261108` באמצעות pg_restore עם עצירה בשגיאה. [יומן אימות השחזור](DBProject_216217489_326335387/שלב%20א/audit/restore_cli.txt) מוכיח את הכמויות ובדיקות התקינות. [טביעת SHA-256](DBProject_216217489_326335387/שלב%20א/audit/backup_cli_sha256.txt).
+
+#### גיבוי סופי בממשק pgAdmin
+
+נבחרה הפעולה Backup על בסיס הנתונים הקיים דרך תפריט pgAdmin, בפורמט Custom, ונוצר [backup_pgadmin_2026-11-08.dump](DBProject_216217489_326335387/שלב%20א/Backup/backup_pgadmin_2026-11-08.dump). הקובץ הועתק מאחסון pgAdmin לתיקיית ההגשה ושוחזר אל `stage_a_restore_ui_20261108`. [תוצאות השחזור](DBProject_216217489_326335387/שלב%20א/audit/restore_pgadmin.txt) ו־[SHA-256](DBProject_216217489_326335387/שלב%20א/audit/backup_pgadmin_sha256.txt) נשמרו. שתי שיטות הגיבוי משתמשות במנגנון PostgreSQL, אך דרך ההפעלה שונה בפועל: ממשק pgAdmin לעומת שורת פקודה. צילום הודעת ההצלחה נשמר ומוצג להלן.
+
+<a name="partner-restore"></a>
+
+#### שחזור במחשב אחר
+
+**בוצע.** הגיבוי שוחזר במחשב השני (המחשב של מוריה) לבסיס `stage_a_partner_restore` לפי [RestoreOnPartnerComputer.md](DBProject_216217489_326335387/שלב%20א/RestoreOnPartnerComputer.md). תוצאת validate.sql נשמרה ב־[partner_restore_result.txt](DBProject_216217489_326335387/שלב%20א/audit/partner_restore_result.txt): ספירות זהות בכל שמונה הטבלאות ואפס הפרות. צילומי המסך מהמחשב השני מוצגים בסוף הדוח.
+
+<a name="evidence"></a>
+
+## צילומי הרצה ותוצאות
+
+<a name="lab-evidence"></a>
+
+### צילומי האכלוס והבדיקות
+
+#### צילום הוכחת גיבוי pgAdmin
+
+![גיבוי pgAdmin הסתיים בהצלחה](DBProject_216217489_326335387/שלב%20א/screenshots/pgadmin-backup-details.jpg)
+
+#### תיעוד שלוש שיטות האכלוס והבדיקות
+
+הצילומים הבאים מציגים את קובצי הפלט המקוריים ב־VS Code. לצדם נשמרו קוד Python, קובצי SQL ו־CSV והיומנים המלאים. פרטי כל צילום מתוארים ב־[מפתח הצילומים](#lab-photo-index).
+
+![פלט INSERT של שיטת SQL](DBProject_216217489_326335387/שלב%20א/screenshots/method1-sql-log.jpg)
+
+![יצירת נתונים ב־Python ופלט דטרמיניסטי זהה](DBProject_216217489_326335387/שלב%20א/screenshots/python-generation-log.jpg)
+
+![סיום אכלוס ה־SQL שנוצר ב־Python](DBProject_216217489_326335387/שלב%20א/screenshots/method2-python-commit-log.jpg)
+
+![ייבוא CSV אמיתי עם COPY 420](DBProject_216217489_326335387/שלב%20א/screenshots/method3-csv-log.jpg)
+
+![ספירות ובדיקות התקינות](DBProject_216217489_326335387/שלב%20א/screenshots/validation-log.jpg)
+
+![אימות שחזור גיבוי CLI](DBProject_216217489_326335387/שלב%20א/screenshots/restore-cli-log.jpg)
+
+![אימות שחזור גיבוי pgAdmin](DBProject_216217489_326335387/שלב%20א/screenshots/restore-pgadmin-log.jpg)
+
+
+![הרצת CREATE ו־DROP בבסיס ניסוי בלבד](DBProject_216217489_326335387/שלב%20א/screenshots/create-drop-temporary-log.jpg)
+
+צילום זה מציג את יומן הבדיקה על בסיס זמני ייעודי, שבו נוצרו שמונה הטבלאות ונמחקו בסדר התלויות. בסיס הנתונים הראשי לא נמחק.
+
+<a name="backup1-screenshots"></a>
+
+### שחזור במחשב השני — צילומים
+
+צילומי המסך וקובץ התוצאות ([partner_restore_result.txt](DBProject_216217489_326335387/שלב%20א/audit/partner_restore_result.txt)) מציגים שחזור מוצלח של גיבוי שלב א׳ במחשב השני. כל הרשומות הועברו במלואן, כולל 24,000 תוצאות, ובדיקת האילוצים החזירה PASS ואפס הפרות.
+
+![שחזור במחשב השני, צילום 1](https://github.com/user-attachments/assets/4b8aa799-6a65-4da3-a2a9-1b17e88050d6)
+
+![שחזור במחשב השני, צילום 2](https://github.com/user-attachments/assets/45e3fb2c-d687-4a23-861c-f31d8d36f8c3)
+
+![שחזור במחשב השני, צילום 3](https://github.com/user-attachments/assets/a1987080-b9ec-423c-b7da-62df2bf618f3)
+
+<a name="lab-photo-index"></a>
+
+### מפתח צילומי ההקמה והאכלוס
+
+הקבצים הם צילומי מסך אמיתיים שנשמרו לאחר צפייה בהם. אין כאן הדמיה של חלון מסוף או הודעת הצלחה.
+
+- `pgadmin-backup-details.jpg`: הודעת Successfully completed בממשק pgAdmin ותוכן תהליך pg_dump.
+- `pgadmin-backup-finished.jpg`: רשומת תהליך הגיבוי בממשק pgAdmin.
+- `validation-log.jpg`: תצוגת יומן פלט בדיקות PostgreSQL שנשמר, כולל הספירות ותשע בדיקות תאריכים/סטטוסים.
+- `method1-sql-log.jpg`: יומן הרצת SQL שמור, עם INSERT 0 380, INSERT 0 480 ו־COMMIT.
+- `method3-csv-log.jpg`: יומן ייבוא CSV שמור, עם COPY 420 ו־COMMIT.
+- `method2-python-insert-log.jpg`: פלט INSERT באצוות של SQL שנוצר ב־Python.
+- `method2-python-commit-log.jpg`: סוף אותו יומן, כולל סנכרון המזהים ו־COMMIT.
+- `python-generation-log.jpg`: פלט הרצה חוזרת של תוכנית Python, כמויות וטביעת SHA-256 המאשרת פלט זהה לקובץ האכלוס.
+- `restore-cli-log.jpg`: יומן אימות שחזור גיבוי CLI לבסיס נתונים נפרד.
+- `restore-pgadmin-log.jpg`: יומן אימות שחזור קובץ הגיבוי שהופק ב־pgAdmin לבסיס נתונים נפרד.
+
+צילומי VS Code מציגים את יומני ההרצה המקוריים שנשמרו בקבצים, ולא צילום מסוף בזמן ההכנסה המקורית. קובצי הטקסט, קוד המקור ופלט SQL מצורפים בנפרד כדי לאפשר בדיקה ושחזור. צילום גיבוי pgAdmin הוא של הממשק שבו בוצעה הפעולה עצמה.
+
+אין צילומי AI Studio, משום שהמשתמשת הורתה לדלג על שלב זה. אין צילומי מחשב השותפה, משום שהשחזור שם טרם בוצע.
+
+- create-drop-temporary-log.jpg: יומן בדיקת CREATE ו־DROP בבסיס זמני בלבד; בסיום נותרו אפס טבלאות public.
+
+<a name="delivery"></a>
+
+## הגשה והכנה להגנה
+
+<a name="lab-delivery"></a>
+
+### מצב דרישות ההגשה
+
+| דרישה | מצב והוכחה |
+|---|---|
+| 8 טבלאות ושדות לפי התרשימים המאושרים | נבדק מול הקטלוג וה־DSD; ללא שינוי מבנה |
+| לפחות 6 ישויות | מתקיים; דרישת קבוצת יעקב אינה חלה |
+| שני שדות DATE משמעותיים | מתקיים: PATIENT.DateOfBirth ו־LABTECHNICIAN.CertificationExpiresOn, שנוסף בתיקוני שלב ב׳ ([StageAChanges.md](#lab-migration)) |
+| 500 בכל טבלה ו־20,000 בשתיים | עבר, ראו ספירות |
+| שלוש שיטות אכלוס בפועל | SQL, Python ו־CSV; מקור, פלט ויומנים שמורים |
+| מילון נתונים | [מילון הנתונים](#data-dictionary) |
+| נרמול 3NF | ניתוח תלויות והנחות מפורט לעיל |
+| ארבעת קובצי SQL | קיימים; הקמה/אכלוס/מחיקה זמנית נבדקו |
+| שמירת נתונים קיימים | טביעות הרשומות המקוריות זהות לפני ואחרי |
+| שתי שיטות גיבוי ושחזור מקומי | CLI ו־pgAdmin, עם בדיקת שחזור לכל קובץ |
+| שחזור במחשב אחר | בוצע במחשב של מוריה; [partner_restore_result.txt](DBProject_216217489_326335387/שלב%20א/audit/partner_restore_result.txt) והצילומים בסוף הדוח |
+| אפיון ב־AI Studio | קישור לאבטיפוס מצורף; יצירת מסכים אינה דרישה שנותרה לפי עדכון המגישות |
+| ERD/DSD ותמונות | קובצי המקור נמצאו, אומתו מבנית ונשמרו ללא שינוי לצד התמונות |
+| צילומי הוכחה | צילום ממשק גיבוי pgAdmin וצילומי יומני האכלוס, התקינות והשחזור נשמרו; ראו הגלריה וההסבר |
+| Commit ו־TAG | [ענף ההגשה ב־GitHub](https://github.com/moriyakaduri/databaseproject/tree/stage-a-submission) ו־[TAG שלב א׳](https://github.com/moriyakaduri/databaseproject/tree/stage-a-2026-11-08) |
+
+שלב א׳ הוגש בתג `stage-a-2026-11-08`. תיקוני המבנה שנעשו בשלב ב׳ מתועדים ב־[StageAChanges.md](#lab-migration).
+
+<a name="stage-b"></a>
+
+# שלב ב׳ — שאילתות, טרנזקציות, אילוצים ואינדקסים
+
+**מה עשינו:** כתבנו שמונה שאילתות SELECT (ארבע מהן בשתי צורות), שלוש שאילתות DELETE ושלוש UPDATE, הדגמנו ROLLBACK ו־COMMIT, והוספנו שלושה אילוצים ושלושה אינדקסים עם מדידת זמנים. בנוסף הוספנו לטבלת עובדי המעבדה שדה DATE של תוקף ההסמכה ועדכנו את התרשימים. גיבוי: backup2. תג ההגשה: `stage-b-final`.
+
+[↑ לתוכן העניינים](#contents)
+
+<a name="schema-b"></a>
+
+## עדכון הסכמה והתרשימים
+
+<a name="updated-schema"></a>
+
+### תרשימי המעבדה המעודכנים
+
+בעקבות דרישת המרצה לשני מאפיינים משמעותיים מסוג DATE, הוספנו לטבלה LABTECHNICIAN את העמודה **CertificationExpiresOn** — תאריך תוקף ההסמכה של עובד המעבדה. השדה השני מסוג DATE הוא PATIENT.DateOfBirth. השינוי בוצע בפקודת ALTER TABLE:
+
+```sql
+BEGIN;
+ALTER TABLE labtechnician ADD COLUMN certificationexpireson DATE;
+UPDATE labtechnician
+SET certificationexpireson = DATE '2026-01-01' + (365 + technicianid % 730);
+ALTER TABLE labtechnician ALTER COLUMN certificationexpireson SET NOT NULL;
+COMMIT;
+```
+
+העמודה החדשה משמשת בשאילתה Q6 ובעדכון U3. גם קובצי האכלוס של שלב א׳ עודכנו כך שיכניסו אותה; הפירוט נמצא ב־[StageAChanges.md](#lab-migration). השינוי שומר על 3NF, כי תאריך התוקף תלוי רק במפתח הטכנאי.
+
+תרשימי ה־ERD וה־DSD עודכנו בהתאם (השדות מסוג DATE מסומנים בירוק). התמונות הופקו מקובצי המקור של ERDPlus שבתיקייה [diagrams](DBProject_216217489_326335387/שלב%20ב/diagrams/): [ERD-revised.erdplus](DBProject_216217489_326335387/שלב%20ב/diagrams/ERD-revised.erdplus) ו־[DSD-stage-b-verified.erdplus](DBProject_216217489_326335387/שלב%20ב/diagrams/DSD-stage-b-verified.erdplus).
+
+#### ERD מעודכן
+
+![ERD מעודכן](DBProject_216217489_326335387/שלב%20ב/diagrams/updated-erd.png)
+
+#### DSD מעודכן
+
+![DSD מעודכן](DBProject_216217489_326335387/שלב%20ב/diagrams/updated-dsd.png)
+
+<a name="lab-migration"></a>
+
+### תוקף הסמכת טכנאים ועדכון הסכמה
+
+אין טבלת DAT/Date בסכמה. נשמרו שמונה הטבלאות וכל המפתחות והקשרים. `patient.dateofbirth` נשאר DATE. נוספה עמודה שנייה משמעותית מסוג DATE:
+
+```sql
+-- בתוך CREATE TABLE LABTECHNICIAN, אחרי CertificationNumber:
+CertificationExpiresOn DATE NOT NULL,
+```
+
+בבסיס קיים משתמשים פעם אחת ב-[StageA_Migration.sql](DBProject_216217489_326335387/שלב%20ב/StageA_Migration.sql), אחרי גיבוי. הקובץ נבדק על עותק של הבסיס המקורי. בבסיס ריק משתמשים ב-createTables.sql המעודכן; אין להריץ את המיגרציה לאחריו, כי העמודה כבר קיימת. אין ערך DEFAULT קבוע לתוקף רישיון; האכלוס מספק תאריכים מפורשים.
+
+#### התאמת האכלוס
+
+1. `SQLInsert/baseSeed.sql`: נוספה CertificationExpiresOn לרשימת עמודות הכנסת הטכנאים, ונוסף הביטוי `DATE '2026-01-01' + (365 + i % 730)` ל-SELECT.
+2. `DataImportFiles/technicians.csv`: נוספה עמודת certificationexpireson עם אותו חישוב לפי מזהה הטכנאי; 420 הרשומות והערכים הישנים נשמרו.
+3. `DataImportFiles/import.sql`: נוספה certificationexpireson לרשימת עמודות COPY.
+4. `Programing/generate_data.py` ו-generated.sql אינם מכניסים טכנאים, ולכן אין צורך לשנותם. ספירות הפלט נשמרו.
+
+לא שונו TIMESTAMP ל-DATE, כדי לא לאבד שעות הזמנה, התחלה, סיום ותוצאות. TEXT ו-BOOLEAN הם טיפוסי PostgreSQL מתאימים להערות ארוכות ולדגלים; מספרי טלפון ומספרי זיהוי נשארים VARCHAR לשמירת אפסים מובילים. הערך המספרי של התוצאה נשאר NUMERIC(12,3).
+
+#### ERD / DSD
+
+בישות LabTechnician יש להוסיף מאפיין רגיל CertificationExpiresOn. בטבלת LABTECHNICIAN בתרשים DSD יש להוסיף עמודה באותו שם, טיפוס DATE, חובה, ללא PK/FK/UNIQUE. אין שינוי בקשרים או בריבוי. בקובצי DSD המקוריים יש טיפוסי INT כמצייני מקום גם לשדות אחרים; לפני ייצוא התרשים המעודכן יש להתאים את הטיפוסים ל-createTables.sql, לרבות DATE לתאריך לידה, VARCHAR למחרוזות ו-NUMERIC לערך תוצאה.
+
+קובצי התרשימים והתמונות המקוריים נשמרו. עדיין נדרש עדכון וייצוא ב-ERDPlus, ובדיקה חזותית של approved-erd.jpeg ושל approved-dsd.png. אין לייחס לתמונות הישנות אישור לתוספת החדשה.
+
+#### בדיקה שנערכה
+
+הקמה מאפס ב-PostgreSQL 16.15: patient=3,000; doctor=500; testtype=500; labtechnician=500; testorder=5,000; labtest=30,000; testresult=24,000; labalert=3,157. סך הכול 66,657. נבדקו מפתחות, NULL, אילוצים, מועדים וקשרים. המיגרציה נבדקה על עותק נפרד ונמצאה משמרת כל ערך קודם. בסיס הנתונים המקורי לא שונה.
+
+ניתוח 3NF וההנחות העסקיות מפורטים ב-[דוח שלב ב׳](#query-files). הגיבויים והראיות הישנים נשמרו כגרסה היסטורית; backup2 הוא גיבוי מעודכן של בסיס הבדיקה החדש.
+
+<a name="lab-diagram-sources"></a>
+
+### מקורות התרשימים ואימותם
+
+#### התרשימים המלאים המעודכנים
+
+קובצי המקור יובאו ונבדקו ב-ERDPlus. לאחר שגם המשתמשת דיווחה שהורדה ידנית באמצעות Download image נכשלת, נוצרו התמונות הבאות מקובצי המקור המאומתים באמצעות מחולל מקומי. **אלה תמונות מלאות של המודל המעודכן, ולא צילומי מסך או הורדות PNG מקוריות מהאתר.** פריסת הרכיבים הורחבה לשיפור הקריאות; הישויות, השדות, המפתחות והקשרים נשמרו. התמונות הישנות של שלב א׳ נשמרו ללא שינוי ואינן מייצגות את העמודה החדשה.
+
+##### ERD מעודכן
+
+התרשים כולל שמונה ישויות, 46 מאפיינים ושבעה קשרים. שני מאפייני DATE משמעותיים מודגשים בירוק. קו תוקף ההסמכה מחובר ישירות לטכנאי, ומיקומו שונה בתצוגה המקומית כדי שלא יחצה את מאפיין המפתח. ריבוי הקשרים נשמר מהמקור שנבדק באתר.
+
+![ERD מלא מעודכן](DBProject_216217489_326335387/שלב%20ב/diagrams/updated-erd.png)
+
+[PNG ברזולוציה מלאה](DBProject_216217489_326335387/שלב%20ב/diagrams/updated-erd.png) · [JPEG](DBProject_216217489_326335387/שלב%20ב/diagrams/updated-erd.jpeg) · [SVG וקטורי](DBProject_216217489_326335387/שלב%20ב/diagrams/updated-erd.svg) · [מקור ERDPlus](DBProject_216217489_326335387/שלב%20ב/diagrams/ERD-revised.erdplus)
+
+##### DSD מעודכן
+
+התרשים מציג את כל שמונה הטבלאות, 53 העמודות ושבעת המפתחות הזרים, לרבות טיפוסים, אורכי מחרוזות, אפשרות NULL, מפתחות ראשיים וייחודיות. TechnicianID בבדיקה הוא אופציונלי, ולכן מסומן 0..1 בצד הטכנאי; LabTestID בתוצאה ייחודי, ולכן נשמר הקשר 1 מול 0..1 בין בדיקה לתוצאה. UQ נבדק מול createTables.sql. התמונות נבדקו חזותית לאחר יצירתן.
+
+![DSD מלא מעודכן](DBProject_216217489_326335387/שלב%20ב/diagrams/updated-dsd.png)
+
+[PNG ברזולוציה מלאה](DBProject_216217489_326335387/שלב%20ב/diagrams/updated-dsd.png) · [SVG וקטורי](DBProject_216217489_326335387/שלב%20ב/diagrams/updated-dsd.svg) · [מקור ERDPlus סופי](DBProject_216217489_326335387/שלב%20ב/diagrams/DSD-stage-b-verified.erdplus)
+
+יצירה חוזרת: `python audit/render_verified_diagrams.py`. רישום תכולה, ספירות ו-SHA-256 נמצא ב-[local_diagram_rendering.json](DBProject_216217489_326335387/שלב%20ב/audit/local_diagram_rendering.json). אין צורך להמשיך לנסות את כפתור ההורדה לצורך צפייה בתמונות האלה. אם תידרש דווקא הורדה מקורית מהאתר, התקלה בכפתור נותרה פתוחה ויש לבדוק אותה בדפדפן אחר או מול האתר.
+
+
+פקודת Download image נכשלה דרך כלי השליטה וגם בלחיצה ידנית של המשתמשת. לכן נוצרו תמונות מלאות מקומית מקובצי המקור שאומתו באתר; הן מוצגות בסעיף התרשימים המלאים להלן, עם ציון אופן הפקתן. הצילומים הבאים נשמרו כראיות לבדיקה באתר בלבד.
 
 <a name="queries"></a>
 
@@ -1145,6 +1428,410 @@ WHERE a.status='Open' AND a.createdat>=TIMESTAMP '2026-06-01'
 - **בצילומים הזמנים גבוהים מהחציון** בגלל עומס על המחשב ומטמון קר בזמן הצילום. ההשוואה בין לפני לאחרי נעשתה באותם תנאים. [המדידות המלאות](DBProject_216217489_326335387/שלב%20ב/audit/10_repeated_index_plans.txt).
 
 [לתוכן העניינים](#contents)
+
+<a name="run-b"></a>
+
+## הוראות הרצה
+
+<a name="run-queries"></a>
+
+### סדר הרצת השאילתות והאילוצים
+
+**בבסיס נתונים חדש וריק:**
+
+1. `createTables.sql` ו־`insertTables.sql` מתיקיית שלב א׳. הקבצים כבר כוללים את העמודה החדשה, ולכן אין צורך להריץ את StageA_Migration.sql.
+2. החלק הראשון של `Constraints.sql`: הטרנזקציה עם שלוש פקודות ALTER TABLE.
+3. `Queries.sql`. כל שאילתת שינוי מסתיימת ב־ROLLBACK, ולכן הנתונים לא משתנים.
+4. `RollbackCommit.sql` ואחריו `Index.sql`.
+5. שלוש ההכנסות שבסוף `Constraints.sql`, כל אחת בנפרד. הן אמורות להיכשל, וזו המטרה. אחרי כל שגיאה מריצים ROLLBACK.
+
+**בבסיס נתונים קיים משלב א׳:** מריצים קודם פעם אחת את `StageA_Migration.sql`, ואחר כך ממשיכים מהשלב השני.
+
+**מגיבוי:** משחזרים את `backup2.dump` לבסיס חדש לפי [הוראות השחזור](#backup2). בגיבוי כבר יש את האילוצים ואת האינדקסים.
+
+<a name="restore-b"></a>
+
+## גיבוי ושחזור
+
+<a name="backup2"></a>
+
+### גיבוי ושחזור בסיס המעבדה המעודכן
+
+הקובץ [backup2.dump](DBProject_216217489_326335387/שלב%20ב/backup2.dump) הוא גיבוי מעודכן בפורמט Custom, שנוצר ב־pg_dump. הוא כולל את כל הנתונים, את העמודה החדשה, את שלושת האילוצים, את שלושת האינדקסים ואת השינוי שנשמר בהדגמת COMMIT. טביעת SHA-256 של הקובץ:
+
+```text
+6fcacd9ef01f0bad38d48ff35348453af207af81723bd78855ac054150ff6a98
+```
+
+**שחזור באותו מחשב:** הגיבוי שוחזר לבסיס נתונים נפרד, וכל הרשומות, העמודות, האילוצים והאינדקסים הושוו לבסיס המקורי ונמצאו זהים ([השוואת השחזור](DBProject_216217489_326335387/שלב%20ב/audit/13_restore_comparison.txt)).
+
+**שחזור במחשב אחר:** ב־15.11.2026 הגיבוי שוחזר במחשב של מוריה, שאינו המחשב שבו נוצר הגיבוי, לפי ההוראות ב־[PullAndRestore.md](DBProject_216217489_326335387/שלב%20ב/PullAndRestore.md):
+
+1. נוצר בסיס נתונים חדש וריק בשם `stage_b_partner_restore_20261114`.
+2. ב־pgAdmin נבחר Restore: פורמט Custom, הקובץ backup2.dump, וסומנו Do not save Owner ו־Privileges. השחזור הסתיים בהודעה Successfully completed.
+3. ב־Query Tool הורצה בדיקת [PartnerValidation.sql](DBProject_216217489_326335387/שלב%20ב/PartnerValidation.sql). ספירות כל שמונה הטבלאות תאמו (patient‏ 3,000; ‏doctor, ‏testtype ו־labtechnician‏ 500 כל אחת; ‏testorder‏ 5,000; ‏labtest‏ 30,000; ‏testresult‏ 24,000; ‏labalert‏ 3,157), והתקבלה ההודעה PASS.
+
+| סיום השחזור | ספירות הטבלאות | בדיקת PartnerValidation |
+|---|---|---|
+| ![שחזור backup2 הסתיים בהצלחה](DBProject_216217489_326335387/שלב%20ב/screenshots/partner-restore/partner-backup2-restore-success.jpg) | ![ספירות הטבלאות](DBProject_216217489_326335387/שלב%20ב/screenshots/partner-restore/partner-backup2-row-counts.jpg) | ![PASS](DBProject_216217489_326335387/שלב%20ב/screenshots/partner-restore/partner-backup2-validation-pass.jpg) |
+
+<a name="evidence-b"></a>
+
+## צילומי הרצה ותוצאות
+
+<a name="query-photo-gallery"></a>
+
+### גלריית צילומי השאילתות ובדיקות PostgreSQL
+
+צילומי ממשק אמיתיים שנשמרו בזמן ההרצות על codex_stage_b_20261112. הם מוצגים כאן במלואם, לרבות צילומי ביניים; ההסברים לפי דרישות המרצה נמצאים ב־[דוח הראשי](#query-files). [מניפסט SHA-256](DBProject_216217489_326335387/שלב%20ב/audit/screenshot_manifest.json). רוחב הדפדפן מוגבל וחלק מהעמודות דורשות גלילה אופקית.
+
+**00-test-database.jpg**
+
+![00-test-database.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/00-test-database.jpg)
+
+**D1-after-result.jpg**
+
+![D1-after-result.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/D1-after-result.jpg)
+
+**D1-after-run.jpg**
+
+![D1-after-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/D1-after-run.jpg)
+
+**D1-before-result.jpg**
+
+![D1-before-result.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/D1-before-result.jpg)
+
+**D1-before-run.jpg**
+
+![D1-before-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/D1-before-run.jpg)
+
+**D2-after-result.jpg**
+
+![D2-after-result.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/D2-after-result.jpg)
+
+**D2-after-run.jpg**
+
+![D2-after-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/D2-after-run.jpg)
+
+**D2-before-result.jpg**
+
+![D2-before-result.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/D2-before-result.jpg)
+
+**D2-before-run.jpg**
+
+![D2-before-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/D2-before-run.jpg)
+
+**D3-after-result.jpg**
+
+![D3-after-result.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/D3-after-result.jpg)
+
+**D3-after-run.jpg**
+
+![D3-after-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/D3-after-run.jpg)
+
+**D3-before-result.jpg**
+
+![D3-before-result.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/D3-before-result.jpg)
+
+**D3-before-run.jpg**
+
+![D3-before-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/D3-before-run.jpg)
+
+**Q1A-result.jpg**
+
+![Q1A-result.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/Q1A-result.jpg)
+
+**Q1A-run.jpg**
+
+![Q1A-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/Q1A-run.jpg)
+
+**Q1B-result.jpg**
+
+![Q1B-result.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/Q1B-result.jpg)
+
+**Q1B-run.jpg**
+
+![Q1B-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/Q1B-run.jpg)
+
+**Q2A-result.jpg**
+
+![Q2A-result.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/Q2A-result.jpg)
+
+**Q2A-run.jpg**
+
+![Q2A-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/Q2A-run.jpg)
+
+**Q2B-result.jpg**
+
+![Q2B-result.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/Q2B-result.jpg)
+
+**Q2B-run.jpg**
+
+![Q2B-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/Q2B-run.jpg)
+
+**Q3A-result.jpg**
+
+![Q3A-result.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/Q3A-result.jpg)
+
+**Q3A-run.jpg**
+
+![Q3A-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/Q3A-run.jpg)
+
+**Q3B-result.jpg**
+
+![Q3B-result.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/Q3B-result.jpg)
+
+**Q3B-run.jpg**
+
+![Q3B-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/Q3B-run.jpg)
+
+**Q4A-result.jpg**
+
+![Q4A-result.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/Q4A-result.jpg)
+
+**Q4A-run.jpg**
+
+![Q4A-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/Q4A-run.jpg)
+
+**Q4B-result.jpg**
+
+![Q4B-result.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/Q4B-result.jpg)
+
+**Q4B-run.jpg**
+
+![Q4B-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/Q4B-run.jpg)
+
+**Q5-result.jpg**
+
+![Q5-result.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/Q5-result.jpg)
+
+**Q5-run.jpg**
+
+![Q5-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/Q5-run.jpg)
+
+**Q6-result.jpg**
+
+![Q6-result.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/Q6-result.jpg)
+
+**Q6-run.jpg**
+
+![Q6-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/Q6-run.jpg)
+
+**Q7-result.jpg**
+
+![Q7-result.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/Q7-result.jpg)
+
+**Q7-run.jpg**
+
+![Q7-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/Q7-run.jpg)
+
+**Q8-result.jpg**
+
+![Q8-result.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/Q8-result.jpg)
+
+**Q8-run.jpg**
+
+![Q8-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/Q8-run.jpg)
+
+**U1-after-result.jpg**
+
+![U1-after-result.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/U1-after-result.jpg)
+
+**U1-after-run.jpg**
+
+![U1-after-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/U1-after-run.jpg)
+
+**U1-before-result.jpg**
+
+![U1-before-result.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/U1-before-result.jpg)
+
+**U1-before-run.jpg**
+
+![U1-before-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/U1-before-run.jpg)
+
+**U2-after-result.jpg**
+
+![U2-after-result.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/U2-after-result.jpg)
+
+**U2-after-run.jpg**
+
+![U2-after-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/U2-after-run.jpg)
+
+**U2-before-result.jpg**
+
+![U2-before-result.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/U2-before-result.jpg)
+
+**U2-before-run.jpg**
+
+![U2-before-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/U2-before-run.jpg)
+
+**U3-after-result.jpg**
+
+![U3-after-result.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/U3-after-result.jpg)
+
+**U3-after-run.jpg**
+
+![U3-after-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/U3-after-run.jpg)
+
+**U3-before-result.jpg**
+
+![U3-before-result.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/U3-before-result.jpg)
+
+**U3-before-run.jpg**
+
+![U3-before-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/U3-before-run.jpg)
+
+**constraint-1-error.jpg**
+
+![constraint-1-error.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/constraint-1-error.jpg)
+
+**constraint-2-error.jpg**
+
+![constraint-2-error.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/constraint-2-error.jpg)
+
+**constraint-3-error.jpg**
+
+![constraint-3-error.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/constraint-3-error.jpg)
+
+**constraints-alter-result.jpg**
+
+![constraints-alter-result.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/constraints-alter-result.jpg)
+
+**constraints-alter-run.jpg**
+
+![constraints-alter-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/constraints-alter-run.jpg)
+
+**final-database-check.jpg**
+
+![final-database-check.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/final-database-check.jpg)
+
+**index-1-after-plan.jpg**
+
+![index-1-after-plan.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/index-1-after-plan.jpg)
+
+**index-1-after-run.jpg**
+
+![index-1-after-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/index-1-after-run.jpg)
+
+**index-1-after-time.jpg**
+
+![index-1-after-time.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/index-1-after-time.jpg)
+
+**index-1-before-plan.jpg**
+
+![index-1-before-plan.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/index-1-before-plan.jpg)
+
+**index-1-before-run.jpg**
+
+![index-1-before-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/index-1-before-run.jpg)
+
+**index-1-before-time.jpg**
+
+![index-1-before-time.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/index-1-before-time.jpg)
+
+**index-2-after-plan.jpg**
+
+![index-2-after-plan.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/index-2-after-plan.jpg)
+
+**index-2-after-run.jpg**
+
+![index-2-after-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/index-2-after-run.jpg)
+
+**index-2-after-time.jpg**
+
+![index-2-after-time.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/index-2-after-time.jpg)
+
+**index-2-before-plan.jpg**
+
+![index-2-before-plan.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/index-2-before-plan.jpg)
+
+**index-2-before-run.jpg**
+
+![index-2-before-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/index-2-before-run.jpg)
+
+**index-2-before-time.jpg**
+
+![index-2-before-time.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/index-2-before-time.jpg)
+
+**index-3-after-plan.jpg**
+
+![index-3-after-plan.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/index-3-after-plan.jpg)
+
+**index-3-after-run.jpg**
+
+![index-3-after-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/index-3-after-run.jpg)
+
+**index-3-after-time.jpg**
+
+![index-3-after-time.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/index-3-after-time.jpg)
+
+**index-3-before-plan.jpg**
+
+![index-3-before-plan.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/index-3-before-plan.jpg)
+
+**index-3-before-run.jpg**
+
+![index-3-before-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/index-3-before-run.jpg)
+
+**index-3-before-time.jpg**
+
+![index-3-before-time.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/index-3-before-time.jpg)
+
+**tx-commit-after-result.jpg**
+
+![tx-commit-after-result.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/tx-commit-after-result.jpg)
+
+**tx-commit-after-run.jpg**
+
+![tx-commit-after-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/tx-commit-after-run.jpg)
+
+**tx-commit-before-result.jpg**
+
+![tx-commit-before-result.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/tx-commit-before-result.jpg)
+
+**tx-commit-before-run.jpg**
+
+![tx-commit-before-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/tx-commit-before-run.jpg)
+
+**tx-commit-inside-result.jpg**
+
+![tx-commit-inside-result.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/tx-commit-inside-result.jpg)
+
+**tx-commit-inside-run.jpg**
+
+![tx-commit-inside-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/tx-commit-inside-run.jpg)
+
+**tx-rollback-after-result.jpg**
+
+![tx-rollback-after-result.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/tx-rollback-after-result.jpg)
+
+**tx-rollback-after-run.jpg**
+
+![tx-rollback-after-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/tx-rollback-after-run.jpg)
+
+**tx-rollback-before-result.jpg**
+
+![tx-rollback-before-result.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/tx-rollback-before-result.jpg)
+
+**tx-rollback-before-run.jpg**
+
+![tx-rollback-before-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/tx-rollback-before-run.jpg)
+
+**tx-rollback-inside-result.jpg**
+
+![tx-rollback-inside-result.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/tx-rollback-inside-result.jpg)
+
+**tx-rollback-inside-run.jpg**
+
+![tx-rollback-inside-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/tx-rollback-inside-run.jpg)
+
+<a name="stage-c"></a>
+
+# שלב ג׳ — אינטגרציה עם בית המרקחת ומבטים
+
+**מה עשינו:** קיבלנו את בסיס בית המרקחת מהודיה אריאל ועטרה שחל ושחזרנו ממנו ERD ו־DSD בהינדוס לאחור. ב־Integrate.sql העברנו את טבלאות בית המרקחת לבסיס אחד עם המעבדה, מיזגנו מטופלים ורופאים, והוספנו שכבת ניטור שמחברת בין מרשמים לבדיקות. על הבסיס המשולב בנינו שלושה מבטים ראשיים עם שתי שאילתות לכל אחד, והרצנו מחדש את שאילתות שלב ב׳. גיבוי: backup3. תג ההגשה: `stage-c-final`. בסוף השלב מפורטים הבונוסים B1–B16.
+
+[↑ לתוכן העניינים](#contents)
 
 <a name="integration"></a>
 
@@ -2110,6 +2797,994 @@ ORDER BY lab_results DESC LIMIT 5;
 **איך מסבירים את השינויים:** מספר השורות גדל כי נוספו 500 מטופלים, 500 רופאים, והזמנות ובדיקות של שכבת הניטור. זו התוצאה הצפויה. צורה B של Q1 ושל Q2 היא הצורה הפחות יעילה משלב ב׳, עם תתי־שאילתות מתואמות שרצות פעם לכל שורה. לכן היא האטה עוד יותר כשהנתונים גדלו (מ־5.4 ל־22 שניות), בזמן שצורה A, עם JOIN ו־GROUP BY, נשארה סביב 50 ms. המדידות הן הרצה אחת, ולכן הבדלים של כמה מילישניות הם רעש.
 
 [לתוכן העניינים](#contents)
+
+<a name="run-c"></a>
+
+## הוראות הרצה
+
+<a name="run-integration"></a>
+
+### הרצת האינטגרציה ב־Docker
+
+**הבעיה שזה פותר:** הבנייה ידנית כוללת הרבה שלבים, ושתי גרסאות של PostgreSQL (16 לבסיס, 18 לקריאת הגיבוי של בית המרקחת). ב־Docker כל אחד מריץ פקודה אחת ומקבל בדיוק אותה סביבה.
+
+**הרצה מאפס** (מתוך תיקיית שלב ג׳, ב־PowerShell, עם Docker Desktop פתוח):
+
+```powershell
+Copy-Item .env.example .env      # יוצרים קובץ הגדרות מקומי מהתבנית
+# ממלאים ב־.env את POSTGRES_PASSWORD ו־PGADMIN_DEFAULT_PASSWORD (הקובץ לא עולה ל־Git)
+.\stage-c.ps1 rebuild            # בונה את הבסיס המשולב מאפס משני הגיבויים
+.\stage-c.ps1 verify             # 31 בדיקות, בסוף PASS
+.\stage-c.ps1 replay             # שאילתות שלב ב׳ של שני האגפים, לפני ואחרי
+.\stage-c.ps1 restore-test       # גיבוי, שחזור לבסיס ריק והשוואת טביעות
+.\stage-c.ps1 up                 # מעלה את PostgreSQL ואת pgAdmin
+```
+
+אחרי `up`: PostgreSQL בפורט 55433 ו־pgAdmin ב־`http://localhost:18081`, שניהם רק ב־localhost. הבנייה מחליפה רק בסיסי נתונים ייעודיים בתוך פרויקט ה־Compose של שלב ג׳, ולא נוגעת בשום בסיס אחר. [הוראות למחשב השני](DBProject_216217489_326335387/שלב%20ג/PARTNER_COMPUTER.md) · [יומן הבנייה](DBProject_216217489_326335387/שלב%20ג/audit/pipeline_rebuild.log).
+
+**שתי דרכים שבהן הבנייה רצה בפועל:** במחשב של נועה אותו סקריפט shell רץ מול PostgreSQL 16 נייד של Windows. במחשב של מוריה הוא רץ דרך Docker. בשני המחשבים התקבלה אותה טביעת אצבע, ו־GitHub Actions בונה דרך Docker ומשווה אליה בכל push.
+
+#### השירותים ב־docker-compose
+
+| שירות | Image | תפקיד |
+|---|---|---|
+| `db` | postgres:16.16 | הבסיס המשולב. פורט 55433 ב־localhost בלבד. תיקיית שלב ג׳ מחוברת לקריאה בלבד ב־`/stage` |
+| `pgadmin` | dpage/pgadmin4 | ממשק גרפי בפורט 18081. השרת "Stage C PostgreSQL" מוגדר מראש |
+| `converter` | postgres:18.7 | ממיר את הגיבוי של בית המרקחת ל־SQL (רק pg_restore 18 קורא אותו). רץ רק בבנייה (profile `pipeline`) |
+| `pipeline` | postgres:16.16 | מריץ את `build_integrated_db.sh`. מחובר לתיקיית שלב ב׳ כדי לקרוא את גיבוי המעבדה. רץ רק בבנייה |
+| `query_lab` | נבנה מקומית | בונוס B7. עולה רק עם `--profile ai` |
+
+הסיסמאות נשמרות בקובץ `.env`, שלא עולה ל־Git. [docker-compose.yml](DBProject_216217489_326335387/שלב%20ג/docker/docker-compose.yml).
+
+#### stage-c.ps1 — הפעולות
+
+| פקודה | מה היא עושה |
+|---|---|
+| `.\stage-c.ps1 rebuild` | מעלה את db, מריץ converter ואת pipeline. בונה את הבסיס המשולב מאפס משני הגיבויים |
+| `.\stage-c.ps1 verify` | מריץ `Verify.sql` על `hospital_integrated` |
+| `.\stage-c.ps1 replay` | מריץ את שאילתות שלב ב׳ של שני האגפים, לפני ואחרי |
+| `.\stage-c.ps1 backup` | יוצר את `backup3.dump` ו־`backup3.sql` ומחשב SHA-256 |
+| `.\stage-c.ps1 restore-test` | משחזר את `backup3.dump` לבסיס ריק, מריץ Verify, ומשווה טביעות לבסיס המקורי |
+| `.\stage-c.ps1 fingerprint -Machine <שם>` | שומר את טביעת האצבע ב־`build/fingerprint_<שם>.txt` |
+| `.\stage-c.ps1 up` / `down` | מעלה או מוריד את db ו־pgAdmin |
+
+#### build_integrated_db.sh שורה אחר שורה
+
+```sh
+#!/bin/sh
+set -eu                                    # -e: עוצר בשגיאה הראשונה. -u: שגיאה על משתנה שלא הוגדר
+stage=${STAGE_DIR:-/stage}                 # תיקיית שלב ג׳ בתוך הקונטיינר
+lab=${LAB_DIR:-/lab}                       # תיקיית שלב ב׳ (גיבוי המעבדה)
+build=${BUILD_DIR:-/build}                 # תיקיית הפלט
+psql_run() { psql -X -v ON_ERROR_STOP=1 "$@"; }   # psql שעוצר בשגיאה הראשונה. -X: בלי קובץ הגדרות אישי
+
+sed '/^SET transaction_timeout = 0;[[:space:]]*$/d' "$build/pharmacy.raw.sql" > "$build/pharmacy.sql"   # מוחק את ההגדרה שלא קיימת ב־16
+
+for db in hospital_integrated pharmacy_source stage_c_lab_baseline; do   # שלושה בסיסים נקיים
+    dropdb --if-exists "$db"
+    createdb "$db"
+done
+
+pg_restore --no-owner --no-privileges --exit-on-error -d hospital_integrated "$lab/backup2.dump"   # המעבדה → הבסיס שיהפוך למשולב
+pg_restore --no-owner --no-privileges --exit-on-error -d stage_c_lab_baseline "$lab/backup2.dump"  # עותק נוסף להשוואת שאילתות לפני/אחרי
+psql_run -q -d pharmacy_source -f "$build/pharmacy.sql"                  # בית המרקחת → בסיס זמני
+pg_dump -s -O -x -d pharmacy_source -f "$build/createTables_pharmacy_current.sql"   # סכמת בית המרקחת (קלט להינדוס לאחור)
+pg_dump -s -O -x -d stage_c_lab_baseline -f "$build/createTables_lab_current.sql"   # סכמת המעבדה
+psql_run -d pharmacy_source -c 'ALTER SCHEMA public RENAME TO pharmacy'  # בבסיס הזמני: public → pharmacy
+pg_dump -O -x -n pharmacy -d pharmacy_source -f "$build/pharmacy_staged.sql"   # מייצאים רק את סכמת pharmacy
+psql_run -q -d hospital_integrated -f "$build/pharmacy_staged.sql"       # ומכניסים אותה לבסיס המשולב, ליד public של המעבדה
+CDPATH='' cd "$stage"
+psql_run -d hospital_integrated -f audit/SourceAudit.sql                 # מדידות על נתוני המקור (פרופיל)
+psql_run -d hospital_integrated -f Integrate.sql                         # האינטגרציה
+psql_run -d hospital_integrated -f IntegrationData.sql                   # אכלוס שכבת הניטור
+psql_run -d hospital_integrated -f bonus/real_data/RealReferenceData.sql # מזהי RxNorm ו־LOINC אמיתיים
+psql_run -d hospital_integrated -f Views.sql                             # המבטים, ואחריהם השאילתות עליהם (קריאה בלבד)
+psql_run -d hospital_integrated -f Verify.sql                            # 31 הבדיקות
+psql_run -q -d hospital_integrated -f fingerprint.sql                    # טביעת האצבע
+```
+
+[לתוכן העניינים](#contents)
+
+<a name="restore-c"></a>
+
+## גיבוי, שחזור ואימות
+
+<a name="backup3"></a>
+
+### גיבוי ואימות הבסיס המשולב
+
+#### הגיבוי
+
+```powershell
+# בתוך קונטיינר ה־db (הפעולה backup ב־stage-c.ps1)
+pg_dump -O -x -Fc -d hospital_integrated -f /build/backup3.dump   # Custom: דחוס, משוחזר ב־pg_restore או ב־pgAdmin
+pg_dump -O -x -Fp -d hospital_integrated -f /build/backup3.sql    # Plain: קובץ SQL רגיל שאדם יכול לקרוא, משוחזר ב־psql
+# -O: בלי פקודות בעלות (OWNER), כדי שהגיבוי ייטען אצל כל משתמש
+# -x: בלי הרשאות (GRANT/REVOKE)
+```
+
+| קובץ | גודל | שחזור | מתי עדיף |
+|---|---|---|---|
+| `backup3.dump` | 1.4 MB | `pg_restore`, או Restore ב־pgAdmin | דחוס, מאפשר שחזור חלקי של טבלה אחת ושחזור מקבילי (`-j`) |
+| `backup3.sql` | 9.1 MB | `psql -f` | קריא, אפשר לפתוח ולבדוק, עובד גם בלי pg_restore |
+
+[טביעות SHA-256 של שני הקבצים](DBProject_216217489_326335387/שלב%20ג/audit/backup3_sha256.txt).
+
+#### איפה שוחזר ומה נבדק
+
+| שחזור | איפה | תוצאה | ראיה |
+|---|---|---|---|
+| Custom בשורת פקודה | מחשב של נועה | 31/31, טביעות זהות | [יומן](DBProject_216217489_326335387/שלב%20ג/audit/restore_test.log) |
+| SQL בשורת פקודה | מחשב של נועה | 31/31, טביעות זהות | [יומן](DBProject_216217489_326335387/שלב%20ג/audit/restore_plain_verify.log) |
+| Custom ב־pgAdmin 9.19 | מחשב של נועה | 31/31, טביעות זהות | [צילום](DBProject_216217489_326335387/שלב%20ג/screenshots/pgadmin/restore.jpg) · [ספירות](DBProject_216217489_326335387/שלב%20ג/screenshots/pgadmin/counts.jpg) |
+| בנייה מחדש מאפס, ו־Custom בשורת פקודה | מחשב של מוריה | 31/31, טביעות זהות לשל נועה | [ראיות](#integration-partner-restore) · [צילום](DBProject_216217489_326335387/שלב%20ג/screenshots/partner/03-fingerprint.png) |
+| Custom ב־pgAdmin 9.18 | מחשב של מוריה | Successfully completed, 20,000 מרשמים, 3,500 מטופלים | [צילום](DBProject_216217489_326335387/שלב%20ג/screenshots/partner/04-pgadmin-restore.png) · [ספירות](DBProject_216217489_326335387/שלב%20ג/screenshots/partner/05-pgadmin-counts.png) |
+
+#### Verify.sql — 31 בדיקות
+
+```sql
+\echo 'Checking restored records, staged-schema cleanup and view coverage'
+CREATE TEMP TABLE verification_assertion (check_name text PRIMARY KEY, ok boolean NOT NULL CHECK (ok));
+-- כל בדיקה היא שורה: שם הבדיקה ותוצאה בוליאנית. אם תוצאה אחת היא false, ה־CHECK נכשל וכל הקובץ נכשל
+INSERT INTO verification_assertion VALUES
+ -- סכמת הביניים
+ ('pharmacy schema removed', NOT EXISTS (SELECT 1 FROM pg_namespace WHERE nspname = 'pharmacy')),   -- נמחקה בסוף Integrate.sql
+ -- טבלאות משותפות
+ ('patients', (SELECT count(*) = 3500 FROM patient)),                                    -- 3,000 מהמעבדה + 500 מבית המרקחת
+ ('doctors', (SELECT count(*) = 1000 FROM doctor)),                                      -- 500 + 500
+ ('pharmacy patients', (SELECT count(*) = 500 FROM patient WHERE wardid IS NOT NULL)),   -- רק למטופלי בית המרקחת יש מחלקה
+ ('pharmacy doctors', (SELECT count(*) = 500 FROM doctor WHERE nationalid IS NOT NULL)), -- רק לרופאי בית המרקחת יש nationalid
+ ('prescriptions', (SELECT count(*) = 20000 FROM prescription WHERE patientid IS NOT NULL AND doctorid IS NOT NULL)),   -- כל המרשמים ממופים
+ -- טבלאות בית המרקחת שהועברו: אף שורה לא אבדה
+ ('dispensing', (SELECT count(*) = 20000 FROM dispensing)),
+ ('drawn_from', (SELECT count(*) = 500 FROM drawn_from)),
+ ('fridgemed', (SELECT count(*) = 150 FROM fridgemed)),
+ ('specialmed', (SELECT count(*) = 150 FROM specialmed)),
+ ('regularmed', (SELECT count(*) = 200 FROM regularmed)),                                -- 200 + 150 + 150 = 500 תרופות
+ ('ward', (SELECT count(*) = 20 FROM ward)),
+ ('medwarehouse', (SELECT count(*) = 500 FROM medwarehouse)),
+ ('medication', (SELECT count(*) = 500 FROM medication WHERE ingredientid IS NOT NULL)), -- כל תרופה מחוברת לחומר פעיל
+ -- טבלאות המעבדה
+ ('testtype', (SELECT count(*) = 500 FROM testtype)),
+ ('labtechnician', (SELECT count(*) = 500 FROM labtechnician)),
+ ('testorder', (SELECT count(*) BETWEEN 1000 AND 2500 FROM testorder WHERE prescriptioncode IS NOT NULL)   -- הזמנות ניטור בטווח סביר
+           AND (SELECT count(*) = 5000 FROM testorder WHERE prescriptioncode IS NULL)),                   -- 5,000 ההזמנות המקוריות לא נגעו
+ ('labtest', (SELECT count(*) > 30000 FROM labtest)),                                    -- גדל מעבר למקור
+ ('testresult', (SELECT count(*) > 24000 FROM testresult)),
+ ('labalert', (SELECT count(*) > 3157 FROM labalert)),
+ -- שכבת הניטור
+ ('ingredient catalog', (SELECT count(*) = 28 FROM activeingredient)),
+ ('monitoring rules', (SELECT count(*) = 29 FROM monitoringrule)),
+ ('public RxNorm identifiers', (SELECT count(*) = 28 FROM activeingredient WHERE rxcui IS NOT NULL)),   -- בונוס B3
+ ('public LOINC mappings', (SELECT count(*) = 20 FROM testtype WHERE loinccode IS NOT NULL)),
+ -- שלמות
+ ('foreign keys', (SELECT count(*) >= 21 AND bool_and(convalidated) FROM pg_constraint
+                   WHERE contype = 'f' AND connamespace = 'public'::regnamespace)),     -- לפחות 21 FK, וכולם אומתו על הנתונים
+ -- מבטים
+ ('laboratory view', (SELECT count(*) FROM v_lab_results_overview) = (SELECT count(*) FROM testresult)),   -- המבט לא מאבד ולא מכפיל שורות
+ ('pharmacy view', (SELECT count(*) = 20000 FROM v_pharmacy_prescriptions)),            -- שורה לכל מרשם
+ ('monitoring view', (SELECT count(DISTINCT monitoring_status) >= 3 FROM v_medication_monitoring_compliance)),   -- יש לפחות 3 סטטוסים שונים
+ -- כללים עסקיים
+ ('license conflicts', (SELECT count(*) = 2 FROM integration_audit.conflict_log)),      -- בדיוק שתי התנגשויות רישיון
+ ('monitoring subject', NOT EXISTS (                                                     -- הזמנת ניטור שייכת לאותו מטופל ורופא כמו המרשם
+      SELECT 1 FROM testorder o JOIN prescription p USING (prescriptioncode)
+      WHERE o.patientid <> p.patientid OR o.doctorid <> p.doctorid)),
+ ('scheduled tests lack results', NOT EXISTS (                                           -- לבדיקה מתוכננת (עתידית) עוד אין תוצאה
+      SELECT 1 FROM testorder o JOIN labtest l USING (orderid) JOIN testresult r USING (labtestid)
+      WHERE o.prescriptioncode IS NOT NULL AND l.status = 'Scheduled'));
+TABLE verification_assertion;   -- TABLE x זה קיצור של SELECT * FROM x: מציג את כל 31 הבדיקות
+SELECT 'PASS' AS verification;  -- מגיעים לכאן רק אם כולן עברו
+```
+
+[הקובץ המקורי](DBProject_216217489_326335387/שלב%20ג/Verify.sql) · [פלט ההרצה](DBProject_216217489_326335387/שלב%20ג/audit/Verify.sql.log).
+
+#### fingerprint.sql — טביעת אצבע לכל טבלה
+
+```sql
+\pset format unaligned                 -- פלט פשוט בלי מסגרות, כדי שאפשר יהיה להשוות טקסט
+\pset tuples_only on                   -- בלי כותרות ובלי שורת סיכום
+SET timezone = 'UTC';                  -- אותו אזור זמן בכל מחשב, כדי שתאריכים יודפסו זהה
+SET datestyle = 'ISO, YMD';            -- אותו פורמט תאריך
+SET intervalstyle = 'postgres';        -- אותו פורמט למשכי זמן
+SELECT format(                         -- בונים שאילתת SQL כטקסט, אחת לכל טבלה
+  'SELECT %L || ''|'' || count(*) || ''|'' || md5(coalesce(string_agg(row_to_json(t)::text, E''\n'' ORDER BY %s), '''')) FROM %I.%I AS t',
+  -- הפלט לכל טבלה: שם|מספר שורות|MD5 של כל השורות כ־JSON, מחוברות בסדר ה־PK
+  tbl.relname,                                                             -- %L: שם הטבלה כמחרוזת
+  string_agg(format('t.%I', a.attname), ', ' ORDER BY k.ordinality),       -- %s: עמודות ה־PK, למיון קבוע
+  ns.nspname, tbl.relname)                                                 -- %I.%I: סכמה וטבלה
+FROM pg_constraint c JOIN pg_class tbl ON c.conrelid = tbl.oid            -- כל אילוצי ה־PK
+JOIN pg_namespace ns ON ns.oid = tbl.relnamespace
+CROSS JOIN LATERAL unnest(c.conkey) WITH ORDINALITY k(attnum, ordinality) -- העמודות של כל PK, בסדרן
+JOIN pg_attribute a ON a.attrelid = tbl.oid AND a.attnum = k.attnum
+WHERE ns.nspname = 'public' AND c.contype = 'p'                            -- רק טבלאות public עם PK
+GROUP BY ns.nspname, tbl.relname ORDER BY tbl.relname
+\gexec                                                                     -- \gexec: מריץ כל שאילתה שנבנתה
+```
+
+**למה זה הוכחה חזקה:** שינוי של ערך אחד בשורה אחת משנה את ה־MD5 של הטבלה. אם 19 הטביעות זהות בין שני מחשבים, או בין הבסיס לשחזור, הנתונים זהים עד רמת השדה. הסדר נקבע לפי ה־PK, כך שסדר פיזי שונה של השורות לא משנה את התוצאה.
+
+<a name="integration-partner-restore"></a>
+
+### אימות הבסיס המשולב במחשב של מוריה
+
+הבנייה והבדיקות שוחזרו במחשב השני (של מוריה כדורי) ב־6.12.2026 לפי [הוראות השחזור](DBProject_216217489_326335387/שלב%20ג/PARTNER_COMPUTER.md). Docker Desktop 29.5.3, Docker Compose v5.1.4, PostgreSQL 16.16 ו־pgAdmin 4 9.18, בפורטים 55433 ו־18081 ב־localhost. הפקודות של `stage-c.ps1` הורצו דרך סקריפט עוטף מקומי ששמר את הפלטים בתיקייה הזו.
+
+| בדיקה | תוצאה | ראיה |
+|---|---|---|
+| `.\stage-c.ps1 rebuild` | עבר. 19 הטבלאות נבנו מחדש מהגיבויים של שני האגפים | [rebuild.log](DBProject_216217489_326335387/שלב%20ג/audit/partner/rebuild.log) · [צילום הסביבה](DBProject_216217489_326335387/שלב%20ג/screenshots/partner/01-compose.png) · [פלט docker compose](DBProject_216217489_326335387/שלב%20ג/audit/partner/docker_compose.txt) |
+| `.\stage-c.ps1 verify` | 31 מתוך 31 בדיקות עברו | [verify.log](DBProject_216217489_326335387/שלב%20ג/audit/partner/verify.log) · [צילום](DBProject_216217489_326335387/שלב%20ג/screenshots/partner/02-verify.png) |
+| `.\stage-c.ps1 restore-test` | PASS. טביעות האצבע אחרי שחזור `backup3.dump` זהות | [restore_test.log](DBProject_216217489_326335387/שלב%20ג/audit/partner/restore_test.log) |
+| `.\stage-c.ps1 fingerprint -Machine moriya` | זהה לטביעה מהמחשב של נועה בכל 19 הטבלאות (0 הבדלים ב־Compare-Object) | [fingerprint_moriya.txt](DBProject_216217489_326335387/שלב%20ג/audit/partner/fingerprint_moriya.txt) · [השוואה](DBProject_216217489_326335387/שלב%20ג/audit/partner/fingerprint_comparison.txt) · [צילום](DBProject_216217489_326335387/שלב%20ג/screenshots/partner/03-fingerprint.png) |
+| שחזור ב־pgAdmin לבסיס `stage_c_restore_pgadmin` | Successfully completed, פורמט Custom עם No owner ו־No privileges | [צילום התהליך](DBProject_216217489_326335387/שלב%20ג/screenshots/partner/04-pgadmin-restore.png) |
+| ספירות ב־Query Tool | 20,000 מרשמים, 3,500 מטופלים, 1,000 רופאים, 27,647 תוצאות במבט המעבדה | [צילום](DBProject_216217489_326335387/שלב%20ג/screenshots/partner/05-pgadmin-counts.png) |
+| Verify וטביעות על הבסיס ששוחזר ב־pgAdmin | 31/31 עברו, 19 טבלאות זהות לבסיס המשולב | [pgadmin_restore_verify.log](DBProject_216217489_326335387/שלב%20ג/audit/partner/pgadmin_restore_verify.log) · [השוואה](DBProject_216217489_326335387/שלב%20ג/audit/partner/pgadmin_restore_fingerprint_comparison.txt) |
+
+את `backup3.dump` הכנסנו לתיקיית האחסון של pgAdmin עם `docker compose cp`, ומשם בחרנו אותו ב־Storage Manager בחלון ה־Restore.
+
+<a name="evidence-c"></a>
+
+## צילומי הרצה ותוצאות
+
+<a name="integration-photos"></a>
+
+### צילומי המבטים והשאילתות על הבסיס המשולב
+
+צילומי pgAdmin 4 9.19 הופקו מטעם נועה במחשב שלה ב־6.12.2026 על PostgreSQL 16.16 מקומי, בפורט 55433. המבטים ושש השאילתות הורצו ב־Query Tool על `hospital_integrated`. ביסוס המספרים וה־SQL המלא מופיעים ב־[דוח הפלטים](DBProject_216217489_326335387/שלב%20ג/audit/views_output.md) וב־[ViewQueries.sql](DBProject_216217489_326335387/שלב%20ג/ViewQueries.sql).
+
+| רכיב | צילום המבט | שאילתה ראשונה | שאילתה שנייה |
+|---|---|---|---|
+| מעבדה | [10 תוצאות](DBProject_216217489_326335387/שלב%20ג/screenshots/views/view-1.jpg) | [לוח חודשי, 10 שורות](DBProject_216217489_326335387/שלב%20ג/screenshots/views/query-1-1.jpg) | [5 רופאים](DBProject_216217489_326335387/שלב%20ג/screenshots/views/query-1-2.jpg) |
+| בית המרקחת | [10 מרשמים](DBProject_216217489_326335387/שלב%20ג/screenshots/views/view-2.jpg) | [פילוח חודשי, 10 שורות](DBProject_216217489_326335387/שלב%20ג/screenshots/views/query-2-1.jpg) | [מצב אצוות ומלאי, 10 שורות](DBProject_216217489_326335387/שלב%20ג/screenshots/views/query-2-2.jpg) |
+| ניטור חוצה אגפים | [10 דרישות בדיקה](DBProject_216217489_326335387/שלב%20ג/screenshots/views/view-3.jpg) | [עמידה בניטור, 10 שורות](DBProject_216217489_326335387/שלב%20ג/screenshots/views/query-3-1.jpg) | [תוצאות חריגות, 10 שורות](DBProject_216217489_326335387/שלב%20ג/screenshots/views/query-3-2.jpg) |
+
+#### שחזור ב־pgAdmin
+
+שחזרנו את `backup3.dump` בפורמט Custom לבסיס ריק בשם `stage_c_restore_pgadmin`, עם אפשרויות No owner ו־No privileges. תהליך השחזור הסתיים ב־Finished. ב־Query Tool התקבלו 3,500 מטופלים, 1,000 רופאים, 20,000 מרשמים ו־27,647 תוצאות במבט המעבדה. כל 31 בדיקות Verify עברו, וטביעות האצבע של כל 19 הטבלאות העסקיות תאמו לבסיס המשולב. [צילום התהליך](DBProject_216217489_326335387/שלב%20ג/screenshots/pgadmin/restore.jpg) · [צילום הספירות](DBProject_216217489_326335387/שלב%20ג/screenshots/pgadmin/counts.jpg) · [פלט Verify](DBProject_216217489_326335387/שלב%20ג/audit/restore_pgadmin_verify.log) · [השוואת טביעות](DBProject_216217489_326335387/שלב%20ג/audit/restore_pgadmin_fingerprint_comparison.txt).
+
+#### Query Lab
+
+ממשק Streamlit הציג שאלה בעברית על מעקב HbA1c למרשמי מטפורמין, SQL, 20 שורות, זמן ריצה ותוכנית EXPLAIN. ההרצה התבצעה במצב לא מקוון דרך תצוגות ההדגמה. [צילום ההרצה](DBProject_216217489_326335387/שלב%20ג/screenshots/query-lab/offline.jpg).
+
+[לתוכן העניינים](#contents)
+
+<a name="extensions"></a>
+
+## הרחבות והדגמות
+
+<a name="bonus-overview"></a>
+
+### הרחבות והדגמות על הבסיס המשולב
+
+| בונוס | מה זה | למה זה מרשים | ראיה |
+|---|---|---|---|
+| **B1** שחזור בפקודה אחת בשני מחשבים | `.\stage-c.ps1 rebuild` בונה הכול מאפס ב־Docker | אותה תוצאה בדיוק בשני מחשבים, מוכח בטביעות אצבע | [נועה](DBProject_216217489_326335387/שלב%20ג/audit/fingerprint_noa.txt) · [מוריה](#integration-partner-restore) |
+| **B2** מנוע הינדוס לאחור | קוד Python שמפיק את התרשימים מהקטלוג ובודק אותם | האלגוריתם לא רק כתוב, הוא רץ ונבדק | [דוח](DBProject_216217489_326335387/שלב%20ג/reverse_engineering/roundtrip_report.md) |
+| **B3** נתוני ייחוס אמיתיים מהאינטרנט | 28 מזהי RxCUI וסיווגי ATC, ו־20 קודי LOINC | מזהים ציבוריים אמיתיים מ־NLM ומ־openFDA, עם תיעוד מקור לכל ערך | [מקורות](#bonus-real-data) |
+| **B4** ניטור חוצה אגפים | מרשם → הזמנת בדיקה → תוצאה → התראה | הופך שתי מערכות למערכת אחת | [דוגמה](#bonus-monitoring) |
+| **B5** הרשאות דרך מבטים | תפקידים שרואים רק את המבט שלהם, ו־CHECK OPTION | אבטחה ברמת בסיס הנתונים | [פלט](DBProject_216217489_326335387/שלב%20ג/bonus/security/demo.log) |
+| **B6** מבט ממומש | 13.7 ms → 0.03 ms | מראה הבנה של ביצועים | [מדידות](#bonus-mview) |
+| **B7** מעבדת שאילתות | שאלה בעברית → SQL → תוצאה ותוכנית EXPLAIN | ממשק Streamlit שמריץ רק SQL שנבדק מראש, עם משתמש לקריאה בלבד | [הוראות](#bonus-query-lab) · [צילום](DBProject_216217489_326335387/שלב%20ג/screenshots/query-lab/offline.jpg) |
+| **B8** טבלאות זרות (FDW) | שיטה א׳ של המרצה, כהדגמה על שני שרתים | השוואה מעשית בין שיטות האינטגרציה | [הדגמה](#bonus-fdw) |
+| **B9** CI ב־GitHub Actions | בכל push שרת של GitHub בונה, בודק ומשחזר | בדיקה אוטומטית בכל שינוי | [workflow](.github/workflows/stage-c-integration.yml) |
+| **B10** תרשימים ב־GitHub | גרסאות Mermaid שמוצגות ישירות בדוח | הדוח קריא בלי לפתוח קבצים | למעלה בדוח |
+| **B11** סרטון האינטגרציה | שמונת השלבים של `Integrate.sql` כאנימציה של 27 שניות | רואים את האינטגרציה קורית, עם המספרים האמיתיים | [GIF](DBProject_216217489_326335387/שלב%20ג/bonus/visual/images/integration-movie.gif) · [MP4](DBProject_216217489_326335387/שלב%20ג/bonus/visual/images/integration-movie.mp4) |
+| **B12** חוקר אינטראקטיבי | דף HTML אחד שעובד בלי אינטרנט: סרטון שאפשר לעצור, מפת סכמה לחיצה ותרשימים עם ריחוף | אפשר לפתוח בהגנה ולענות על שאלות מתוך הנתונים | [explorer/index.html](DBProject_216217489_326335387/שלב%20ג/bonus/visual/explorer/index.html) |
+| **B13** מסע דרישות הניטור | תרשים Sankey של 10,458 דרישות ניטור: תרופה → בדיקה → תוצאה → התראה | מראה בתמונה אחת למה צריך את שני האגפים יחד | [תמונה](DBProject_216217489_326335387/שלב%20ג/bonus/visual/images/monitoring-sankey.png) |
+| **B14** מטופלת אחת, שני אגפים | ציר זמן של מטופלת: מרשמים ותוצאות מעבדה על אותו ציר | הסיפור של מטופלת אחת, שלפני האינטגרציה היה מפוצל בין שני בסיסים | [תמונה](DBProject_216217489_326335387/שלב%20ג/bonus/visual/images/patient-360.png) |
+| **B15** מפות חום | מרשמים לפי מחלקה וחודש, ועמידה בניטור לפי מחלקה וחומר פעיל | מוצא איפה הניטור נכשל | [מחלקה × חודש](DBProject_216217489_326335387/שלב%20ג/bonus/visual/images/heatmap-ward-month.png) · [עמידה](DBProject_216217489_326335387/שלב%20ג/bonus/visual/images/heatmap-compliance.png) |
+| **B16** גלקסיית האינטגרציה | כל הבסיס המשולב כגרף תלת־ממדי של 5,548 ישויות ו־69,447 קשרים: שתי גלקסיות נפרדות, והגשר שהאינטגרציה בונה ביניהן. Galaxy.sql מוכיח את זה ב־pgAdmin בחיפוש בגרף עם `WITH RECURSIVE` | הוכחה בגרף שלפני האינטגרציה אין אף מסלול בין האגפים ואחריה כל ישות מקושרת נגישה מכל ישות, ומסלול קצר ביותר בין כל שתי ישויות ב־SQL | [דף](DBProject_216217489_326335387/שלב%20ג/bonus/galaxy/galaxy.html) · [SQL](DBProject_216217489_326335387/שלב%20ג/bonus/galaxy/Galaxy.sql) · [GIF](DBProject_216217489_326335387/שלב%20ג/bonus/galaxy/images/galaxy-movie.gif) |
+
+#### B3 — נתונים אמיתיים
+
+`fetch_reference_data.py` שולף מהממשקים הציבוריים של הספרייה הרפואית הלאומית של ארה״ב (RxNorm, RxClass, Clinical Tables) ומ־openFDA. הפלט נשמר ב־CSV וב־`manifest.json` עם כתובות, זמנים וטביעות SHA-256. הבנייה קוראת את `RealReferenceData.sql` מהמאגר, ולכן היא עובדת גם בלי אינטרנט.
+
+```sql
+-- מזהים ציבוריים מאומתים. קוד ATC נשמר רק כשהממשק החזיר סיווג אחד חד־משמעי
+BEGIN;
+UPDATE activeingredient SET rxcui='6809', atccode='A10BA', atcclassname='Biguanides' WHERE ingredientname='metformin';
+--                          ↑ מזהה RxNorm   ↑ קוד ATC      ↑ קבוצת הסיווג              ↑ איזה חומר מעדכנים
+UPDATE activeingredient SET rxcui='1191', atccode=NULL, atcclassname=NULL WHERE ingredientname='aspirin';
+-- לאספירין יש כמה סיווגי ATC, ולכן הקוד נשאר NULL במקום לנחש
+```
+
+#### B5 — הרשאות דרך מבטים
+
+```sql
+-- יוצרים שלושה תפקידים בלי הרשאת התחברות (NOLOGIN), רק אם הם לא קיימים
+SELECT format('CREATE ROLE %I NOLOGIN', role_name)
+FROM (VALUES ('lab_staff'), ('pharmacy_staff'), ('integration_auditor')) AS wanted(role_name)
+WHERE NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = role_name)
+\gexec
+
+GRANT USAGE ON SCHEMA public TO lab_staff, pharmacy_staff, integration_auditor;   -- מותר "להיכנס" לסכמה
+REVOKE ALL ON ALL TABLES IN SCHEMA public FROM lab_staff, pharmacy_staff, integration_auditor;   -- אסור לגעת ישירות בטבלאות
+GRANT SELECT ON v_lab_results_overview TO lab_staff;            -- צוות המעבדה רואה רק את מבט המעבדה
+GRANT SELECT ON v_pharmacy_prescriptions TO pharmacy_staff;     -- צוות בית המרקחת רק את המבט שלו
+GRANT SELECT ON v_lab_results_overview, v_pharmacy_prescriptions, v_medication_monitoring_compliance TO integration_auditor;   -- המבקר רואה הכול
+
+CREATE OR REPLACE VIEW v_open_lab_alerts AS                     -- מבט פשוט על טבלה אחת, ולכן אפשר לעדכן דרכו
+SELECT alertid, severity, createdat, status FROM labalert WHERE status = 'Open'
+WITH LOCAL CHECK OPTION;                                        -- אסור לשנות שורה כך שתצא מתנאי המבט (status חייב להישאר Open)
+GRANT SELECT ON v_open_lab_alerts TO lab_staff;                 -- צוות המעבדה רשאי רק לקרוא את המבט הזה
+```
+
+**מה ההדגמה ([Demo.sql](DBProject_216217489_326335387/שלב%20ג/bonus/security/Demo.sql)) מראה:**
+
+1. `SET ROLE lab_staff` ואז קריאה מ־`v_lab_results_overview`: מצליחה ומחזירה תוצאה.
+2. `has_table_privilege` מחזיר false גם לטבלה `prescription` וגם למבט של בית המרקחת.
+3. `SELECT` ישיר מ־`prescription` נכשל בשגיאה 42501 (permission denied).
+4. אחרי `RESET ROLE`, בתוך טרנזקציה: עדכון התראה דרך `v_open_lab_alerts` ל־Resolved נכשל בשגיאה 44000 (new row violates check option), כי השורה הייתה יוצאת מתנאי המבט. ואז ROLLBACK.
+
+[הפלט המלא](DBProject_216217489_326335387/שלב%20ג/bonus/security/demo.log).
+
+#### B6 — מבט ממומש
+
+```sql
+BEGIN;                                                          -- הכול בתוך טרנזקציה שמבוטלת בסוף, כדי לא לשנות את הגיבוי
+CREATE MATERIALIZED VIEW mv_ward_month_pharmacy_stats AS SELECT * FROM v_ward_month_pharmacy_stats;   -- התוצאה נשמרת על הדיסק
+CREATE INDEX ON mv_ward_month_pharmacy_stats(month, wardtype);  -- למבט ממומש אפשר להוסיף אינדקס, למבט רגיל לא
+REFRESH MATERIALIZED VIEW mv_ward_month_pharmacy_stats;         -- מחשב מחדש. בלי זה הוא לא רואה שינויים בטבלאות
+\echo 'Original view (3 runs)'
+SELECT 'EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM v_ward_month_pharmacy_stats WHERE month = DATE ''2026-10-01'''
+FROM generate_series(1, 3)                                      -- generate_series מייצר 3 שורות, כלומר 3 עותקים של הפקודה
+\gexec                                                          -- \gexec מריץ כל שורה כפקודה: שלוש מדידות של המבט הרגיל
+\echo 'Materialized view (3 runs)'
+SELECT 'EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM mv_ward_month_pharmacy_stats WHERE month = DATE ''2026-10-01'''
+FROM generate_series(1, 3)
+\gexec                                                          -- ושלוש מדידות של המבט הממומש
+ROLLBACK;                                                       -- המבט הממומש נמחק, הבסיס נשאר זהה לגיבוי
+```
+
+| דרך | הרצה 1 | הרצה 2 | הרצה 3 |
+|---|---:|---:|---:|
+| מבט רגיל | 30.587 ms | 13.831 ms | 13.701 ms |
+| מבט ממומש | 0.093 ms | 0.036 ms | 0.027 ms |
+
+**ההסבר:** מבט רגיל הוא שאילתה שמורה, ובכל קריאה הוא מצרף ומסכם 20,000 מרשמים מחדש. מבט ממומש שומר את התוצאה המסוכמת כטבלה עם אינדקס. המחיר: הנתונים בו לא מתעדכנים עד `REFRESH`. ההרצה הראשונה איטית יותר בשתי החלופות, כי הנתונים עוד לא בזיכרון המטמון.
+
+#### B7 — מעבדת שאילתות
+
+שואלים שאלה בעברית, למשל "אילו מרשמי מטפורמין לא קיבלו בדיקת HbA1c בזמן". היישום מתאים לה אחת מ־12 תבניות SQL שנבדקו מראש, לפי מילות מפתח או בעזרת Gemini (אופציונלי). אחר כך הוא מציג את ה־SQL, הסבר, תוצאה, זמן ריצה ותוכנית EXPLAIN.
+
+**החלטת אבטחה מכוונת:** המודל לא כותב SQL חופשי. הוא רק בוחר מזהה תבנית מרשימה סגורה, ולכן רק SQL שנבדק מגיע לבסיס. היישום רואה רק שלושה מבטים מצומצמים בלי שמות ותעודות זהות, וכל תוצאה מוגבלת ל־200 שורות. מצב ברירת המחדל עובד בלי מודל, וחיבור Gemini ממתין למפתח.
+
+```sql
+ALTER ROLE query_lab_reader SET default_transaction_read_only = on;   -- המשתמש של היישום לא יכול לשנות נתונים
+ALTER ROLE query_lab_reader SET statement_timeout = '5s';             -- שאילתה ארוכה מ־5 שניות נעצרת
+ALTER ROLE query_lab_reader SET search_path = pg_catalog, query_lab;  -- רואה רק את הסכמה query_lab
+CREATE OR REPLACE VIEW query_lab.pharmacy AS                          -- מבט מצומצם: בלי שמות ובלי תעודות זהות
+SELECT dateissued, wardtype, medname, medication_type, prescription_status, dispensestatus,
+       date_anomaly, quantityinstock, minimumthreshold, expirationdate
+FROM public.v_pharmacy_prescriptions;
+REVOKE ALL ON SCHEMA public FROM query_lab_reader;                    -- אין גישה לטבלאות המקור
+```
+
+ניסיון DELETE דרך המשתמש הזה נדחה בשרת. [בדיקות הניתוב](DBProject_216217489_326335387/שלב%20ג/bonus/query_lab/routing_tests.txt) · [הדגמה](DBProject_216217489_326335387/שלב%20ג/bonus/query_lab/DEMO.md).
+
+#### B8 — טבלאות זרות (FDW)
+
+```sql
+CREATE EXTENSION IF NOT EXISTS postgres_fdw;                    -- הרחבה שמאפשרת לקרוא טבלאות משרת PostgreSQL אחר
+CREATE SERVER IF NOT EXISTS pharmacy_peer FOREIGN DATA WRAPPER postgres_fdw
+  OPTIONS (host :'peer_host', port :'peer_port', dbname 'pharmacy_peer');   -- הגדרת השרת המרוחק
+CREATE USER MAPPING IF NOT EXISTS FOR CURRENT_USER SERVER pharmacy_peer
+  OPTIONS (user :'peer_user', password :'peer_password');       -- עם איזה משתמש מתחברים אליו
+IMPORT FOREIGN SCHEMA public LIMIT TO (patient) FROM SERVER pharmacy_peer INTO pharmacy_remote;   -- יוצר טבלה זרה מקומית שמצביעה על patient המרוחקת
+
+SELECT count(*) AS national_id_overlap                          -- כמה מטופלים משותפים? התוצאה: 0
+FROM public.patient l JOIN pharmacy_remote.patient p ON l.idnumber = btrim(p.id);
+EXPLAIN (VERBOSE, ANALYZE)                                      -- התוכנית מראה Foreign Scan
+SELECT id FROM pharmacy_remote.patient WHERE id = '000000000';  -- ו־Pushdown: ה־WHERE נשלח לשרת המרוחק
+```
+
+| שיטה | יתרון | שיקול |
+|---|---|---|
+| א׳ FDW | הנתונים נשארים במקום, וקוראים אותם ב־SQL משרת אחר | תלוי בזמינות השרת המרוחק ובעלות העברת הנתונים |
+| ב׳ Migration | כל הנתונים מקומיים, ואפשר לתכנן מחדש | מעתיקים את כל הנתונים וממפים את כל המבנים |
+| ג׳ שינוי טבלאות משוחזרות (שלנו) | שאילתות, אילוצים וגיבויים ממשיכים לעבוד | דורש מיפוי זהיר של ישויות משותפות |
+
+#### B9 — CI
+
+[ה־workflow](.github/workflows/stage-c-integration.yml) רץ בכל push שנוגע בתיקיית שלב ג׳. שרת Ubuntu של GitHub מריץ את בדיקות ה־unittest של ההינדוס לאחור ושל מעבדת השאילתות, ואת `check_diagrams.py`. אחר כך הוא מריץ `rebuild`, `verify`, `replay` ו־`restore-test`, ובסוף משווה את טביעת האצבע שלו ל־`fingerprint_noa.txt`. אם יש הבדל אחד, הבנייה נכשלת. היומנים נשמרים כקובץ מצורף להרצה. התג בראש הדוח מראה את תוצאת ההרצה האחרונה.
+
+#### B11–B15 — בונוסים חזותיים
+
+![סרטון האינטגרציה](DBProject_216217489_326335387/שלב%20ג/bonus/visual/images/integration-movie.gif)
+
+הסרטון מראה את `Integrate.sql` שלב אחרי שלב: שני בסיסים נפרדים, שחזור לבסיס אחד, העברת תשע טבלאות ב־`ALTER TABLE … SET SCHEMA`, מיזוג מטופלים ורופאים, מיפוי המפתחות של המרשם ושכבת הניטור. הוא נוצר מקוד, לא צולם: פונקציה אחת מציירת SVG לכל רגע, ו־Chrome בלי חלון מצלם 675 פריימים. מאותה פונקציה עובד הסרטון האינטראקטיבי בחוקר.
+
+| | |
+|---|---|
+| ![Sankey](DBProject_216217489_326335387/שלב%20ג/bonus/visual/images/monitoring-sankey.png) | ![מטופלת אחת](DBProject_216217489_326335387/שלב%20ג/bonus/visual/images/patient-360.png) |
+| **B13.** 34.9% מהבדיקות בוצעו בזמן ו־47.6% לא בוצעו. לכל אחת מ־725 התוצאות החריגות נפתחה התראה, ואף אחת לא טופלה | **B14.** Shira Yitzhaki ממחלקת דיאליזה: 19 מרשמים עם חובת ניטור, 24 תוצאות מעבדה, 6 חריגות |
+| ![מחלקה × חודש](DBProject_216217489_326335387/שלב%20ג/bonus/visual/images/heatmap-ward-month.png) | ![עמידה בניטור](DBProject_216217489_326335387/שלב%20ג/bonus/visual/images/heatmap-compliance.png) |
+| **B15.** קרדיולוגיה וגריאטריה הכי עמוסות | **B15.** עמידה בניטור לפי מחלקה וחומר פעיל, ממוצע 42.3% |
+
+כל המספרים נשלפו מ־`hospital_integrated` בשאילתות SELECT בלבד ([VisualData.sql](DBProject_216217489_326335387/שלב%20ג/bonus/visual/VisualData.sql)). שום קובץ הגשה לא שונה, וטביעות האצבע של הטבלאות זהות לגיבוי. [ההסבר המלא והוראות ההפקה](#bonus-visual).
+
+#### B16 — גלקסיית האינטגרציה
+
+![גלקסיית האינטגרציה](DBProject_216217489_326335387/שלב%20ג/bonus/galaxy/images/galaxy-movie.gif)
+
+כל ישות בבסיס המשולב היא כוכב וכל קשר הוא קו: 3,500 מטופלים, 1,000 רופאים, 500 סוגי בדיקות, 500 תרופות, 20 מחלקות ו־28 חומרים פעילים. לפני האינטגרציה יש שתי גלקסיות, ואף קו לא עובר ביניהן. אחרי האינטגרציה 13 בדיקות־שער, 28 חומרים פעילים ו־3,464 קשרים חדשים בונים גשר. [galaxy.html](DBProject_216217489_326335387/שלב%20ג/bonus/galaxy/galaxy.html) נפתח בלחיצה כפולה וגם בלי אינטרנט: מסובבים, מעבירים בין לפני לאחרי, ומקבלים מסלול קצר ביותר בין כל שתי ישויות.
+
+[Galaxy.sql](DBProject_216217489_326335387/שלב%20ג/bonus/galaxy/Galaxy.sql) מוכיח את אותו הדבר בשבע שאילתות SELECT להרצה ב־pgAdmin. חיפוש בגרף עם `WITH RECURSIVE` מראה שלפני האינטגרציה מ־Uri Cohen (מעבדה) אפשר להגיע ל־3,620 ישויות ולאף ישות של בית המרקחת, ואחריה לכל 5,168 הישויות המקושרות, בלי יותר מ־6 צעדים. המסלול Uri Cohen → CA Calcium → calcitonin → Calcitonin 2 שהדף מצייר יוצא בדיוק אותו דבר גם ב־SQL. הכול לקריאה בלבד, וטביעות האצבע של הבסיס לא השתנו. [ההסבר המלא](#bonus-galaxy).
+
+<a name="bonus-fdw"></a>
+
+### הדגמת טבלאות זרות
+
+בדיקת הצטלבות מזהי מטופלים בוצעה עם שני שרתי PostgreSQL נפרדים ב־localhost, בפורטים 55433 ו־55434. התקבלו אפס מזהים משותפים. EXPLAIN הציג Foreign Scan, ובשאילתת הסינון הודגם Pushdown באמצעות Remote SQL עם WHERE. [פלט](DBProject_216217489_326335387/שלב%20ג/bonus/fdw/demo.log).
+
+ב־Docker הגדירו FDW_PASSWORD במשתנה סביבה והריצו מתיקייה זו:
+
+```powershell
+docker compose up -d
+docker compose exec -T lab_server pg_restore -U peer -d lab_peer --no-owner --no-privileges --exit-on-error /inputs/lab.dump
+docker compose exec -T pharmacy_server pg_restore -U peer -d pharmacy_peer --no-owner --no-privileges --exit-on-error /inputs/pharmacy.dump
+docker compose exec -T lab_server psql -U peer -d lab_peer -v peer_host=pharmacy_server -v peer_port=5432 -v peer_user=peer -v "peer_password=$env:FDW_PASSWORD" -f /demo/Demo.sql
+```
+
+| שיטה | יתרון | שיקול |
+|---|---|---|
+| א׳ FDW | המקור נגיש ב־SQL משרת אחר | זמינות השרת המרוחק ועלות העברת מידע |
+| ב׳ Migration | כל הנתונים מקומיים ואפשר לתכנן מחדש | העתקת נתונים ומיפוי של כל המבנים |
+| ג׳ שינוי טבלאות משוחזרות | המשכיות השאילתות, האילוצים והגיבויים | נדרש מיפוי זהיר של ישויות משותפות |
+
+בהרצה המקומית, צירוף המקורות באותו שרת לקח 7.643 ms לעומת 6.358 ms דרך FDW. אלו מדידות יחידות. [תוכנית ביצוע מקומית](DBProject_216217489_326335387/שלב%20ג/bonus/fdw/local_comparison.log).
+
+<a name="bonus-galaxy"></a>
+
+### מימוש והפקת גלקסיית האינטגרציה
+
+כל הבסיס המשולב כגרף אחד בתלת־ממד: **5,548 ישויות** (מטופלים, רופאים, סוגי בדיקות, תרופות, מחלקות וחומרים פעילים) ו־**69,447 קשרים** ביניהן. לפני האינטגרציה רואים שתי גלקסיות נפרדות, בלי אף קשר ביניהן. לוחצים על "הפעל" ורואים את האינטגרציה בונה גשר: 13 בדיקות־שער ששני העולמות חולקים, 28 חומרים פעילים חדשים ו־3,464 קשרים חדשים.
+
+לצד התמונה יש הוכחה. הקובץ [Galaxy.sql](DBProject_216217489_326335387/שלב%20ג/bonus/galaxy/Galaxy.sql) מוכיח את אותו הדבר בשבע שאילתות SELECT שרצות ב־pgAdmin. השאילתות מחפשות בגרף בעזרת `WITH RECURSIVE`, כלומר חיפוש לרוחב (BFS) שכתוב כולו ב־SQL: מה אפשר להשיג ממטופל אחד לפני האינטגרציה ומה אחריה, כמה צעדים מפרידים בין כל שתי ישויות, ומה המסלול הקצר ביותר ביניהן.
+
+הכול נשלף מ־`hospital_integrated` (הבסיס של `backup3`) בשאילתות קריאה בלבד. שום קובץ אחר בפרויקט לא שונה, ושום אובייקט לא נוצר בבסיס.
+
+![גלקסיית האינטגרציה](DBProject_216217489_326335387/שלב%20ג/bonus/galaxy/images/galaxy-movie.gif)
+
+[הסרטון ב־MP4](DBProject_216217489_326335387/שלב%20ג/bonus/galaxy/images/galaxy-movie.mp4) (24 שניות, 960×540)
+
+---
+
+#### מה יש בתיקייה
+
+| קובץ | מה הוא עושה |
+|---|---|
+| [galaxy.html](DBProject_216217489_326335387/שלב%20ג/bonus/galaxy/galaxy.html) | **הדף.** קובץ אחד (862 KB) שעובד בלי אינטרנט: הגרף, הגופן והתוצאות של Galaxy.sql מוטמעים בתוכו. פותחים בלחיצה כפולה |
+| [Galaxy.sql](DBProject_216217489_326335387/שלב%20ג/bonus/galaxy/Galaxy.sql) | **ההוכחה ב־SQL.** שבעה סעיפים, כל אחד SELECT אחד, להרצה ב־pgAdmin על `hospital_integrated` |
+| [GalaxyData.sql](DBProject_216217489_326335387/שלב%20ג/bonus/galaxy/GalaxyData.sql) | אותו גרף כ־JSON: הישויות, הקשרים וההתראות הפתוחות, בשביל הדף |
+| [extract_data.py](DBProject_216217489_326335387/שלב%20ג/bonus/galaxy/extract_data.py) | מריץ את GalaxyData.sql ואת כל סעיפי Galaxy.sql בטרנזקציה לקריאה בלבד, ובודק שהגרף של הדף זהה לספירות של Galaxy.sql |
+| [layout.c](DBProject_216217489_326335387/שלב%20ג/bonus/galaxy/layout.c), [layout.py](DBProject_216217489_326335387/שלב%20ג/bonus/galaxy/layout.py) | פריסה בתלת־ממד: אלגוריתם כוחות (Fruchterman–Reingold) בשפת C על הקשרים של כל עולם |
+| [build.py](DBProject_216217489_326335387/שלב%20ג/bonus/galaxy/build.py), [src/galaxy.template.html](DBProject_216217489_326335387/שלב%20ג/bonus/galaxy/src/galaxy.template.html) | בניית הדף. הגופן Rubik נלקח מהבונוס החזותי ([../visual/src/vendor](DBProject_216217489_326335387/שלב%20ג/bonus/visual/src/vendor)) |
+| [render.py](DBProject_216217489_326335387/שלב%20ג/bonus/galaxy/render.py) | הסרטון והתמונות: Chrome בלי חלון מצייר כל פריים, ו־ffmpeg מחבר אותם |
+| [data/](DBProject_216217489_326335387/שלב%20ג/bonus/galaxy/data/) | מה שנשלף מהבסיס: `nodes.json`, `links.json`, `alerts.json`, `sql_results.json`, ו־`layout.json` |
+| [images/](DBProject_216217489_326335387/שלב%20ג/bonus/galaxy/images/) | הסרטון (GIF ו־MP4), תמונות לפני, אחרי ומסלול, וצילום של הדף |
+
+---
+
+#### איך פותחים ובודקים
+
+**את הדף:** לחיצה כפולה על `galaxy.html`. הוא נפתח במצב "לפני".
+
+| פעולה | מה קורה |
+|---|---|
+| **▶ הפעל את האינטגרציה** | חמש שניות של מעבר: העולמות מתקרבים, 13 בדיקות־השער יוצאות מהמעבדה לעמודה באמצע, החומרים הפעילים מופיעים, והגשרים הסגולים נדלקים |
+| המחוון לפני ↔ אחרי | כל מצב ביניים, ידנית |
+| גרירה, גלגלת | סיבוב וזום |
+| ריחוף על כוכב | שם, סוג, עולם, מפתח ומספר קשרים. על בדיקת־שער גם כמה מטופלי מעבדה וכמה מטופלי בית מרקחת משתמשים בה, וכמה התראות פתוחות יש עליה |
+| לחיצה על כוכב, ואז על עוד אחד | מסלול קצר ביותר ביניהם. **במצב "לפני" אין מסלול בין העולמות**, ובמצב "אחרי" יש |
+| **העתק SQL ל־pgAdmin** | מעתיק את סעיף G5 של Galaxy.sql עם שתי הישויות שנבחרו. מדביקים ב־Query Tool ומקבלים בדיוק את אותו מסלול |
+| **📜 ההוכחות ב־SQL** | טבלאות התוצאה של כל שבעת הסעיפים |
+| תיבות הסימון | הצגה והסתרה של קשרי המעבדה, קשרי בית המרקחת, גשרי האינטגרציה, 725 ההתראות הפתוחות והתוויות |
+
+**את ה־SQL:** ב־pgAdmin פותחים Query Tool על `hospital_integrated` (Stage C PostgreSQL), טוענים את [Galaxy.sql](DBProject_216217489_326335387/שלב%20ג/bonus/galaxy/Galaxy.sql), מסמנים סעיף אחד, מהשורה `-- @g…` עד הנקודה־פסיק, ולוחצים Execute. כל סעיף לוקח בין עשירית שנייה לשלוש שניות.
+
+---
+
+#### הגרף
+
+**ישויות (צמתים).** לכל ישות יש מפתח קצר ועולם מוצא:
+
+| מפתח | ישות | עולם | איך יודעים מאיזה עולם היא | כמה |
+|---|---|---|---|---|
+| `P:<patientid>` | מטופל | מעבדה / בית מרקחת | הגיע עם מחלקה (`wardid`) מבית המרקחת ב־Integrate.sql, אחרת מעבדה | 3,000 + 500 |
+| `D:<doctorid>` | רופא | מעבדה / בית מרקחת | הגיע עם תעודת זהות (`nationalid`) מבית המרקחת, אחרת מעבדה | 500 + 500 |
+| `T:<testtypeid>` | סוג בדיקה | מעבדה | | 500 |
+| `M:<medicationcode>` | תרופה | בית מרקחת | | 500 |
+| `W:<wardid>` | מחלקה | בית מרקחת | | 20 |
+| `I:<ingredientid>` | חומר פעיל | נוצר באינטגרציה | `activeingredient` נוספה ב־Integrate.sql | 28 |
+
+**קשרים (קשתות).** כל קשר שייך לעולם שיצר אותו:
+
+| עולם | קשר | מאיפה | כמה |
+|---|---|---|---|
+| מעבדה | מטופל–סוג בדיקה, מטופל–רופא | ההזמנות של המעבדה עצמה (`testorder` בלי `prescriptioncode`) ו־`labtest` | 27,000 |
+| בית מרקחת | מטופל–רופא, מטופל–תרופה, מטופל–מחלקה | `prescription`, `patient.wardid` | 38,983 |
+| **אינטגרציה** | תרופה–חומר פעיל, חומר פעיל–סוג בדיקה, מטופל בית מרקחת–סוג בדיקה | `medication.ingredientid`, `monitoringrule`, הזמנות עם `prescriptioncode` | **3,464** |
+
+---
+
+#### מה Galaxy.sql מוכיח
+
+התוצאות כאן הן הפלט האמיתי על `hospital_integrated` (הן נשמרות גם ב־[data/sql_results.json](DBProject_216217489_326335387/שלב%20ג/bonus/galaxy/data/sql_results.json)).
+
+##### G1 — לפני האינטגרציה: שני עולמות בלי שום דבר משותף
+
+| ישות | מהמעבדה | מבית המרקחת | בשני העולמות | נוצרו באינטגרציה |
+|---|---:|---:|---:|---:|
+| מטופלים | 3,000 | 500 | **0** | 0 |
+| רופאים | 500 | 500 | **0** | 0 |
+| סוגי בדיקות | 500 | 0 | 0 | 0 |
+| תרופות | 0 | 500 | 0 | 0 |
+| מחלקות | 0 | 20 | 0 | 0 |
+| חומרים פעילים | 0 | 0 | 0 | 28 |
+
+"בשני העולמות" הוא מטופל שיש לו גם הזמנת מעבדה מקורית וגם מרשם, או רופא שגם הזמין בדיקה וגם רשם מרשם. אין אף אחד כזה. זה מתאים ל־[audit/counts.md](DBProject_216217489_326335387/שלב%20ג/audit/counts.md): 3,000 + 500 = 3,500 מטופלים, כי אף תעודת זהות של בית המרקחת לא נמצאה במעבדה.
+
+##### G2 — הגשר שהאינטגרציה בנתה
+
+| גשר | כמה | נבנה ב־ |
+|---|---:|---|
+| תרופה → חומר פעיל | 500 | IntegrationData.sql |
+| חומר פעיל → סוג בדיקה (כלל ניטור) | 29 | IntegrationData.sql |
+| מרשם → הזמנת בדיקה | 1,857 | `testorder.prescriptioncode` |
+| בדיקות מעבדה למטופלי בית מרקחת | 4,177 | `labtest` |
+| זוגות שונים של מטופל בית מרקחת → סוג בדיקה | 2,935 | קשתות הגרף |
+| בדיקות־שער ששני העולמות משתמשים בהן | 13 | |
+| התראות פתוחות על תוצאות ניטור חריגות | 725 | `v_medication_monitoring_compliance` + `labalert` |
+
+##### G3 — ההוכחה בחיפוש בגרף (`WITH RECURSIVE`)
+
+מתחילים ממטופל אחד ומתפשטים לאורך הקשרים עד שאין יותר ישויות חדשות. "לפני" משתמש רק בקשרי המעבדה ובית המרקחת. "אחרי" משתמש בכל הקשרים.
+
+| תרחיש | מעבדה | בית מרקחת | אינטגרציה | הושגו | מתוך המקושרות |
+|---|---:|---:|---:|---:|---:|
+| לפני, מ־Uri Cohen (מטופל מעבדה, `P:17`) | 3,620 | **0** | 0 | 3,620 | 70.0% |
+| לפני, מ־Shira Kadosh (מטופלת בית מרקחת, `P:3001`) | **0** | 1,520 | 0 | 1,520 | 29.4% |
+| אחרי, מ־Uri Cohen | 3,620 | 1,520 | 28 | 5,168 | **100%** |
+| אחרי, מ־Shira Kadosh | 3,620 | 1,520 | 28 | 5,168 | **100%** |
+| אף פעם לא מקושרות | 380 | 0 | 0 | 380 | |
+
+כלומר לפני האינטגרציה הגרף מתפרק לשני רכיבי קשירות, ואחריה יש רכיב אחד שמכיל את כל 5,168 הישויות המקושרות. 380 הישויות שנשארו בחוץ הן רופאי מעבדה שלא הזמינו אף בדיקה. בדף הם "אבק" בשולי גלקסיית המעבדה.
+
+##### G4 — דרגות הפרדה אחרי האינטגרציה
+
+מ־Uri Cohen אפשר להגיע לכל ישות מקושרת **ב־6 צעדים לכל היותר**. לכל תרופה ולכל מחלקה של בית המרקחת בדיוק ב־3 צעדים: Uri → סוג בדיקה → מטופל בית מרקחת שעשה אותה בדיקה → התרופה או המחלקה שלו.
+
+##### G5 — המסלול הקצר ביותר בין שתי ישויות
+
+```
+ step | entity            | key    | kind              | world       | link_from_previous
+------+-------------------+--------+-------------------+-------------+--------------------
+    0 | 👤 Uri Cohen       | P:17   | patient           | lab         |
+    1 | 🧪 CA - Calcium    | T:8    | test type         | lab         | lab
+    2 | ⚗️ calcitonin      | I:6    | active ingredient | integration | integration
+    3 | 💊 Calcitonin 2    | M:1201 | medication        | pharmacy    | integration
+```
+
+מטופל מעבדה שעשה בדיקת סידן מחובר לתרופה של בית המרקחת דרך כלל הניטור "calcitonin מחייב בדיקת סידן". את שני המפתחות בשורה `params` אפשר להחליף בכל שתי ישויות. כשאין מסלול, התוצאה ריקה.
+
+##### G6 — בדיקות־השער
+
+13 סוגי הבדיקות שבהם שני העולמות נפגשים. כל אחד משמש 300 מטופלי מעבדה, ובנוסף בין 114 ל־334 מטופלי בית מרקחת. בראש הרשימה ALT (334 מטופלי בית מרקחת, 4 חומרים פעילים מנוטרים, 102 התראות פתוחות), WBC ו־GLU. העמודה האחרונה היא פס `█` שמצויר ב־SQL עצמו עם `repeat()`.
+
+##### G7 — הגרף שהדף מצייר
+
+27,000 קשרי מעבדה, 38,983 קשרי בית מרקחת ו־3,464 קשרי אינטגרציה. `extract_data.py` בודק שהגרף שבדף זהה לספירות האלה בדיוק.
+
+---
+
+#### איך החיפוש ב־SQL עובד
+
+הגרף לא נשמר בשום טבלה. בכל סעיף הוא נבנה מחדש ב־CTE:
+
+1. `nodes` מאחד את שש טבלאות הישויות עם מפתח כמו `'P:' || patientid`.
+2. `links` מאחד שמונה שאילתות קשרים, כל אחת עם העולם שלה. `UNION` מסיר כפילויות.
+3. `edges` מכפיל כל קשר לשני הכיוונים.
+4. **הישג (G3):** CTE רקורסיבי שמתחיל מצומת אחד ומוסיף בכל סיבוב את השכנים. `UNION` (ולא `UNION ALL`) זורק צמתים שכבר נמצאו, ולכן הרקורסיה נעצרת לבד כשאין חדשים.
+5. **מרחקים (G4, G5):** `walk(node, hops)` מתקדם צעד אחד בכל סיבוב, עד 8 צעדים. `min(hops)` לכל צומת הוא המרחק הקצר ביותר.
+6. **המסלול (G5):** הקשתות שמתקרבות צעד אחד אל המקור נשמרות ב־CTE בשם `back` (עם `MATERIALIZED`, כדי שיחושב פעם אחת). מהיעד הולכים אחורה, ובכל צעד בוחרים את השכן הקטן ביותר לפי `COLLATE "C"`. הכלל הזה דטרמיניסטי, והדף משתמש בדיוק באותו כלל, ולכן הדף ו־SQL מחזירים את אותו מסלול.
+
+```sql
+lab_before(node) AS (
+    SELECT 'P:17'
+    UNION SELECT e.dst FROM lab_before r JOIN edges e ON e.src = r.node WHERE e.world <> 'integration'
+),
+```
+
+---
+
+#### התמונה
+
+| | |
+|---|---|
+| ![לפני](DBProject_216217489_326335387/שלב%20ג/bonus/galaxy/images/galaxy-before.png) | ![אחרי](DBProject_216217489_326335387/שלב%20ג/bonus/galaxy/images/galaxy-after.png) |
+| **לפני.** משמאל המעבדה: אשכולות של מטופלים שחולקים סוגי בדיקות, והקווים הבהירים הם רופאי המעבדה. מימין בית המרקחת: כדור צפוף, כי לכל מטופל יש כ־40 מרשמים | **אחרי.** בדיקות־השער (כתום) בעמודה באמצע, החומרים הפעילים (סגול) לידן, והגשרים הסגולים מגיעים אליהן מכל מטופלי בית המרקחת. הנקודות האדומות הן 725 ההתראות הפתוחות |
+| ![מסלול](DBProject_216217489_326335387/שלב%20ג/bonus/galaxy/images/galaxy-path.png) | ![הדף](DBProject_216217489_326335387/שלב%20ג/bonus/galaxy/images/galaxy-page.png) |
+| **המסלול של G5** בין Uri Cohen ל־Calcitonin 2, כפי שהדף מצייר אותו | **הדף** במצב "לפני": המספרים בצד נלקחים מתוצאות Galaxy.sql |
+
+**מה המיקום אומר ומה לא.** כל עולם נפרס לבד באלגוריתם כוחות ([layout.c](DBProject_216217489_326335387/שלב%20ג/bonus/galaxy/layout.c)): קשר מושך את שני הקצוות זה לזה, וכל שתי ישויות דוחות זו את זו, ולכן ישויות עם הרבה שכנים משותפים מתקבצות. הנפח של כל עולם יחסי למספר הישויות בו. במצב "אחרי" בדיקות־השער והחומרים הפעילים מסודרים בעמודה במרווח בין העולמות, כדי שהגשר ייראה. **המיקום הוא תמונה של הגרף, לא נתון.** למרחק במרחב אין משמעות קלינית, וכל המספרים באים מ־SQL.
+
+---
+
+#### בדיקות שנעשו
+
+| בדיקה | תוצאה |
+|---|---|
+| Galaxy.sql רץ בטרנזקציה לקריאה בלבד (`BEGIN READ ONLY`) | עובר. אף סעיף לא כותב |
+| טביעת האצבע של הבסיס אחרי כל ההרצות מול [audit/fingerprint_noa.txt](DBProject_216217489_326335387/שלב%20ג/audit/fingerprint_noa.txt) | זהה |
+| הגרף של הדף מול ספירות G7 ו־G2 (`extract_data.py`) | זהה: 27,000 / 38,983 / 3,464 קשרים ו־725 התראות |
+| המסלול של הדף מול G5, על 12 זוגות (5 קבועים ו־7 אקראיים) | 12 מתוך 12 זהים, כולל שני זוגות בלי מסלול |
+| הדף בלי שגיאות JavaScript (`render.py` נכשל אם יש) | עובר |
+
+---
+
+#### הפקה מחדש
+
+צריך Python 3, `psql`, `gcc`, Playwright עם Chrome ו־ffmpeg. פרטי ההתחברות בשמות `PGHOST`, `PGPORT`, `PGUSER`, `PGPASSWORD` הרגילים.
+
+```bash
+python3 extract_data.py hospital_integrated   # data/*.json מהבסיס, לקריאה בלבד
+python3 layout.py                             # data/layout.json (מקמפל את layout.c)
+python3 build.py                              # galaxy.html
+python3 render.py                             # images/: סרטון ותמונות
+```
+
+אותו בסיס נותן אותו גרף ואותם מספרים. הפריסה מתחילה מזרע קבוע, ו־`layout.json` שמור בתיקייה, כך שהדף והסרטון לא תלויים במחשב שבו בונים.
+
+---
+
+#### שאלות שהמרצה עשויה לשאול
+
+**למה אין אף מטופל משותף לפני האינטגרציה?** כי Integrate.sql ממזג מטופלים לפי תעודת זהות, ואף אחת מ־500 התעודות של בית המרקחת לא קיימת במעבדה. לכן 3,000 + 500 = 3,500. הגרף מראה שהחיבור בין האגפים לא בא ממטופלים משותפים, אלא משכבת הניטור שהאינטגרציה הוסיפה.
+
+**מה בדיוק מחבר את שני העולמות?** שלושה סוגי קשרים חדשים: כל תרופה מקבלת חומר פעיל, 29 כללי ניטור מחברים חומר פעיל לסוג בדיקה, ו־1,857 הזמנות בדיקה למטופלי בית מרקחת נושאות `prescriptioncode`. בלי הקשרים האלה (תיבת הסימון "גשרי האינטגרציה") הגרף חוזר להיות שני רכיבים.
+
+**הנתונים של שכבת הניטור אמיתיים?** לא. כמו שכתוב ב־IntegrationData.sql, זה אכלוס לימודי דטרמיניסטי. הגרף מציג אותו כמו שהוא, ומסמן אותו כ"נוצר באינטגרציה".
+
+**למה 380 רופאים לא מקושרים?** אלה רופאי מעבדה שלא הזמינו אף בדיקה בנתונים של שלב ב׳. הם קיימים בטבלה ואין להם אף קשר.
+
+**למה לא פשוט COUNT?** ספירה מראה כמה שורות יש בכל טבלה. היא לא מראה אם אפשר לעבור מטבלה של אגף אחד לטבלה של האגף השני דרך הנתונים עצמם. חיפוש בגרף מוכיח את זה ישירות, ממטופל ספציפי ועד תרופה ספציפית.
+
+<a name="bonus-monitoring"></a>
+
+### תרחיש ניטור בין האגפים
+
+מרשם מבית המרקחת, הזמנה של המעבדה ותוצאת בדיקה מוצגים דרך אותו מזהה מרשם. השורה הראשונה בדוח 3.2 מציגה מרשם פעיל עם תוצאה חריגה והתראה פתוחה. זהו תרחיש סינתטי מתוך בסיס הפרויקט.
+
+הריצו את שתיים משאילתות הניטור ב־[ViewQueries.sql](DBProject_216217489_326335387/שלב%20ג/ViewQueries.sql) ועיינו ב־[נתוני הפלט](DBProject_216217489_326335387/שלב%20ג/audit/views_output.md#32-simulated-abnormal-results-in-active-prescriptions).
+
+<a name="bonus-mview"></a>
+
+### מדידות ביצוע של המבט הממומש
+
+`Benchmark.sql` מרענן מבט ממומש, מוסיף אינדקס ומשווה שלוש הרצות לשאילתת אוקטובר 2026. הריצו עם psql באמצעות `-f Benchmark.sql`.
+
+| דרך | הרצה 1 | הרצה 2 | הרצה 3 |
+|---|---:|---:|---:|
+| מבט רגיל | 30.587 ms | 13.831 ms | 13.701 ms |
+| מבט ממומש | 0.093 ms | 0.036 ms | 0.027 ms |
+
+הפרש הזמנים נמדד במחשב זה בלבד. המבט הממומש שומר את תוצאת הצבירה, וצריך להריץ REFRESH כדי לכלול שינויים חדשים. ההדגמה מסתיימת ב־ROLLBACK. [EXPLAIN ANALYZE](DBProject_216217489_326335387/שלב%20ג/bonus/mview/benchmark.log).
+
+<a name="bonus-query-lab"></a>
+
+### הפעלת מעבדת השאילתות
+
+היישום ממפה שאלה בעברית לאחת מ־12 תבניות מצרפיות, מציג SQL, הסבר, תוצאה וזמן, ומפיק EXPLAIN. במצב אופציונלי Gemini בוחר מזהה תבנית מרשימה סגורה. כך רק SQL שנבדק מראש מגיע למסד. תצוגות ייעודיות משמיטות שמות ומספרי זיהוי. לכל תוצאה LIMIT 200, והתפקיד מוגבל לשלוש תצוגות ו־statement_timeout של חמש שניות.
+
+אחרי בניית הבסיס המשולב, הגדירו QUERY_LAB_PASSWORD ב־.env ובמשתנה הסביבה של PowerShell. מתוך תיקיית שלב ג׳ הריצו:
+
+```powershell
+docker compose --env-file .env -f docker/docker-compose.yml exec -T -e QUERY_LAB_PASSWORD db psql -X -d hospital_integrated -f /stage/bonus/query_lab/Setup.sql
+docker compose --env-file .env -f docker/docker-compose.yml --profile ai up -d query_lab
+```
+
+פתחו את הפורט 8501 ב־localhost. מצב ברירת המחדל אינו דורש חיבור מודל. להפעלת Gemini הגדירו GEMINI_API_KEY ו־GEMINI_MODEL ב־.env והריצו שוב את פקודת ה־Compose. היישום שולח את השאלה ורשימת תבניות. [תיעוד מודלים רשמי](https://ai.google.dev/gemini-api/docs/models).
+
+[הרצת התבניות ובדיקת הרשאות](DBProject_216217489_326335387/שלב%20ג/bonus/query_lab/DEMO.md). ממשק Streamlit נבדק במצב מקומי והריץ בהצלחה שאלה בעברית מול PostgreSQL. [צילום תוצאה](DBProject_216217489_326335387/שלב%20ג/screenshots/query-lab/offline.jpg). החיבור האופציונלי ל־Gemini ממתין למפתח ולמודל.
+
+<a name="bonus-real-data"></a>
+
+### מקורות נתוני הייחוס
+
+נמשכו ואומתו 28 מזהי RxCUI ו־20 קודי LOINC מול ממשקי NLM. תוויות openFDA סיפקו קטעים הקשריים לתשע מתוך 13 תרופות שנבדקו. ריבוי סיווגי ATC נשמר בטבלה. כשהממשק החזיר כמה סיווגים, הקוד ב־activeingredient נשאר ריק.
+
+[28 החומרים וסיווגי ATC](DBProject_216217489_326335387/שלב%20ג/bonus/real_data/drugs.csv) · [20 בדיקות LOINC](DBProject_216217489_326335387/שלב%20ג/bonus/real_data/tests.csv) · [קטעי תוויות](DBProject_216217489_326335387/שלב%20ג/bonus/real_data/labels.csv) · [כתובות, זמנים וטביעות SHA-256](DBProject_216217489_326335387/שלב%20ג/bonus/real_data/manifest.json).
+
+`fetch_reference_data.py` מרענן את התיעוד ממקורות פתוחים. צינור השחזור קורא את [RealReferenceData.sql](DBProject_216217489_326335387/שלב%20ג/bonus/real_data/RealReferenceData.sql) מהמאגר ועובד גם ללא רשת. ערכי הניטור ומרווחי הזמן הוגדרו לצורך ההדגמה. הקוד אינו מסיק חלונות קליניים מתוויות.
+
+מקורות: [NLM RxNorm](https://rxnav.nlm.nih.gov/RxNormAPIs.html) · [NLM RxClass](https://rxnav.nlm.nih.gov/RxClassAPIs.html) · [NLM Clinical Tables](https://clinicaltables.nlm.nih.gov/) · [openFDA Drug Label](https://open.fda.gov/apis/drug/label/).
+
+<a name="bonus-reproducibility"></a>
+
+### שחזור סביבת האינטגרציה
+
+סקריפט הבנייה הופעל מטעם נועה במחשב שלה מול PostgreSQL 16.16 נייד עם שני הגיבויים המקוריים. בדיקת Verify וטביעות הטבלאות עברו. [יומן בנייה](DBProject_216217489_326335387/שלב%20ג/audit/pipeline_rebuild.log) · [טביעות](DBProject_216217489_326335387/שלב%20ג/audit/fingerprint_noa.txt) · [השוואת שחזור](DBProject_216217489_326335387/שלב%20ג/audit/restore_fingerprint_comparison.txt).
+
+מוריה הריצה במחשב שלה ב־6.12.2026 את `.\stage-c.ps1 rebuild`, את `verify` ואת `restore-test`, ושחזרה את `backup3.dump` גם ב־pgAdmin. טביעות כל 19 הטבלאות זהות לטביעת ההגשה. [ראיות](#integration-partner-restore). [הוראות למחשב של מוריה](DBProject_216217489_326335387/שלב%20ג/PARTNER_COMPUTER.md).
+
+<a name="bonus-security"></a>
+
+### תפקידי משתמש והרשאות למבטים
+
+`Roles.sql` יוצר שלושה תפקידים ללא LOGIN ומעניק לכל אחד הרשאות קריאה מתאימות. `Demo.sql` קורא תוצאה דרך תפקיד המעבדה, מוכיח שהרשאה לטבלת המרשמים חסרה ומדגים CHECK OPTION במבט התראות פתוחות.
+
+בשרת שבשליטתכם, הריצו דרך psql על עותק משוחזר `-f Roles.sql -f Demo.sql`. ההרצה המקומית החזירה 42501 בקריאה חסומה ו־44000 בעדכון שסותר את תנאי המבט. התפקידים שייכים לשרת, וההדגמה בוצעה בעותק נפרד. [פלט](DBProject_216217489_326335387/שלב%20ג/bonus/security/demo.log).
+
+<a name="bonus-visual"></a>
+
+### הפקת החוקר, התרשימים והסרטון
+
+חמישה בונוסים שאפשר **לראות**: סרטון של האינטגרציה, דף אינטראקטיבי אחד שעובד בלי אינטרנט, וארבעה תרשימים שמספרים את הסיפור של הבסיס המשולב. כל מספר בהם נשלף מ־`hospital_integrated`, כלומר מהבסיס של `backup3`, בשאילתות קריאה בלבד. שום קובץ של ההגשה לא שונה בשבילם.
+
+| בונוס | מה רואים | קובץ |
+|---|---|---|
+| **B11** סרטון האינטגרציה | שמונת השלבים של `Integrate.sql` כאנימציה של 27 שניות: שני בסיסים נפרדים מתאחדים לאחד | [GIF](DBProject_216217489_326335387/שלב%20ג/bonus/visual/images/integration-movie.gif) · [MP4](DBProject_216217489_326335387/שלב%20ג/bonus/visual/images/integration-movie.mp4) |
+| **B12** חוקר אינטראקטיבי | דף HTML אחד (497 KB) עם כל התרשימים, סרטון שאפשר לעצור ולגלול, ומפת סכמה שלוחצים בה על טבלה ורואים עמודות, מפתחות ומקור | [explorer/index.html](DBProject_216217489_326335387/שלב%20ג/bonus/visual/explorer/index.html) |
+| **B13** מסע דרישות הניטור | תרשים Sankey: 10,458 דרישות ניטור זורמות מהתרופה, דרך מצב הבדיקה ותוצאת המעבדה, עד להתראה | [PNG](DBProject_216217489_326335387/שלב%20ג/bonus/visual/images/monitoring-sankey.png) |
+| **B14** מטופלת אחת, שני אגפים | ציר זמן של מטופלת אמיתית מהנתונים: מרשמים מבית המרקחת ותוצאות מהמעבדה על אותו ציר | [PNG](DBProject_216217489_326335387/שלב%20ג/bonus/visual/images/patient-360.png) |
+| **B15** מפות חום | מרשמים לפי מחלקה וחודש, ואחוז העמידה בניטור לפי מחלקה וחומר פעיל | [מחלקה × חודש](DBProject_216217489_326335387/שלב%20ג/bonus/visual/images/heatmap-ward-month.png) · [עמידה בניטור](DBProject_216217489_326335387/שלב%20ג/bonus/visual/images/heatmap-compliance.png) |
+
+---
+
+#### B11 — סרטון האינטגרציה
+
+![סרטון האינטגרציה](DBProject_216217489_326335387/שלב%20ג/bonus/visual/images/integration-movie.gif)
+
+**מה רואים, שלב אחרי שלב:**
+
+| זמן | שלב | מה זז על המסך | הפקודה האמיתית ב־Integrate.sql |
+|---|---|---|---|
+| 0–3 ש׳ | שני בסיסים | המעבדה (כחול) ובית המרקחת (ירוק), כל אחד במסגרת משלו, עם מספר השורות האמיתי | — |
+| 3–6 | שחזור | שתי המסגרות נכנסות לבסיס אחד, `hospital_integrated`. בית המרקחת בסכמה זמנית `pharmacy` | `pg_restore` ו־`ALTER SCHEMA public RENAME TO pharmacy` בסקריפט הבנייה |
+| 6–9.5 | העברת טבלאות | תשע הטבלאות של בית המרקחת זזות פנימה, והמסגרת של `pharmacy` נעלמת | `ALTER TABLE pharmacy.ward SET SCHEMA public;` ועוד שמונה |
+| 9.5–12.5 | מיזוג מטופלים | הקופסה הירוקה של `patient` טסה לתוך הכחולה, המונה עולה מ־3,000 ל־3,500, והצבע הופך לכתום (משותפת) | `INSERT INTO patient … SELECT … FROM pharmacy.patient` |
+| 12.5–15.5 | מיזוג רופאים | אותו דבר ל־`doctor`, 500 + 500, עם תג על שני הרישיונות הכפולים | `INSERT INTO doctor … SELECT integrated_license … FROM doctor_mapping`, כשברישיון כפול `integrated_license` מקבל סיומת `-D2` |
+| 15.5–18.5 | מיפוי מפתחות | שני חצים כתומים נמתחים מ־`prescription` ל־`patient` ול־`doctor` | `ALTER TABLE prescription ADD COLUMN patient_ref integer`, `UPDATE … SET patient_ref = p.patientid`, ואז `DROP COLUMN patientid` ו־`RENAME COLUMN patient_ref TO patientid` |
+| 18.5–22 | שכבת הניטור | שתי טבלאות סגולות חדשות מופיעות, והחץ `Monitors` מחבר את הזמנת הבדיקה למרשם. המונים של המעבדה עולים | `CREATE TABLE activeingredient`, `CREATE TABLE monitoringrule`, `ALTER TABLE testorder ADD COLUMN prescriptioncode` |
+| 22–27 | התוצאה | נקודה סגולה עוברת במסלול: כלל ניטור → חומר פעיל → תרופה → מרשם → הזמנה → בדיקה → תוצאה → התראה | — |
+
+**איך זה בנוי:** הסרטון הוא לא וידאו שצולם. זו פונקציית JavaScript אחת, `renderMovie(svg, t)`, שמציירת SVG לכל רגע `t`. מיקום, צבע ושקיפות של כל קופסה מחושבים מ־`t` בעזרת פונקציית האטה (easing). הסקריפט `render.py` פותח את הדף ב־Chrome בלי חלון, מקדם את השעון ב־1/25 שנייה, מצלם 675 פריימים ומחבר אותם ב־ffmpeg ל־MP4 ול־GIF. מאותה פונקציה בדיוק עובד גם הסרטון האינטראקטיבי ב־B12, עם כפתור עצירה וסרגל גלילה.
+
+**מה זה מוכיח בהגנה:** שכל שלב של האינטגרציה מתועד ומובן, ושהמספרים על המסך הם המספרים של `audit/counts.md`.
+
+---
+
+#### B12 — החוקר האינטראקטיבי
+
+קובץ אחד: [explorer/index.html](DBProject_216217489_326335387/שלב%20ג/bonus/visual/explorer/index.html). פותחים אותו בדפדפן בלחיצה כפולה, גם בלי אינטרנט. הספרייה d3, הגופן Rubik והנתונים מוטמעים בתוכו.
+
+| לשונית | מה אפשר לעשות |
+|---|---|
+| סרטון האינטגרציה | לנגן, לעצור, לגרור את הסרגל לכל שלב |
+| מפת הסכמה | ללחוץ על כל אחת מ־19 הטבלאות: בצד מופיעים העמודות והטיפוסים, מפתח ראשי (🔑), מפתחות זרים (↗), מספר השורות, מאיזה אגף הטבלה הגיעה ומה האינטגרציה שינתה בה. החיצים של הטבלה נדלקים והשאר מתעמעמים |
+| מסע דרישות הניטור | ריחוף על זרם מראה כמה דרישות עוברות בו ואיזה אחוז מהכול |
+| מטופלת אחת, שני אגפים | ריחוף על נקודה מראה את הבדיקה, התאריך והיעד |
+| מפות החום | ריחוף על תא מראה את המספרים שמאחורי הצבע |
+
+![מפת הסכמה](DBProject_216217489_326335387/שלב%20ג/bonus/visual/images/schema-map.png)
+
+---
+
+#### B13 — המסע של 10,458 דרישות ניטור
+
+![Sankey](DBProject_216217489_326335387/שלב%20ג/bonus/visual/images/monitoring-sankey.png)
+
+**איך קוראים:** כל יחידה היא דרישת ניטור אחת, כלומר זוג של מרשם ובדיקת דם שהחומר הפעיל שלו מחייב. הנתונים הם מהמבט `v_medication_monitoring_compliance`, שהוא המבט חוצה האגפים של שלב ג׳. העמודה הראשונה היא בית המרקחת, העמודות שאחריה הן המעבדה.
+
+**מה רואים בנתונים:**
+
+- 3,647 בדיקות בוצעו בזמן (34.9%), ו־4,976 לא בוצעו עד היעד (47.6%).
+- מתוך הבדיקות שבוצעו, 725 חזרו חריגות, ולכל אחת מהן נפתחה התראה. אף התראה עוד לא טופלה, ולכן העמודה האחרונה כולה "התראה פתוחה".
+- זה בדיוק הפער ששלב ד׳ סוגר: הפרוצדורה מזמינה את הבדיקות החסרות, והטריגר סוגר התראה כשהתוצאה מתוקנת.
+
+השאילתה (קריאה בלבד) נמצאת ב־[VisualData.sql](DBProject_216217489_326335387/שלב%20ג/bonus/visual/VisualData.sql) תחת `-- @sankey`.
+
+---
+
+#### B14 — מטופלת אחת, שני אגפים
+
+![ציר זמן של מטופלת](DBProject_216217489_326335387/שלב%20ג/bonus/visual/images/patient-360.png)
+
+Shira Yitzhaki, מחלקת דיאליזה, מטופלת שהגיעה מבית המרקחת. ל־19 מהמרשמים שלה יש חובת ניטור. כל שורה היא מרשם:
+
+- הנקודה הירוקה הכהה היא יום ההנפקה בבית המרקחת.
+- הפס הוא החלון שבו הבדיקה צריכה להתבצע, לפי `monitoringrule.maxdaysafterprescription`.
+- עיגול ירוק או אדום הוא תוצאה אמיתית מהמעבדה, מהמבט `v_lab_results_overview`.
+- X אדום הוא בדיקה שלא בוצעה עד היעד.
+
+**למה זה מרשים:** לפני האינטגרציה, המידע הזה היה מפוצל בין שני בסיסי נתונים שלא הכירו זה את זה. עכשיו שאילתה אחת מציגה את כל הסיפור של המטופלת.
+
+---
+
+#### B15 — מפות חום
+
+![מרשמים לפי מחלקה וחודש](DBProject_216217489_326335387/שלב%20ג/bonus/visual/images/heatmap-ward-month.png)
+
+מהמבט `v_ward_month_pharmacy_stats`: מספר המרשמים בכל מחלקה בכל חודש. קרדיולוגיה וגריאטריה הכי עמוסות, פנימית ב׳ הכי שקטה.
+
+![עמידה בניטור](DBProject_216217489_326335387/שלב%20ג/bonus/visual/images/heatmap-compliance.png)
+
+מהמבט `v_medication_monitoring_compliance`: באיזה אחוז מהמקרים הבדיקה הנדרשת בוצעה בזמן, לכל מחלקה ולכל חומר פעיל. הממוצע הכללי 42.3%. כל תא אדום הוא מקום שבו הפרוצדורה של שלב ד׳ תיצור הכי הרבה הזמנות.
+
+---
+
+#### איך מפיקים מחדש
+
+```bash
+# 1. שליפת הנתונים (קריאה בלבד) מהבסיס המשולב. פרטי החיבור במשתני PG* הרגילים
+python3 extract_data.py hospital_integrated
+
+# 2. בניית הדף האינטראקטיבי: מטמיע את הקוד, d3, הגופן והנתונים בקובץ אחד
+python3 build.py
+
+# 3. צילום התמונות והסרטון ב־Chrome בלי חלון (דורש playwright ו־ffmpeg)
+python3 render.py
+```
+
+| קובץ | תפקיד |
+|---|---|
+| [VisualData.sql](DBProject_216217489_326335387/שלב%20ג/bonus/visual/VisualData.sql) | שבע שאילתות SELECT שמחזירות JSON. אין בהן אף פקודת שינוי |
+| [extract_data.py](DBProject_216217489_326335387/שלב%20ג/bonus/visual/extract_data.py) | מריץ את השאילתות ב־psql ושומר את התוצאה ב־[data/](DBProject_216217489_326335387/שלב%20ג/bonus/visual/data/) |
+| [src/explorer.template.html](DBProject_216217489_326335387/שלב%20ג/bonus/visual/src/explorer.template.html) | הקוד של כל התרשימים והסרטון (SVG ו־d3) |
+| [build.py](DBProject_216217489_326335387/שלב%20ג/bonus/visual/build.py) | יוצר את [explorer/index.html](DBProject_216217489_326335387/שלב%20ג/bonus/visual/explorer/index.html) |
+| [render.py](DBProject_216217489_326335387/שלב%20ג/bonus/visual/render.py) | מצלם את [images/](DBProject_216217489_326335387/שלב%20ג/bonus/visual/images/) |
+| [src/vendor/](DBProject_216217489_326335387/שלב%20ג/bonus/visual/src/vendor/) | d3 7.9 ו־d3-sankey 0.12 (רישיון ISC), גופן Rubik (רישיון OFL) |
+
+**מה לא השתנה:** הבונוסים האלה רק קוראים מהבסיס. `Integrate.sql`, `Views.sql`, `backup3` ושאר קובצי ההגשה לא נגעו, וטביעות האצבע של הטבלאות זהות לאלה שב־[audit/fingerprint_noa.txt](DBProject_216217489_326335387/שלב%20ג/audit/fingerprint_noa.txt).
+
+[לתוכן העניינים](#contents)
+
+<a name="delivery-c"></a>
+
+## הגשה והכנה להגנה
+
+<a name="receiving-team"></a>
+
+### העברת גיבוי המעבדה לצוות המקבל
+
+1. קחו את [backup2.dump](DBProject_216217489_326335387/שלב%20ב/backup2.dump) משלב ב׳ של המעבדה. SHA-256 הוא `6fcacd9ef01f0bad38d48ff35348453af207af81723bd78855ac054150ff6a98`.
+2. שחזרו ל־PostgreSQL 16 או לגרסה חדשה תואמת. בדקו שהשחזור נעשה לבסיס ריק בסביבה נפרדת.
+3. השתמשו ב־[createTables_lab_current.sql](DBProject_216217489_326335387/שלב%20ג/ForReceivingPair/createTables_lab_current.sql) כקלט ההגדרות להינדוס לאחור. הוא הופק מהגיבוי המשוחזר והוא כולל CREATE TABLE, אילוצים ואינדקסים. פקודת ההפקה היא `pg_dump -s -O -x -d lab_source`.
+
+<a name="integration-delivery"></a>
+
+### דרישות ההגשה לאינטגרציה
+
+| דרישה של המרצה | איפה | מצב |
+|---|---|---|
+| DSD של האגף החדש | [diagrams/erdplus-export/pharmacy-DSD.png](DBProject_216217489_326335387/שלב%20ג/diagrams/erdplus-export/pharmacy-DSD.png) | הושלם |
+| ERD של האגף החדש בהינדוס לאחור | [diagrams/erdplus-export/pharmacy-ERD.png](DBProject_216217489_326335387/שלב%20ג/diagrams/erdplus-export/pharmacy-ERD.png) | הושלם, ממתין לאישור המרצה |
+| אלגוריתם הינדוס לאחור | [reverse_engineering/ALGORITHM.md](DBProject_216217489_326335387/שלב%20ג/reverse_engineering/ALGORITHM.md) ו[הינדוס לאחור ותרשימי שני האגפים](#reverse-engineering) | הושלם |
+| ERD משולב והחלטות | [diagrams/erdplus-export/integrated-ERD.png](DBProject_216217489_326335387/שלב%20ג/diagrams/erdplus-export/integrated-ERD.png) ו[החלטות האינטגרציה](#integration-design) | הושלם, ממתין לאישור המרצה |
+| DSD לאחר אינטגרציה | [diagrams/erdplus-export/integrated-DSD.png](DBProject_216217489_326335387/שלב%20ג/diagrams/erdplus-export/integrated-DSD.png) | הושלם |
+| שינוי הטבלאות הקיימות ב־ALTER | [Integrate.sql](DBProject_216217489_326335387/שלב%20ג/Integrate.sql) ו[מימוש האינטגרציה ב־Integrate.sql](#integration-sql) | הושלם |
+| נתונים בכל הטבלאות | [audit/counts.md](DBProject_216217489_326335387/שלב%20ג/audit/counts.md) | הושלם |
+| הרצת שאילתות שלב ב׳ | [stage_b_rerun/](DBProject_216217489_326335387/שלב%20ג/stage_b_rerun/) ו[שאילתות המעבדה על הבסיס המשולב](#queries-on-integrated-db) | הושלם |
+| שני מבטים ושתי שאילתות לכל מבט | [Views.sql](DBProject_216217489_326335387/שלב%20ג/Views.sql), [ViewQueries.sql](DBProject_216217489_326335387/שלב%20ג/ViewQueries.sql), [המבטים](#views) ו[השאילתות עליהם](#view-queries) | הושלם, עם מבט שלישי |
+| backup3 | [backup3.dump](DBProject_216217489_326335387/שלב%20ג/backup3.dump), [backup3.sql](DBProject_216217489_326335387/שלב%20ג/backup3.sql) | הושלם, שוחזר בשני מחשבים |
+| דוח | הקובץ הזה | הושלם |
+| תשובה לשאלות המרצה על ה־ERD | [createTables_integrated.sql](DBProject_216217489_326335387/שלב%20ג/createTables_integrated.sql), [הסקריפט של בית המרקחת](DBProject_216217489_326335387/שלב%20ג/source_pharmacy/createTables_pharmacy_original.sql), [הינדוס לאחור](#reverse-engineering) ו[החלטות האינטגרציה](#integration-design) | נשלח, ממתין לאישור המרצה |
+| תג `stage-c-final` | [גרסה מתויגת](https://github.com/moriyakaduri/databaseproject/tree/stage-c-final) | תג קיים במאגר |
+
+מצב אישור המרצה לגבי שני תרשימי ה־ERD מתועד בפריטי ההגשה שלעיל.
+
+**המשך הפרויקט.** התוכניות לתזמון ניטור וליצירת התראות מתוארות ב[תוכניות PL/pgSQL](#programs). בשלב ה׳ המבטים מתחברים למסכי התוצאות, המרשמים והניטור. [נקודות פתוחות](DBProject_216217489_326335387/שלב%20ג/audit/ISSUES.md) · [צילומים והשלמות](DBProject_216217489_326335387/שלב%20ג/SCREENSHOTS_TODO.md) · [העברה לזוג המקבל](#receiving-team).
+
+<a name="integration-defense"></a>
+
+### שאלות להגנה על האינטגרציה
+
+#### הינדוס לאחור ותרשימים
+
+**ש: איך יודעים מטבלה בלבד שמדובר בירושה ולא בקשר 1:1 רגיל?**
+ת: בשניהם ה־PK של הטבלה הוא גם FK. ירושה מסומנת כשכמה טבלאות מפנות כך לאותו אב, ולכל אחת יש עמודות ייחודיות. אצלנו regularmed, fridgemed ו־specialmed מפנות ל־medication. בדקנו גם בנתונים שכל תרופה נמצאת בדיוק בתת־סוג אחד.
+
+**ש: איך קבעתם שהירושה זרה ומלאה?**
+ת: ספרנו לכל תרופה בכמה טבלאות תת־סוג היא מופיעה. כל 500 הופיעו בדיוק באחת: אף אחת לא באפס (מלאה) ואף אחת לא בשתיים (זרה). זו תצפית על הנתונים. הסכמה עצמה לא אוכפת זרות, ולשם כך היה צריך טריגר.
+
+**ש: מה ההבדל בין drawn_from לבין prescription? בשתיהן יש כמה FK.**
+ת: ב־drawn_from ה־PK מורכב משני FK, ולכן זה קשר M:N (כלל R3). ב־prescription יש PK עצמאי (`prescriptioncode`), וה־FK הם עמודות רגילות, ולכן זו ישות חזקה עם ארבעה קשרי N:1 (כלל R1).
+
+**ש: למה headnumid הוא מאפיין ולא קשר לרופא, הרי השם מרמז על "ראש מחלקה"?**
+ת: בהינדוס לאחור מסיקים קשר רק מאילוץ FK או מראיה בנתונים. אין FK, ואף ערך לא תואם רופא קיים. הוספת FK הייתה נכשלת על הנתונים.
+
+**ש: למה עבדתם מהקטלוג ולא מקובץ ה־createTables שלהם?**
+ת: הקטלוג משקף את מה שבאמת קיים אחרי שחזור, כולל אילוצים ואינדקסים שנוספו ב־ALTER בשלב ב׳ שלהם. ה־createTables מתאר רק את המצב ההתחלתי.
+
+**ש: איך ידעתם שהתרשים שלכם נכון?**
+ת: הלוך־חזור. ממירים את ה־ERD בחזרה לטבלאות לפי כללי ההמרה, ו־`check_diagrams.py` משווה כל עמודה, טיפוס, PK, FK ו־NULL לקטלוג האמיתי.
+
+**ש: לתתי־הסוגים של MEDICATION אין קשרים משלהם. למה הם ב־ERD?**
+ת: כי הם טבלאות קיימות בגיבוי, וההינדוס לאחור משחזר את מה שקיים: PK שהוא FK לאב בשלוש טבלאות הוא ירושה. הם גם בשימוש: שש משאילתות שלב ב׳ של בית המרקחת נשענות עליהם, והמבט שלנו מסווג לפיהם כל מרשם. איחוד שלהם לעמודת סוג היה דורש למחוק טבלאות ולשנות את השאילתות שלהן.
+
+#### אינטגרציה
+
+**ש: האם החיבור בין שני האגפים הוא רק דרך הרופא והמטופל?**
+ת: לא. יש קשר ישיר חדש, Monitors, בין מרשם להזמנת בדיקה, ושכבת ניטור: ACTIVEINGREDIENT וקשר M:N בשם monitoringrule לסוג הבדיקה. בנתונים אין מטופל משותף לשני המקורות, ולכן Monitors הוא מה שמחבר בפועל נתונים של שני האגפים ([החלטות האינטגרציה (5.1)](#integration-design)).
+
+**ש: לא יצרתם טבלאות מחדש. אז מאיפה createTables_integrated.sql?**
+ת: הוא הופק מהקטלוג של הבסיס המשולב אחרי Integrate.sql, כדי שאפשר יהיה לקרוא את הסכמה ולהשוות אותה ל־ERD. הבסיס עצמו נוצר רק ב־ALTER TABLE על הטבלאות ששוחזרו.
+
+
+**ש: למה לא לקחתם תעודת זהות כ־PK של המטופל?**
+ת: כל טבלאות המעבדה כבר מפנות ל־`patientid`, והחלפה הייתה שוברת עשרות אלפי שורות ואת כל השאילתות. מפתח שלם גם קטן ומהיר יותר בצירופים. תעודת הזהות נשמרה כעמודה עם התאמה.
+
+**ש: מה קורה אם אותו אדם קיים בשני האגפים?**
+ת: הקוד מוכן לזה: `UPDATE … FROM` משלים כתובת ומחלקה למי שקיים, ו־`INSERT … WHERE NOT EXISTS` מוסיף רק את מי שחסר. בנתונים בפועל נמצאו 0 חפיפות.
+
+**ש: למה לא איחדתם את שני הרופאים עם אותו מספר רישיון?**
+ת: לשניהם תעודות זהות שונות, כלומר אלה שני אנשים. איחוד היה מאבד את המרשמים של אחד מהם. במעבדה הרישיון ייחודי, ולכן השני קיבל סיומת `-D2`, והערך המקורי נשמר ביומן.
+
+**ש: מה קורה אם המיפוי נכשל באמצע?**
+ת: הכול רץ בטרנזקציה אחת. בדיקה שנכשלת מכניסה false לטבלה עם `CHECK (ok)`, הפקודה נכשלת, וכל הטרנזקציה מתבטלת. הבסיס נשאר כפי שהיה.
+
+**ש: מה עושה `SET SCHEMA`? האם הנתונים מועתקים?**
+ת: לא. זו פעולת קטלוג בלבד: משנים לאיזו סכמה הטבלה שייכת. הנתונים, האינדקסים, האילוצים וה־FK עוברים איתה, ולכן זה מהיר גם בטבלה גדולה.
+
+**ש: למה מחקתם את העמודות הישנות במרשם רק בסוף?**
+ת: קודם מילאנו עמודות חדשות, ובדקנו בשתי הצהרות שאין אף מרשם לא ממופה. רק אחרי ההוכחה מחקנו. כך אין מצב ביניים שבו מרשם מאבד את המטופל שלו.
+
+**ש: למה צריך אינדקס על FK? הוא לא נוצר אוטומטית?**
+ת: ב־PostgreSQL אינדקס נוצר אוטומטית רק ל־PK ול־UNIQUE, לא ל־FK. בלי אינדקס, צירוף מטופל למרשמים שלו סורק את כל 20,000 המרשמים.
+
+**ש: למה האינדקס על testorder.prescriptioncode חלקי?**
+ת: רק 1,857 מתוך 6,857 ההזמנות קשורות למרשם. לשאר יש NULL, ואף שאילתה לא מחפשת אותן לפי מרשם. אינדקס חלקי קטן יותר ומהיר יותר לעדכון.
+
+**ש: למה לא תיקנתם את התאריכים החריגים?**
+ת: אלה נתוני מקור של זוג אחר, ואין דרך לדעת מה הערך הנכון. סימנו אותם ב־`date_anomaly` והוצאנו אותם מהממוצעים, כך שהם לא מעוותים את התוצאות.
+
+**ש: האם שכבת הניטור היא נתונים אמיתיים?**
+ת: לא. כללי הניטור והתוצאות הם נתוני הוראה מדומים. המזהים RxCUI ו־LOINC אמיתיים. הנתונים דטרמיניסטיים, ולכן כל בנייה נותנת אותה תוצאה.
+
+#### מבטים ושאילתות
+
+**ש: אפשר להכניס או לעדכן נתונים דרך המבטים שלכם?**
+ת: לא. ב־PostgreSQL מבט ניתן לעדכון אוטומטי רק אם הוא על טבלה אחת, בלי JOIN, GROUP BY, DISTINCT או צבירה. בבונוס B5 יש מבט כזה עם `WITH CHECK OPTION`.
+
+**ש: מה ההבדל בין מבט למבט ממומש?**
+ת: מבט רגיל הוא שאילתה שמורה שרצה מחדש בכל קריאה, ולכן הוא תמיד עדכני. מבט ממומש שומר את התוצאה על הדיסק, אפשר לשים עליו אינדקס, והוא מהיר מאוד, אבל לא מתעדכן עד `REFRESH`.
+
+**ש: מה זה LATERAL?**
+ת: תת־שאילתה ב־FROM שמותר לה להשתמש בעמודות של טבלאות שלפניה. היא רצה פעם לכל שורה, ולכן היא מתאימה ל"התוצאה הראשונה לכל מרשם". זו גם הסיבה ששאילתות 3.1 ו־3.2 לוקחות כשנייה.
+
+**ש: למה בספירת ההתראות במבט המעבדה יש תת־שאילתה עם GROUP BY, ולא JOIN ישיר ל־labalert?**
+ת: JOIN ישיר היה מכפיל את שורת התוצאה לכל התראה. סופרים קודם לכל תוצאה, ואז מצרפים שורה אחת לכל תוצאה. LEFT JOIN שומר גם תוצאות בלי התראה, ו־`coalesce` הופך NULL ל־0.
+
+**ש: מה ההבדל בין `count(*) FILTER (WHERE …)` לבין `WHERE`?**
+ת: `WHERE` מסנן את כל השורות לפני הקיבוץ. `FILTER` משפיע רק על פונקציית הצבירה הספציפית. כך באותה שאילתה מקבלים גם סך הכול וגם כמה מתוכן חריגות, ומחשבים אחוז.
+
+**ש: למה ב־2.1 כתבתם טווח תאריכים ולא `extract(year FROM month) = 2026`?**
+ת: פונקציה על העמודה מונעת שימוש באינדקס על העמודה. טווח חצי פתוח (`>=` ו־`<`) מאפשר שימוש באינדקס ולא מפספס את היום האחרון.
+
+**ש: למה Q1B נהייתה איטית כל כך אחרי האינטגרציה?**
+ת: זו הצורה עם תתי־שאילתות מתואמות, שרצות פעם לכל שורה. העלות שלה גדלה מהר עם כמות הנתונים, ולכן הזמן עלה מ־5.4 ל־22 שניות. צורה A, עם JOIN ו־GROUP BY, נשארה סביב 50 ms.
+
+#### גיבוי ושחזור
+
+**ש: מה ההבדל בין שני קובצי הגיבוי?**
+ת: `.dump` הוא בפורמט Custom: דחוס, משוחזר ב־pg_restore או ב־pgAdmin, ומאפשר שחזור חלקי ומקבילי. `.sql` הוא טקסט רגיל שאפשר לקרוא, ומשוחזר ב־psql.
+
+**ש: מה עושים `-O` ו־`-x`?**
+ת: `-O` משמיט פקודות בעלות, ו־`-x` משמיט הרשאות. כך הגיבוי נטען אצל כל משתמש בלי שגיאות על תפקידים שלא קיימים במחשב אחר.
+
+**ש: איך הוכחתם שהשחזור זהה למקור?**
+ת: שתי דרכים. `Verify.sql` בודק 31 תנאים: ספירות, FK, מבטים וכללים עסקיים. טביעת האצבע משווה MD5 של כל התוכן בכל אחת מ־19 הטבלאות. שינוי של ערך אחד היה משנה את הטביעה.
+
+**ש: למה הטביעות זהות גם בין שני מחשבים שונים?**
+ת: הבנייה דטרמיניסטית: אין `random()`, הכנסות נעשות ב־`ORDER BY` קבוע, ותאריך הייחוס קבוע. הטביעה עצמה ממיינת לפי PK ומקבעת אזור זמן ופורמט תאריך.
+
+<a name="stage-d"></a>
+
+# שלב ד׳ — תוכניות PL/pgSQL
+
+**מה עשינו:** על עותק של הבסיס המשולב (hospital_stage4) כתבנו ב־PL/pgSQL שתי פונקציות, שתי פרוצדורות, שני טריגרים ושתי תוכניות ראשיות. הן מזמינות בדיקות ניטור שחסרות למרשמים פעילים ומנהלות את מלאי בית המרקחת. כל שינויי הטבלאות נמצאים ב־AlterTable.sql, ו־12 בדיקות אוטומטיות מוודאות שהתוכניות עובדות. גיבוי: backup4.
+
+[↑ לתוכן העניינים](#contents)
 
 <a name="programs"></a>
 
@@ -3463,371 +5138,9 @@ ORDER BY r.reason, r.inventoryid;
 
 [לתוכן העניינים](#contents)
 
-<a name="run"></a>
+<a name="restore-d"></a>
 
-## הוראות הרצה
-
-<a name="run-lab"></a>
-
-### הקמה והרצה של בסיס המעבדה
-
-הקבצים מתאימים ל־PostgreSQL 16. אפשר להשתמש ב־psql מותקן או ב־psql שבתוך מכולת PostgreSQL. יש לעבוד על בסיס חדש וריק, ולא להריץ אכלוס מחדש בבסיס הראשי. הסקריפטים מכניסים מזהים קבועים בכוונה, והרצה כפולה נכשלת במקום לדרוס רשומות.
-
-#### הקמה באמצעות psql
-
-מתוך תיקיית `שלב א`, כאשר פרטי החיבור מוגדרים במחשב המקומי:
-
-```powershell
-createdb -U YOUR_LOCAL_USER stage_a_submission
-psql -U YOUR_LOCAL_USER -d stage_a_submission -v ON_ERROR_STOP=1 -f createTables.sql
-psql -U YOUR_LOCAL_USER -d stage_a_submission -v ON_ERROR_STOP=1 -f insertTables.sql
-psql -U YOUR_LOCAL_USER -d stage_a_submission -v ON_ERROR_STOP=1 -f selectAll.sql
-```
-
-`insertTables.sql` הוא סקריפט psql, ומשתמש ב־`\ir`, ב־`\cd` וב־`\copy`. אין להדביק אותו בשלמותו לעורך השאילתות של pgAdmin, שאינו מפרש פקודות psql. קובצי createTables.sql, extendCatalog.sql, baseSeed.sql ו־generated.sql הם SQL רגיל. לצורך ייבוא CSV ב־pgAdmin ניתן לבחור Import/Export על LABTECHNICIAN, לציין CSV עם Header ולהתאים את חמש העמודות לפי סדרן; התהליך המתועד בפרויקט נעשה בפועל דרך psql.
-
-#### יצירה חוזרת של פלט Python
-
-```powershell
-python Programing/generate_data.py
-```
-
-יש לשמור את `orders.csv` לצד התוכנית. הפקודה יוצרת מחדש את generated.sql בלבד; היא אינה מתחברת לבסיס הנתונים ואינה מכניסה נתונים עד שהפלט מורץ בנפרד. בסביבה שבה אין Python ב־Windows אפשר להשתמש ב־Python שכבר קיים במכולת pgAdmin, כפי שנעשה במהלך הפרויקט.
-
-#### הרצה ב־Docker הקיים
-
-יש להעתיק את תיקיית `שלב א` אל מכולת PostgreSQL, למשל ל־`/tmp/stage_a_submission`, ואז להריץ את psql משם. בתוך המכולה אפשר להשתמש ב־POSTGRES_USER המוגדר בסביבה, בלי להציג סיסמאות:
-
-```sh
-createdb -U "$POSTGRES_USER" stage_a_submission
-cd /tmp/stage_a_submission
-psql -U "$POSTGRES_USER" -d stage_a_submission -v ON_ERROR_STOP=1 -f createTables.sql
-psql -U "$POSTGRES_USER" -d stage_a_submission -v ON_ERROR_STOP=1 -f insertTables.sql
-```
-
-לשחזור גיבוי Custom משתמשים ב־pg_restore, ולא בפתיחת קובץ הגיבוי בעורך SQL. אין צורך להריץ createTables.sql לפני שחזור גיבוי מלא, משום שהגיבוי כולל גם סכמה וגם נתונים.
-
-<a name="run-lab-docker"></a>
-
-### סביבת Docker לשחזור המעבדה
-
-קובץ docker-compose.yml המצורף מפנה לשירות PostgreSQL 16 נפרד ומרכיב את תיקיית ההגשה לקריאה בלבד ב־/submission. ברירות המחדל הן פורטים מקומיים 55432 ו־18080, כדי לא להתנגש בסביבה המקורית. יש להעתיק את .env.example לקובץ .env ולבחור סיסמאות מקומיות; הקובץ המלא אינו מיועד ל־Git. סביבת הייצור הלימודית הקיימת לא הוחלפה ולא אופסה.
-
-הפקודות מתוך תיקיית שלב א לאחר הגדרת .env הן:
-
-```powershell
-docker compose -p stage_a_review up -d
-docker compose -p stage_a_review exec -w /submission db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -v ON_ERROR_STOP=1 -f createTables.sql'
-docker compose -p stage_a_review exec -w /submission db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -v ON_ERROR_STOP=1 -f insertTables.sql'
-```
-
-אין להריץ את שלבי ההקמה פעמיים באותו בסיס. תהליך האכלוס המלא נבדק כבר בבסיס זמני באמצעות אותה גרסת PostgreSQL; תצורת Compose החדשה מיועדת להרצה עצמאית ואינה מפעילה SQL ישן אוטומטית.
-
-<a name="run-queries"></a>
-
-### סדר הרצת השאילתות והאילוצים
-
-**בבסיס נתונים חדש וריק:**
-
-1. `createTables.sql` ו־`insertTables.sql` מתיקיית שלב א׳. הקבצים כבר כוללים את העמודה החדשה, ולכן אין צורך להריץ את StageA_Migration.sql.
-2. החלק הראשון של `Constraints.sql`: הטרנזקציה עם שלוש פקודות ALTER TABLE.
-3. `Queries.sql`. כל שאילתת שינוי מסתיימת ב־ROLLBACK, ולכן הנתונים לא משתנים.
-4. `RollbackCommit.sql` ואחריו `Index.sql`.
-5. שלוש ההכנסות שבסוף `Constraints.sql`, כל אחת בנפרד. הן אמורות להיכשל, וזו המטרה. אחרי כל שגיאה מריצים ROLLBACK.
-
-**בבסיס נתונים קיים משלב א׳:** מריצים קודם פעם אחת את `StageA_Migration.sql`, ואחר כך ממשיכים מהשלב השני.
-
-**מגיבוי:** משחזרים את `backup2.dump` לבסיס חדש לפי [הוראות השחזור](#backup2). בגיבוי כבר יש את האילוצים ואת האינדקסים.
-
-<a name="run-integration"></a>
-
-### הרצת האינטגרציה ב־Docker
-
-**הבעיה שזה פותר:** הבנייה ידנית כוללת הרבה שלבים, ושתי גרסאות של PostgreSQL (16 לבסיס, 18 לקריאת הגיבוי של בית המרקחת). ב־Docker כל אחד מריץ פקודה אחת ומקבל בדיוק אותה סביבה.
-
-**הרצה מאפס** (מתוך תיקיית שלב ג׳, ב־PowerShell, עם Docker Desktop פתוח):
-
-```powershell
-Copy-Item .env.example .env      # יוצרים קובץ הגדרות מקומי מהתבנית
-# ממלאים ב־.env את POSTGRES_PASSWORD ו־PGADMIN_DEFAULT_PASSWORD (הקובץ לא עולה ל־Git)
-.\stage-c.ps1 rebuild            # בונה את הבסיס המשולב מאפס משני הגיבויים
-.\stage-c.ps1 verify             # 31 בדיקות, בסוף PASS
-.\stage-c.ps1 replay             # שאילתות שלב ב׳ של שני האגפים, לפני ואחרי
-.\stage-c.ps1 restore-test       # גיבוי, שחזור לבסיס ריק והשוואת טביעות
-.\stage-c.ps1 up                 # מעלה את PostgreSQL ואת pgAdmin
-```
-
-אחרי `up`: PostgreSQL בפורט 55433 ו־pgAdmin ב־`http://localhost:18081`, שניהם רק ב־localhost. הבנייה מחליפה רק בסיסי נתונים ייעודיים בתוך פרויקט ה־Compose של שלב ג׳, ולא נוגעת בשום בסיס אחר. [הוראות למחשב השני](DBProject_216217489_326335387/שלב%20ג/PARTNER_COMPUTER.md) · [יומן הבנייה](DBProject_216217489_326335387/שלב%20ג/audit/pipeline_rebuild.log).
-
-**שתי דרכים שבהן הבנייה רצה בפועל:** במחשב של נועה אותו סקריפט shell רץ מול PostgreSQL 16 נייד של Windows. במחשב של מוריה הוא רץ דרך Docker. בשני המחשבים התקבלה אותה טביעת אצבע, ו־GitHub Actions בונה דרך Docker ומשווה אליה בכל push.
-
-#### השירותים ב־docker-compose
-
-| שירות | Image | תפקיד |
-|---|---|---|
-| `db` | postgres:16.16 | הבסיס המשולב. פורט 55433 ב־localhost בלבד. תיקיית שלב ג׳ מחוברת לקריאה בלבד ב־`/stage` |
-| `pgadmin` | dpage/pgadmin4 | ממשק גרפי בפורט 18081. השרת "Stage C PostgreSQL" מוגדר מראש |
-| `converter` | postgres:18.7 | ממיר את הגיבוי של בית המרקחת ל־SQL (רק pg_restore 18 קורא אותו). רץ רק בבנייה (profile `pipeline`) |
-| `pipeline` | postgres:16.16 | מריץ את `build_integrated_db.sh`. מחובר לתיקיית שלב ב׳ כדי לקרוא את גיבוי המעבדה. רץ רק בבנייה |
-| `query_lab` | נבנה מקומית | בונוס B7. עולה רק עם `--profile ai` |
-
-הסיסמאות נשמרות בקובץ `.env`, שלא עולה ל־Git. [docker-compose.yml](DBProject_216217489_326335387/שלב%20ג/docker/docker-compose.yml).
-
-#### stage-c.ps1 — הפעולות
-
-| פקודה | מה היא עושה |
-|---|---|
-| `.\stage-c.ps1 rebuild` | מעלה את db, מריץ converter ואת pipeline. בונה את הבסיס המשולב מאפס משני הגיבויים |
-| `.\stage-c.ps1 verify` | מריץ `Verify.sql` על `hospital_integrated` |
-| `.\stage-c.ps1 replay` | מריץ את שאילתות שלב ב׳ של שני האגפים, לפני ואחרי |
-| `.\stage-c.ps1 backup` | יוצר את `backup3.dump` ו־`backup3.sql` ומחשב SHA-256 |
-| `.\stage-c.ps1 restore-test` | משחזר את `backup3.dump` לבסיס ריק, מריץ Verify, ומשווה טביעות לבסיס המקורי |
-| `.\stage-c.ps1 fingerprint -Machine <שם>` | שומר את טביעת האצבע ב־`build/fingerprint_<שם>.txt` |
-| `.\stage-c.ps1 up` / `down` | מעלה או מוריד את db ו־pgAdmin |
-
-#### build_integrated_db.sh שורה אחר שורה
-
-```sh
-#!/bin/sh
-set -eu                                    # -e: עוצר בשגיאה הראשונה. -u: שגיאה על משתנה שלא הוגדר
-stage=${STAGE_DIR:-/stage}                 # תיקיית שלב ג׳ בתוך הקונטיינר
-lab=${LAB_DIR:-/lab}                       # תיקיית שלב ב׳ (גיבוי המעבדה)
-build=${BUILD_DIR:-/build}                 # תיקיית הפלט
-psql_run() { psql -X -v ON_ERROR_STOP=1 "$@"; }   # psql שעוצר בשגיאה הראשונה. -X: בלי קובץ הגדרות אישי
-
-sed '/^SET transaction_timeout = 0;[[:space:]]*$/d' "$build/pharmacy.raw.sql" > "$build/pharmacy.sql"   # מוחק את ההגדרה שלא קיימת ב־16
-
-for db in hospital_integrated pharmacy_source stage_c_lab_baseline; do   # שלושה בסיסים נקיים
-    dropdb --if-exists "$db"
-    createdb "$db"
-done
-
-pg_restore --no-owner --no-privileges --exit-on-error -d hospital_integrated "$lab/backup2.dump"   # המעבדה → הבסיס שיהפוך למשולב
-pg_restore --no-owner --no-privileges --exit-on-error -d stage_c_lab_baseline "$lab/backup2.dump"  # עותק נוסף להשוואת שאילתות לפני/אחרי
-psql_run -q -d pharmacy_source -f "$build/pharmacy.sql"                  # בית המרקחת → בסיס זמני
-pg_dump -s -O -x -d pharmacy_source -f "$build/createTables_pharmacy_current.sql"   # סכמת בית המרקחת (קלט להינדוס לאחור)
-pg_dump -s -O -x -d stage_c_lab_baseline -f "$build/createTables_lab_current.sql"   # סכמת המעבדה
-psql_run -d pharmacy_source -c 'ALTER SCHEMA public RENAME TO pharmacy'  # בבסיס הזמני: public → pharmacy
-pg_dump -O -x -n pharmacy -d pharmacy_source -f "$build/pharmacy_staged.sql"   # מייצאים רק את סכמת pharmacy
-psql_run -q -d hospital_integrated -f "$build/pharmacy_staged.sql"       # ומכניסים אותה לבסיס המשולב, ליד public של המעבדה
-CDPATH='' cd "$stage"
-psql_run -d hospital_integrated -f audit/SourceAudit.sql                 # מדידות על נתוני המקור (פרופיל)
-psql_run -d hospital_integrated -f Integrate.sql                         # האינטגרציה
-psql_run -d hospital_integrated -f IntegrationData.sql                   # אכלוס שכבת הניטור
-psql_run -d hospital_integrated -f bonus/real_data/RealReferenceData.sql # מזהי RxNorm ו־LOINC אמיתיים
-psql_run -d hospital_integrated -f Views.sql                             # המבטים, ואחריהם השאילתות עליהם (קריאה בלבד)
-psql_run -d hospital_integrated -f Verify.sql                            # 31 הבדיקות
-psql_run -q -d hospital_integrated -f fingerprint.sql                    # טביעת האצבע
-```
-
-[לתוכן העניינים](#contents)
-
-<a name="restore"></a>
-
-## בדיקות תקינות, גיבוי ושחזור
-
-<a name="lab-validation"></a>
-
-### בדיקות תקינות
-
-הסקריפט [validate.sql](DBProject_216217489_326335387/שלב%20א/audit/validate.sql) סורק את כל הטבלאות, בודק את ספי הכמויות, PK ו־UNIQUE, את כל מפתחות הזרים, את שדות NOT NULL ואת אילוצי CHECK. בדיקות חריגה מחזירות שגיאה בסריקות המבניות; שאילתות בדיקת הסטטוסים והתאריכים מדווחות את מספר ההפרות.
-
-| בדיקה | תוצאה שנצפתה |
-|---|---|
-| מספר טבלאות | 8 |
-| מינימום 500 בכל טבלה | עבר |
-| לפחות שתי טבלאות עם 20,000 | עבר |
-| כפילויות במפתחות ראשיים/ייחודיים | 0 |
-| מפתחות זרים שבורים | 0 |
-| הפרות NOT NULL ו־CHECK | 0 |
-| בדיקה שתוכננה לפני ההזמנה | 0 |
-| תחילת ביצוע לפני תכנון / סיום לפני התחלה | 0 |
-| תוצאה לבדיקה שלא הושלמה או לפני סיומה | 0 |
-| בדיקה שהושלמה ללא תוצאה | 0 |
-| התראה לפני התוצאה או על תוצאה שאינה חריגה | 0 |
-| אישור התראה לפני יצירתה / אי־התאמת מצב למועד | 0 |
-| אי־התאמה בין סטטוס בדיקה למועדיה | 0 |
-| JOIN של תוצאות, בדיקות, הזמנות, מטופלים, רופאים, סוגים ועובדים | 24,000 תוצאות |
-
-התוצאות המלאות נשמרו ב־[final_validation.txt](DBProject_216217489_326335387/שלב%20א/audit/final_validation.txt). אותה חבילת בדיקות הורצה לאחר שחזור מהסקריפטים ולאחר שחזור גיבויים. התאריכים והסטטוסים נבדקו כנתונים; לא נוספו אילוצים חדשים לסכמה המאושרת.
-
-נשמרו טביעות MD5 של כל תוכן הרשומות המקוריות, ממוינות לפי המפתח הראשי, לפני האכלוס ואחריו. [לפני](DBProject_216217489_326335387/שלב%20א/audit/original_fingerprints_before.txt) ו־[אחרי](DBProject_216217489_326335387/שלב%20א/audit/original_fingerprints_after.txt) זהים. בדיקה זו תומכת בכך שכל 27,777 הרשומות המקוריות נשמרו ללא שינוי; היא אינה מבוססת על ספירת רשומות בלבד.
-
-<a name="backup1"></a>
-
-### גיבוי ושחזור בסיס המעבדה המקורי
-
-#### גיבוי התחלתי
-
-לפני התוספות נוצר [backup_initial_2026-11-08.dump](DBProject_216217489_326335387/שלב%20א/Backup/backup_initial_2026-11-08.dump) בפורמט Custom של pg_dump. הגיבוי שוחזר לבסיס הניסוי לפני בדיקת האכלוס.
-
-#### גיבוי סופי בשורת הפקודה
-
-נוצר [backup_cli_2026-11-08.dump](DBProject_216217489_326335387/שלב%20א/Backup/backup_cli_2026-11-08.dump) באמצעות pg_dump במכולת PostgreSQL, בפורמט Custom וללא בעלות והרשאות. הוא שוחזר אל `stage_a_restore_cli_20261108` באמצעות pg_restore עם עצירה בשגיאה. [יומן אימות השחזור](DBProject_216217489_326335387/שלב%20א/audit/restore_cli.txt) מוכיח את הכמויות ובדיקות התקינות. [טביעת SHA-256](DBProject_216217489_326335387/שלב%20א/audit/backup_cli_sha256.txt).
-
-#### גיבוי סופי בממשק pgAdmin
-
-נבחרה הפעולה Backup על בסיס הנתונים הקיים דרך תפריט pgAdmin, בפורמט Custom, ונוצר [backup_pgadmin_2026-11-08.dump](DBProject_216217489_326335387/שלב%20א/Backup/backup_pgadmin_2026-11-08.dump). הקובץ הועתק מאחסון pgAdmin לתיקיית ההגשה ושוחזר אל `stage_a_restore_ui_20261108`. [תוצאות השחזור](DBProject_216217489_326335387/שלב%20א/audit/restore_pgadmin.txt) ו־[SHA-256](DBProject_216217489_326335387/שלב%20א/audit/backup_pgadmin_sha256.txt) נשמרו. שתי שיטות הגיבוי משתמשות במנגנון PostgreSQL, אך דרך ההפעלה שונה בפועל: ממשק pgAdmin לעומת שורת פקודה. צילום הודעת ההצלחה נשמר ומוצג להלן.
-
-<a name="partner-restore"></a>
-
-#### שחזור במחשב אחר
-
-**בוצע.** הגיבוי שוחזר במחשב השני (המחשב של מוריה) לבסיס `stage_a_partner_restore` לפי [RestoreOnPartnerComputer.md](DBProject_216217489_326335387/שלב%20א/RestoreOnPartnerComputer.md). תוצאת validate.sql נשמרה ב־[partner_restore_result.txt](DBProject_216217489_326335387/שלב%20א/audit/partner_restore_result.txt): ספירות זהות בכל שמונה הטבלאות ואפס הפרות. צילומי המסך מהמחשב השני מוצגים בסוף הדוח.
-
-<a name="backup2"></a>
-
-### גיבוי ושחזור בסיס המעבדה המעודכן
-
-הקובץ [backup2.dump](DBProject_216217489_326335387/שלב%20ב/backup2.dump) הוא גיבוי מעודכן בפורמט Custom, שנוצר ב־pg_dump. הוא כולל את כל הנתונים, את העמודה החדשה, את שלושת האילוצים, את שלושת האינדקסים ואת השינוי שנשמר בהדגמת COMMIT. טביעת SHA-256 של הקובץ:
-
-```text
-6fcacd9ef01f0bad38d48ff35348453af207af81723bd78855ac054150ff6a98
-```
-
-**שחזור באותו מחשב:** הגיבוי שוחזר לבסיס נתונים נפרד, וכל הרשומות, העמודות, האילוצים והאינדקסים הושוו לבסיס המקורי ונמצאו זהים ([השוואת השחזור](DBProject_216217489_326335387/שלב%20ב/audit/13_restore_comparison.txt)).
-
-**שחזור במחשב אחר:** ב־15.11.2026 הגיבוי שוחזר במחשב של מוריה, שאינו המחשב שבו נוצר הגיבוי, לפי ההוראות ב־[PullAndRestore.md](DBProject_216217489_326335387/שלב%20ב/PullAndRestore.md):
-
-1. נוצר בסיס נתונים חדש וריק בשם `stage_b_partner_restore_20261114`.
-2. ב־pgAdmin נבחר Restore: פורמט Custom, הקובץ backup2.dump, וסומנו Do not save Owner ו־Privileges. השחזור הסתיים בהודעה Successfully completed.
-3. ב־Query Tool הורצה בדיקת [PartnerValidation.sql](DBProject_216217489_326335387/שלב%20ב/PartnerValidation.sql). ספירות כל שמונה הטבלאות תאמו (patient‏ 3,000; ‏doctor, ‏testtype ו־labtechnician‏ 500 כל אחת; ‏testorder‏ 5,000; ‏labtest‏ 30,000; ‏testresult‏ 24,000; ‏labalert‏ 3,157), והתקבלה ההודעה PASS.
-
-| סיום השחזור | ספירות הטבלאות | בדיקת PartnerValidation |
-|---|---|---|
-| ![שחזור backup2 הסתיים בהצלחה](DBProject_216217489_326335387/שלב%20ב/screenshots/partner-restore/partner-backup2-restore-success.jpg) | ![ספירות הטבלאות](DBProject_216217489_326335387/שלב%20ב/screenshots/partner-restore/partner-backup2-row-counts.jpg) | ![PASS](DBProject_216217489_326335387/שלב%20ב/screenshots/partner-restore/partner-backup2-validation-pass.jpg) |
-
-<a name="backup3"></a>
-
-### גיבוי ואימות הבסיס המשולב
-
-#### הגיבוי
-
-```powershell
-# בתוך קונטיינר ה־db (הפעולה backup ב־stage-c.ps1)
-pg_dump -O -x -Fc -d hospital_integrated -f /build/backup3.dump   # Custom: דחוס, משוחזר ב־pg_restore או ב־pgAdmin
-pg_dump -O -x -Fp -d hospital_integrated -f /build/backup3.sql    # Plain: קובץ SQL רגיל שאדם יכול לקרוא, משוחזר ב־psql
-# -O: בלי פקודות בעלות (OWNER), כדי שהגיבוי ייטען אצל כל משתמש
-# -x: בלי הרשאות (GRANT/REVOKE)
-```
-
-| קובץ | גודל | שחזור | מתי עדיף |
-|---|---|---|---|
-| `backup3.dump` | 1.4 MB | `pg_restore`, או Restore ב־pgAdmin | דחוס, מאפשר שחזור חלקי של טבלה אחת ושחזור מקבילי (`-j`) |
-| `backup3.sql` | 9.1 MB | `psql -f` | קריא, אפשר לפתוח ולבדוק, עובד גם בלי pg_restore |
-
-[טביעות SHA-256 של שני הקבצים](DBProject_216217489_326335387/שלב%20ג/audit/backup3_sha256.txt).
-
-#### איפה שוחזר ומה נבדק
-
-| שחזור | איפה | תוצאה | ראיה |
-|---|---|---|---|
-| Custom בשורת פקודה | מחשב של נועה | 31/31, טביעות זהות | [יומן](DBProject_216217489_326335387/שלב%20ג/audit/restore_test.log) |
-| SQL בשורת פקודה | מחשב של נועה | 31/31, טביעות זהות | [יומן](DBProject_216217489_326335387/שלב%20ג/audit/restore_plain_verify.log) |
-| Custom ב־pgAdmin 9.19 | מחשב של נועה | 31/31, טביעות זהות | [צילום](DBProject_216217489_326335387/שלב%20ג/screenshots/pgadmin/restore.jpg) · [ספירות](DBProject_216217489_326335387/שלב%20ג/screenshots/pgadmin/counts.jpg) |
-| בנייה מחדש מאפס, ו־Custom בשורת פקודה | מחשב של מוריה | 31/31, טביעות זהות לשל נועה | [ראיות](#integration-partner-restore) · [צילום](DBProject_216217489_326335387/שלב%20ג/screenshots/partner/03-fingerprint.png) |
-| Custom ב־pgAdmin 9.18 | מחשב של מוריה | Successfully completed, 20,000 מרשמים, 3,500 מטופלים | [צילום](DBProject_216217489_326335387/שלב%20ג/screenshots/partner/04-pgadmin-restore.png) · [ספירות](DBProject_216217489_326335387/שלב%20ג/screenshots/partner/05-pgadmin-counts.png) |
-
-#### Verify.sql — 31 בדיקות
-
-```sql
-\echo 'Checking restored records, staged-schema cleanup and view coverage'
-CREATE TEMP TABLE verification_assertion (check_name text PRIMARY KEY, ok boolean NOT NULL CHECK (ok));
--- כל בדיקה היא שורה: שם הבדיקה ותוצאה בוליאנית. אם תוצאה אחת היא false, ה־CHECK נכשל וכל הקובץ נכשל
-INSERT INTO verification_assertion VALUES
- -- סכמת הביניים
- ('pharmacy schema removed', NOT EXISTS (SELECT 1 FROM pg_namespace WHERE nspname = 'pharmacy')),   -- נמחקה בסוף Integrate.sql
- -- טבלאות משותפות
- ('patients', (SELECT count(*) = 3500 FROM patient)),                                    -- 3,000 מהמעבדה + 500 מבית המרקחת
- ('doctors', (SELECT count(*) = 1000 FROM doctor)),                                      -- 500 + 500
- ('pharmacy patients', (SELECT count(*) = 500 FROM patient WHERE wardid IS NOT NULL)),   -- רק למטופלי בית המרקחת יש מחלקה
- ('pharmacy doctors', (SELECT count(*) = 500 FROM doctor WHERE nationalid IS NOT NULL)), -- רק לרופאי בית המרקחת יש nationalid
- ('prescriptions', (SELECT count(*) = 20000 FROM prescription WHERE patientid IS NOT NULL AND doctorid IS NOT NULL)),   -- כל המרשמים ממופים
- -- טבלאות בית המרקחת שהועברו: אף שורה לא אבדה
- ('dispensing', (SELECT count(*) = 20000 FROM dispensing)),
- ('drawn_from', (SELECT count(*) = 500 FROM drawn_from)),
- ('fridgemed', (SELECT count(*) = 150 FROM fridgemed)),
- ('specialmed', (SELECT count(*) = 150 FROM specialmed)),
- ('regularmed', (SELECT count(*) = 200 FROM regularmed)),                                -- 200 + 150 + 150 = 500 תרופות
- ('ward', (SELECT count(*) = 20 FROM ward)),
- ('medwarehouse', (SELECT count(*) = 500 FROM medwarehouse)),
- ('medication', (SELECT count(*) = 500 FROM medication WHERE ingredientid IS NOT NULL)), -- כל תרופה מחוברת לחומר פעיל
- -- טבלאות המעבדה
- ('testtype', (SELECT count(*) = 500 FROM testtype)),
- ('labtechnician', (SELECT count(*) = 500 FROM labtechnician)),
- ('testorder', (SELECT count(*) BETWEEN 1000 AND 2500 FROM testorder WHERE prescriptioncode IS NOT NULL)   -- הזמנות ניטור בטווח סביר
-           AND (SELECT count(*) = 5000 FROM testorder WHERE prescriptioncode IS NULL)),                   -- 5,000 ההזמנות המקוריות לא נגעו
- ('labtest', (SELECT count(*) > 30000 FROM labtest)),                                    -- גדל מעבר למקור
- ('testresult', (SELECT count(*) > 24000 FROM testresult)),
- ('labalert', (SELECT count(*) > 3157 FROM labalert)),
- -- שכבת הניטור
- ('ingredient catalog', (SELECT count(*) = 28 FROM activeingredient)),
- ('monitoring rules', (SELECT count(*) = 29 FROM monitoringrule)),
- ('public RxNorm identifiers', (SELECT count(*) = 28 FROM activeingredient WHERE rxcui IS NOT NULL)),   -- בונוס B3
- ('public LOINC mappings', (SELECT count(*) = 20 FROM testtype WHERE loinccode IS NOT NULL)),
- -- שלמות
- ('foreign keys', (SELECT count(*) >= 21 AND bool_and(convalidated) FROM pg_constraint
-                   WHERE contype = 'f' AND connamespace = 'public'::regnamespace)),     -- לפחות 21 FK, וכולם אומתו על הנתונים
- -- מבטים
- ('laboratory view', (SELECT count(*) FROM v_lab_results_overview) = (SELECT count(*) FROM testresult)),   -- המבט לא מאבד ולא מכפיל שורות
- ('pharmacy view', (SELECT count(*) = 20000 FROM v_pharmacy_prescriptions)),            -- שורה לכל מרשם
- ('monitoring view', (SELECT count(DISTINCT monitoring_status) >= 3 FROM v_medication_monitoring_compliance)),   -- יש לפחות 3 סטטוסים שונים
- -- כללים עסקיים
- ('license conflicts', (SELECT count(*) = 2 FROM integration_audit.conflict_log)),      -- בדיוק שתי התנגשויות רישיון
- ('monitoring subject', NOT EXISTS (                                                     -- הזמנת ניטור שייכת לאותו מטופל ורופא כמו המרשם
-      SELECT 1 FROM testorder o JOIN prescription p USING (prescriptioncode)
-      WHERE o.patientid <> p.patientid OR o.doctorid <> p.doctorid)),
- ('scheduled tests lack results', NOT EXISTS (                                           -- לבדיקה מתוכננת (עתידית) עוד אין תוצאה
-      SELECT 1 FROM testorder o JOIN labtest l USING (orderid) JOIN testresult r USING (labtestid)
-      WHERE o.prescriptioncode IS NOT NULL AND l.status = 'Scheduled'));
-TABLE verification_assertion;   -- TABLE x זה קיצור של SELECT * FROM x: מציג את כל 31 הבדיקות
-SELECT 'PASS' AS verification;  -- מגיעים לכאן רק אם כולן עברו
-```
-
-[הקובץ המקורי](DBProject_216217489_326335387/שלב%20ג/Verify.sql) · [פלט ההרצה](DBProject_216217489_326335387/שלב%20ג/audit/Verify.sql.log).
-
-#### fingerprint.sql — טביעת אצבע לכל טבלה
-
-```sql
-\pset format unaligned                 -- פלט פשוט בלי מסגרות, כדי שאפשר יהיה להשוות טקסט
-\pset tuples_only on                   -- בלי כותרות ובלי שורת סיכום
-SET timezone = 'UTC';                  -- אותו אזור זמן בכל מחשב, כדי שתאריכים יודפסו זהה
-SET datestyle = 'ISO, YMD';            -- אותו פורמט תאריך
-SET intervalstyle = 'postgres';        -- אותו פורמט למשכי זמן
-SELECT format(                         -- בונים שאילתת SQL כטקסט, אחת לכל טבלה
-  'SELECT %L || ''|'' || count(*) || ''|'' || md5(coalesce(string_agg(row_to_json(t)::text, E''\n'' ORDER BY %s), '''')) FROM %I.%I AS t',
-  -- הפלט לכל טבלה: שם|מספר שורות|MD5 של כל השורות כ־JSON, מחוברות בסדר ה־PK
-  tbl.relname,                                                             -- %L: שם הטבלה כמחרוזת
-  string_agg(format('t.%I', a.attname), ', ' ORDER BY k.ordinality),       -- %s: עמודות ה־PK, למיון קבוע
-  ns.nspname, tbl.relname)                                                 -- %I.%I: סכמה וטבלה
-FROM pg_constraint c JOIN pg_class tbl ON c.conrelid = tbl.oid            -- כל אילוצי ה־PK
-JOIN pg_namespace ns ON ns.oid = tbl.relnamespace
-CROSS JOIN LATERAL unnest(c.conkey) WITH ORDINALITY k(attnum, ordinality) -- העמודות של כל PK, בסדרן
-JOIN pg_attribute a ON a.attrelid = tbl.oid AND a.attnum = k.attnum
-WHERE ns.nspname = 'public' AND c.contype = 'p'                            -- רק טבלאות public עם PK
-GROUP BY ns.nspname, tbl.relname ORDER BY tbl.relname
-\gexec                                                                     -- \gexec: מריץ כל שאילתה שנבנתה
-```
-
-**למה זה הוכחה חזקה:** שינוי של ערך אחד בשורה אחת משנה את ה־MD5 של הטבלה. אם 19 הטביעות זהות בין שני מחשבים, או בין הבסיס לשחזור, הנתונים זהים עד רמת השדה. הסדר נקבע לפי ה־PK, כך שסדר פיזי שונה של השורות לא משנה את התוצאה.
-
-<a name="integration-partner-restore"></a>
-
-### אימות הבסיס המשולב במחשב של מוריה
-
-הבנייה והבדיקות שוחזרו במחשב השני (של מוריה כדורי) ב־6.12.2026 לפי [הוראות השחזור](DBProject_216217489_326335387/שלב%20ג/PARTNER_COMPUTER.md). Docker Desktop 29.5.3, Docker Compose v5.1.4, PostgreSQL 16.16 ו־pgAdmin 4 9.18, בפורטים 55433 ו־18081 ב־localhost. הפקודות של `stage-c.ps1` הורצו דרך סקריפט עוטף מקומי ששמר את הפלטים בתיקייה הזו.
-
-| בדיקה | תוצאה | ראיה |
-|---|---|---|
-| `.\stage-c.ps1 rebuild` | עבר. 19 הטבלאות נבנו מחדש מהגיבויים של שני האגפים | [rebuild.log](DBProject_216217489_326335387/שלב%20ג/audit/partner/rebuild.log) · [צילום הסביבה](DBProject_216217489_326335387/שלב%20ג/screenshots/partner/01-compose.png) · [פלט docker compose](DBProject_216217489_326335387/שלב%20ג/audit/partner/docker_compose.txt) |
-| `.\stage-c.ps1 verify` | 31 מתוך 31 בדיקות עברו | [verify.log](DBProject_216217489_326335387/שלב%20ג/audit/partner/verify.log) · [צילום](DBProject_216217489_326335387/שלב%20ג/screenshots/partner/02-verify.png) |
-| `.\stage-c.ps1 restore-test` | PASS. טביעות האצבע אחרי שחזור `backup3.dump` זהות | [restore_test.log](DBProject_216217489_326335387/שלב%20ג/audit/partner/restore_test.log) |
-| `.\stage-c.ps1 fingerprint -Machine moriya` | זהה לטביעה מהמחשב של נועה בכל 19 הטבלאות (0 הבדלים ב־Compare-Object) | [fingerprint_moriya.txt](DBProject_216217489_326335387/שלב%20ג/audit/partner/fingerprint_moriya.txt) · [השוואה](DBProject_216217489_326335387/שלב%20ג/audit/partner/fingerprint_comparison.txt) · [צילום](DBProject_216217489_326335387/שלב%20ג/screenshots/partner/03-fingerprint.png) |
-| שחזור ב־pgAdmin לבסיס `stage_c_restore_pgadmin` | Successfully completed, פורמט Custom עם No owner ו־No privileges | [צילום התהליך](DBProject_216217489_326335387/שלב%20ג/screenshots/partner/04-pgadmin-restore.png) |
-| ספירות ב־Query Tool | 20,000 מרשמים, 3,500 מטופלים, 1,000 רופאים, 27,647 תוצאות במבט המעבדה | [צילום](DBProject_216217489_326335387/שלב%20ג/screenshots/partner/05-pgadmin-counts.png) |
-| Verify וטביעות על הבסיס ששוחזר ב־pgAdmin | 31/31 עברו, 19 טבלאות זהות לבסיס המשולב | [pgadmin_restore_verify.log](DBProject_216217489_326335387/שלב%20ג/audit/partner/pgadmin_restore_verify.log) · [השוואה](DBProject_216217489_326335387/שלב%20ג/audit/partner/pgadmin_restore_fingerprint_comparison.txt) |
-
-את `backup3.dump` הכנסנו לתיקיית האחסון של pgAdmin עם `docker compose cp`, ומשם בחרנו אותו ב־Storage Manager בחלון ה־Restore.
+## הרצה, גיבוי ובדיקות
 
 <a name="backup4"></a>
 
@@ -3913,1209 +5226,9 @@ psql -d hospital_stage4 -f TestPrograms.sql
 
 [לתוכן העניינים](#contents)
 
-<a name="evidence"></a>
-
-## צילומי הרצה ותוצאות
-
-<a name="lab-evidence"></a>
-
-### צילומי האכלוס והבדיקות
-
-#### צילום הוכחת גיבוי pgAdmin
-
-![גיבוי pgAdmin הסתיים בהצלחה](DBProject_216217489_326335387/שלב%20א/screenshots/pgadmin-backup-details.jpg)
-
-#### תיעוד שלוש שיטות האכלוס והבדיקות
-
-הצילומים הבאים מציגים את קובצי הפלט המקוריים ב־VS Code. לצדם נשמרו קוד Python, קובצי SQL ו־CSV והיומנים המלאים. פרטי כל צילום מתוארים ב־[מפתח הצילומים](#lab-photo-index).
-
-![פלט INSERT של שיטת SQL](DBProject_216217489_326335387/שלב%20א/screenshots/method1-sql-log.jpg)
-
-![יצירת נתונים ב־Python ופלט דטרמיניסטי זהה](DBProject_216217489_326335387/שלב%20א/screenshots/python-generation-log.jpg)
-
-![סיום אכלוס ה־SQL שנוצר ב־Python](DBProject_216217489_326335387/שלב%20א/screenshots/method2-python-commit-log.jpg)
-
-![ייבוא CSV אמיתי עם COPY 420](DBProject_216217489_326335387/שלב%20א/screenshots/method3-csv-log.jpg)
-
-![ספירות ובדיקות התקינות](DBProject_216217489_326335387/שלב%20א/screenshots/validation-log.jpg)
-
-![אימות שחזור גיבוי CLI](DBProject_216217489_326335387/שלב%20א/screenshots/restore-cli-log.jpg)
-
-![אימות שחזור גיבוי pgAdmin](DBProject_216217489_326335387/שלב%20א/screenshots/restore-pgadmin-log.jpg)
-
-
-![הרצת CREATE ו־DROP בבסיס ניסוי בלבד](DBProject_216217489_326335387/שלב%20א/screenshots/create-drop-temporary-log.jpg)
-
-צילום זה מציג את יומן הבדיקה על בסיס זמני ייעודי, שבו נוצרו שמונה הטבלאות ונמחקו בסדר התלויות. בסיס הנתונים הראשי לא נמחק.
-
-<a name="backup1-screenshots"></a>
-
-### שחזור במחשב השני — צילומים
-
-צילומי המסך וקובץ התוצאות ([partner_restore_result.txt](DBProject_216217489_326335387/שלב%20א/audit/partner_restore_result.txt)) מציגים שחזור מוצלח של גיבוי שלב א׳ במחשב השני. כל הרשומות הועברו במלואן, כולל 24,000 תוצאות, ובדיקת האילוצים החזירה PASS ואפס הפרות.
-
-![שחזור במחשב השני, צילום 1](https://github.com/user-attachments/assets/4b8aa799-6a65-4da3-a2a9-1b17e88050d6)
-
-![שחזור במחשב השני, צילום 2](https://github.com/user-attachments/assets/45e3fb2c-d687-4a23-861c-f31d8d36f8c3)
-
-![שחזור במחשב השני, צילום 3](https://github.com/user-attachments/assets/a1987080-b9ec-423c-b7da-62df2bf618f3)
-
-<a name="lab-photo-index"></a>
-
-### מפתח צילומי ההקמה והאכלוס
-
-הקבצים הם צילומי מסך אמיתיים שנשמרו לאחר צפייה בהם. אין כאן הדמיה של חלון מסוף או הודעת הצלחה.
-
-- `pgadmin-backup-details.jpg`: הודעת Successfully completed בממשק pgAdmin ותוכן תהליך pg_dump.
-- `pgadmin-backup-finished.jpg`: רשומת תהליך הגיבוי בממשק pgAdmin.
-- `validation-log.jpg`: תצוגת יומן פלט בדיקות PostgreSQL שנשמר, כולל הספירות ותשע בדיקות תאריכים/סטטוסים.
-- `method1-sql-log.jpg`: יומן הרצת SQL שמור, עם INSERT 0 380, INSERT 0 480 ו־COMMIT.
-- `method3-csv-log.jpg`: יומן ייבוא CSV שמור, עם COPY 420 ו־COMMIT.
-- `method2-python-insert-log.jpg`: פלט INSERT באצוות של SQL שנוצר ב־Python.
-- `method2-python-commit-log.jpg`: סוף אותו יומן, כולל סנכרון המזהים ו־COMMIT.
-- `python-generation-log.jpg`: פלט הרצה חוזרת של תוכנית Python, כמויות וטביעת SHA-256 המאשרת פלט זהה לקובץ האכלוס.
-- `restore-cli-log.jpg`: יומן אימות שחזור גיבוי CLI לבסיס נתונים נפרד.
-- `restore-pgadmin-log.jpg`: יומן אימות שחזור קובץ הגיבוי שהופק ב־pgAdmin לבסיס נתונים נפרד.
-
-צילומי VS Code מציגים את יומני ההרצה המקוריים שנשמרו בקבצים, ולא צילום מסוף בזמן ההכנסה המקורית. קובצי הטקסט, קוד המקור ופלט SQL מצורפים בנפרד כדי לאפשר בדיקה ושחזור. צילום גיבוי pgAdmin הוא של הממשק שבו בוצעה הפעולה עצמה.
-
-אין צילומי AI Studio, משום שהמשתמשת הורתה לדלג על שלב זה. אין צילומי מחשב השותפה, משום שהשחזור שם טרם בוצע.
-
-- create-drop-temporary-log.jpg: יומן בדיקת CREATE ו־DROP בבסיס זמני בלבד; בסיום נותרו אפס טבלאות public.
-
-<a name="query-photo-gallery"></a>
-
-### גלריית צילומי השאילתות ובדיקות PostgreSQL
-
-צילומי ממשק אמיתיים שנשמרו בזמן ההרצות על codex_stage_b_20261112. הם מוצגים כאן במלואם, לרבות צילומי ביניים; ההסברים לפי דרישות המרצה נמצאים ב־[דוח הראשי](#query-files). [מניפסט SHA-256](DBProject_216217489_326335387/שלב%20ב/audit/screenshot_manifest.json). רוחב הדפדפן מוגבל וחלק מהעמודות דורשות גלילה אופקית.
-
-**00-test-database.jpg**
-
-![00-test-database.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/00-test-database.jpg)
-
-**D1-after-result.jpg**
-
-![D1-after-result.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/D1-after-result.jpg)
-
-**D1-after-run.jpg**
-
-![D1-after-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/D1-after-run.jpg)
-
-**D1-before-result.jpg**
-
-![D1-before-result.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/D1-before-result.jpg)
-
-**D1-before-run.jpg**
-
-![D1-before-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/D1-before-run.jpg)
-
-**D2-after-result.jpg**
-
-![D2-after-result.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/D2-after-result.jpg)
-
-**D2-after-run.jpg**
-
-![D2-after-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/D2-after-run.jpg)
-
-**D2-before-result.jpg**
-
-![D2-before-result.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/D2-before-result.jpg)
-
-**D2-before-run.jpg**
-
-![D2-before-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/D2-before-run.jpg)
-
-**D3-after-result.jpg**
-
-![D3-after-result.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/D3-after-result.jpg)
-
-**D3-after-run.jpg**
-
-![D3-after-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/D3-after-run.jpg)
-
-**D3-before-result.jpg**
-
-![D3-before-result.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/D3-before-result.jpg)
-
-**D3-before-run.jpg**
-
-![D3-before-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/D3-before-run.jpg)
-
-**Q1A-result.jpg**
-
-![Q1A-result.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/Q1A-result.jpg)
-
-**Q1A-run.jpg**
-
-![Q1A-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/Q1A-run.jpg)
-
-**Q1B-result.jpg**
-
-![Q1B-result.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/Q1B-result.jpg)
-
-**Q1B-run.jpg**
-
-![Q1B-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/Q1B-run.jpg)
-
-**Q2A-result.jpg**
-
-![Q2A-result.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/Q2A-result.jpg)
-
-**Q2A-run.jpg**
-
-![Q2A-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/Q2A-run.jpg)
-
-**Q2B-result.jpg**
-
-![Q2B-result.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/Q2B-result.jpg)
-
-**Q2B-run.jpg**
-
-![Q2B-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/Q2B-run.jpg)
-
-**Q3A-result.jpg**
-
-![Q3A-result.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/Q3A-result.jpg)
-
-**Q3A-run.jpg**
-
-![Q3A-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/Q3A-run.jpg)
-
-**Q3B-result.jpg**
-
-![Q3B-result.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/Q3B-result.jpg)
-
-**Q3B-run.jpg**
-
-![Q3B-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/Q3B-run.jpg)
-
-**Q4A-result.jpg**
-
-![Q4A-result.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/Q4A-result.jpg)
-
-**Q4A-run.jpg**
-
-![Q4A-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/Q4A-run.jpg)
-
-**Q4B-result.jpg**
-
-![Q4B-result.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/Q4B-result.jpg)
-
-**Q4B-run.jpg**
-
-![Q4B-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/Q4B-run.jpg)
-
-**Q5-result.jpg**
-
-![Q5-result.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/Q5-result.jpg)
-
-**Q5-run.jpg**
-
-![Q5-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/Q5-run.jpg)
-
-**Q6-result.jpg**
-
-![Q6-result.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/Q6-result.jpg)
-
-**Q6-run.jpg**
-
-![Q6-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/Q6-run.jpg)
-
-**Q7-result.jpg**
-
-![Q7-result.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/Q7-result.jpg)
-
-**Q7-run.jpg**
-
-![Q7-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/Q7-run.jpg)
-
-**Q8-result.jpg**
-
-![Q8-result.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/Q8-result.jpg)
-
-**Q8-run.jpg**
-
-![Q8-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/Q8-run.jpg)
-
-**U1-after-result.jpg**
-
-![U1-after-result.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/U1-after-result.jpg)
-
-**U1-after-run.jpg**
-
-![U1-after-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/U1-after-run.jpg)
-
-**U1-before-result.jpg**
-
-![U1-before-result.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/U1-before-result.jpg)
-
-**U1-before-run.jpg**
-
-![U1-before-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/U1-before-run.jpg)
-
-**U2-after-result.jpg**
-
-![U2-after-result.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/U2-after-result.jpg)
-
-**U2-after-run.jpg**
-
-![U2-after-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/U2-after-run.jpg)
-
-**U2-before-result.jpg**
-
-![U2-before-result.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/U2-before-result.jpg)
-
-**U2-before-run.jpg**
-
-![U2-before-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/U2-before-run.jpg)
-
-**U3-after-result.jpg**
-
-![U3-after-result.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/U3-after-result.jpg)
-
-**U3-after-run.jpg**
-
-![U3-after-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/U3-after-run.jpg)
-
-**U3-before-result.jpg**
-
-![U3-before-result.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/U3-before-result.jpg)
-
-**U3-before-run.jpg**
-
-![U3-before-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/U3-before-run.jpg)
-
-**constraint-1-error.jpg**
-
-![constraint-1-error.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/constraint-1-error.jpg)
-
-**constraint-2-error.jpg**
-
-![constraint-2-error.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/constraint-2-error.jpg)
-
-**constraint-3-error.jpg**
-
-![constraint-3-error.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/constraint-3-error.jpg)
-
-**constraints-alter-result.jpg**
-
-![constraints-alter-result.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/constraints-alter-result.jpg)
-
-**constraints-alter-run.jpg**
-
-![constraints-alter-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/constraints-alter-run.jpg)
-
-**final-database-check.jpg**
-
-![final-database-check.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/final-database-check.jpg)
-
-**index-1-after-plan.jpg**
-
-![index-1-after-plan.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/index-1-after-plan.jpg)
-
-**index-1-after-run.jpg**
-
-![index-1-after-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/index-1-after-run.jpg)
-
-**index-1-after-time.jpg**
-
-![index-1-after-time.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/index-1-after-time.jpg)
-
-**index-1-before-plan.jpg**
-
-![index-1-before-plan.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/index-1-before-plan.jpg)
-
-**index-1-before-run.jpg**
-
-![index-1-before-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/index-1-before-run.jpg)
-
-**index-1-before-time.jpg**
-
-![index-1-before-time.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/index-1-before-time.jpg)
-
-**index-2-after-plan.jpg**
-
-![index-2-after-plan.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/index-2-after-plan.jpg)
-
-**index-2-after-run.jpg**
-
-![index-2-after-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/index-2-after-run.jpg)
-
-**index-2-after-time.jpg**
-
-![index-2-after-time.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/index-2-after-time.jpg)
-
-**index-2-before-plan.jpg**
-
-![index-2-before-plan.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/index-2-before-plan.jpg)
-
-**index-2-before-run.jpg**
-
-![index-2-before-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/index-2-before-run.jpg)
-
-**index-2-before-time.jpg**
-
-![index-2-before-time.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/index-2-before-time.jpg)
-
-**index-3-after-plan.jpg**
-
-![index-3-after-plan.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/index-3-after-plan.jpg)
-
-**index-3-after-run.jpg**
-
-![index-3-after-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/index-3-after-run.jpg)
-
-**index-3-after-time.jpg**
-
-![index-3-after-time.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/index-3-after-time.jpg)
-
-**index-3-before-plan.jpg**
-
-![index-3-before-plan.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/index-3-before-plan.jpg)
-
-**index-3-before-run.jpg**
-
-![index-3-before-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/index-3-before-run.jpg)
-
-**index-3-before-time.jpg**
-
-![index-3-before-time.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/index-3-before-time.jpg)
-
-**tx-commit-after-result.jpg**
-
-![tx-commit-after-result.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/tx-commit-after-result.jpg)
-
-**tx-commit-after-run.jpg**
-
-![tx-commit-after-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/tx-commit-after-run.jpg)
-
-**tx-commit-before-result.jpg**
-
-![tx-commit-before-result.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/tx-commit-before-result.jpg)
-
-**tx-commit-before-run.jpg**
-
-![tx-commit-before-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/tx-commit-before-run.jpg)
-
-**tx-commit-inside-result.jpg**
-
-![tx-commit-inside-result.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/tx-commit-inside-result.jpg)
-
-**tx-commit-inside-run.jpg**
-
-![tx-commit-inside-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/tx-commit-inside-run.jpg)
-
-**tx-rollback-after-result.jpg**
-
-![tx-rollback-after-result.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/tx-rollback-after-result.jpg)
-
-**tx-rollback-after-run.jpg**
-
-![tx-rollback-after-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/tx-rollback-after-run.jpg)
-
-**tx-rollback-before-result.jpg**
-
-![tx-rollback-before-result.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/tx-rollback-before-result.jpg)
-
-**tx-rollback-before-run.jpg**
-
-![tx-rollback-before-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/tx-rollback-before-run.jpg)
-
-**tx-rollback-inside-result.jpg**
-
-![tx-rollback-inside-result.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/tx-rollback-inside-result.jpg)
-
-**tx-rollback-inside-run.jpg**
-
-![tx-rollback-inside-run.jpg](DBProject_216217489_326335387/שלב%20ב/screenshots/tx-rollback-inside-run.jpg)
-
-<a name="integration-photos"></a>
-
-### צילומי המבטים והשאילתות על הבסיס המשולב
-
-צילומי pgAdmin 4 9.19 הופקו מטעם נועה במחשב שלה ב־6.12.2026 על PostgreSQL 16.16 מקומי, בפורט 55433. המבטים ושש השאילתות הורצו ב־Query Tool על `hospital_integrated`. ביסוס המספרים וה־SQL המלא מופיעים ב־[דוח הפלטים](DBProject_216217489_326335387/שלב%20ג/audit/views_output.md) וב־[ViewQueries.sql](DBProject_216217489_326335387/שלב%20ג/ViewQueries.sql).
-
-| רכיב | צילום המבט | שאילתה ראשונה | שאילתה שנייה |
-|---|---|---|---|
-| מעבדה | [10 תוצאות](DBProject_216217489_326335387/שלב%20ג/screenshots/views/view-1.jpg) | [לוח חודשי, 10 שורות](DBProject_216217489_326335387/שלב%20ג/screenshots/views/query-1-1.jpg) | [5 רופאים](DBProject_216217489_326335387/שלב%20ג/screenshots/views/query-1-2.jpg) |
-| בית המרקחת | [10 מרשמים](DBProject_216217489_326335387/שלב%20ג/screenshots/views/view-2.jpg) | [פילוח חודשי, 10 שורות](DBProject_216217489_326335387/שלב%20ג/screenshots/views/query-2-1.jpg) | [מצב אצוות ומלאי, 10 שורות](DBProject_216217489_326335387/שלב%20ג/screenshots/views/query-2-2.jpg) |
-| ניטור חוצה אגפים | [10 דרישות בדיקה](DBProject_216217489_326335387/שלב%20ג/screenshots/views/view-3.jpg) | [עמידה בניטור, 10 שורות](DBProject_216217489_326335387/שלב%20ג/screenshots/views/query-3-1.jpg) | [תוצאות חריגות, 10 שורות](DBProject_216217489_326335387/שלב%20ג/screenshots/views/query-3-2.jpg) |
-
-#### שחזור ב־pgAdmin
-
-שחזרנו את `backup3.dump` בפורמט Custom לבסיס ריק בשם `stage_c_restore_pgadmin`, עם אפשרויות No owner ו־No privileges. תהליך השחזור הסתיים ב־Finished. ב־Query Tool התקבלו 3,500 מטופלים, 1,000 רופאים, 20,000 מרשמים ו־27,647 תוצאות במבט המעבדה. כל 31 בדיקות Verify עברו, וטביעות האצבע של כל 19 הטבלאות העסקיות תאמו לבסיס המשולב. [צילום התהליך](DBProject_216217489_326335387/שלב%20ג/screenshots/pgadmin/restore.jpg) · [צילום הספירות](DBProject_216217489_326335387/שלב%20ג/screenshots/pgadmin/counts.jpg) · [פלט Verify](DBProject_216217489_326335387/שלב%20ג/audit/restore_pgadmin_verify.log) · [השוואת טביעות](DBProject_216217489_326335387/שלב%20ג/audit/restore_pgadmin_fingerprint_comparison.txt).
-
-#### Query Lab
-
-ממשק Streamlit הציג שאלה בעברית על מעקב HbA1c למרשמי מטפורמין, SQL, 20 שורות, זמן ריצה ותוכנית EXPLAIN. ההרצה התבצעה במצב לא מקוון דרך תצוגות ההדגמה. [צילום ההרצה](DBProject_216217489_326335387/שלב%20ג/screenshots/query-lab/offline.jpg).
-
-[לתוכן העניינים](#contents)
-
-<a name="extensions"></a>
-
-## הרחבות והדגמות
-
-<a name="bonus-overview"></a>
-
-### הרחבות והדגמות על הבסיס המשולב
-
-| בונוס | מה זה | למה זה מרשים | ראיה |
-|---|---|---|---|
-| **B1** שחזור בפקודה אחת בשני מחשבים | `.\stage-c.ps1 rebuild` בונה הכול מאפס ב־Docker | אותה תוצאה בדיוק בשני מחשבים, מוכח בטביעות אצבע | [נועה](DBProject_216217489_326335387/שלב%20ג/audit/fingerprint_noa.txt) · [מוריה](#integration-partner-restore) |
-| **B2** מנוע הינדוס לאחור | קוד Python שמפיק את התרשימים מהקטלוג ובודק אותם | האלגוריתם לא רק כתוב, הוא רץ ונבדק | [דוח](DBProject_216217489_326335387/שלב%20ג/reverse_engineering/roundtrip_report.md) |
-| **B3** נתוני ייחוס אמיתיים מהאינטרנט | 28 מזהי RxCUI וסיווגי ATC, ו־20 קודי LOINC | מזהים ציבוריים אמיתיים מ־NLM ומ־openFDA, עם תיעוד מקור לכל ערך | [מקורות](#bonus-real-data) |
-| **B4** ניטור חוצה אגפים | מרשם → הזמנת בדיקה → תוצאה → התראה | הופך שתי מערכות למערכת אחת | [דוגמה](#bonus-monitoring) |
-| **B5** הרשאות דרך מבטים | תפקידים שרואים רק את המבט שלהם, ו־CHECK OPTION | אבטחה ברמת בסיס הנתונים | [פלט](DBProject_216217489_326335387/שלב%20ג/bonus/security/demo.log) |
-| **B6** מבט ממומש | 13.7 ms → 0.03 ms | מראה הבנה של ביצועים | [מדידות](#bonus-mview) |
-| **B7** מעבדת שאילתות | שאלה בעברית → SQL → תוצאה ותוכנית EXPLAIN | ממשק Streamlit שמריץ רק SQL שנבדק מראש, עם משתמש לקריאה בלבד | [הוראות](#bonus-query-lab) · [צילום](DBProject_216217489_326335387/שלב%20ג/screenshots/query-lab/offline.jpg) |
-| **B8** טבלאות זרות (FDW) | שיטה א׳ של המרצה, כהדגמה על שני שרתים | השוואה מעשית בין שיטות האינטגרציה | [הדגמה](#bonus-fdw) |
-| **B9** CI ב־GitHub Actions | בכל push שרת של GitHub בונה, בודק ומשחזר | בדיקה אוטומטית בכל שינוי | [workflow](.github/workflows/stage-c-integration.yml) |
-| **B10** תרשימים ב־GitHub | גרסאות Mermaid שמוצגות ישירות בדוח | הדוח קריא בלי לפתוח קבצים | למעלה בדוח |
-| **B11** סרטון האינטגרציה | שמונת השלבים של `Integrate.sql` כאנימציה של 27 שניות | רואים את האינטגרציה קורית, עם המספרים האמיתיים | [GIF](DBProject_216217489_326335387/שלב%20ג/bonus/visual/images/integration-movie.gif) · [MP4](DBProject_216217489_326335387/שלב%20ג/bonus/visual/images/integration-movie.mp4) |
-| **B12** חוקר אינטראקטיבי | דף HTML אחד שעובד בלי אינטרנט: סרטון שאפשר לעצור, מפת סכמה לחיצה ותרשימים עם ריחוף | אפשר לפתוח בהגנה ולענות על שאלות מתוך הנתונים | [explorer/index.html](DBProject_216217489_326335387/שלב%20ג/bonus/visual/explorer/index.html) |
-| **B13** מסע דרישות הניטור | תרשים Sankey של 10,458 דרישות ניטור: תרופה → בדיקה → תוצאה → התראה | מראה בתמונה אחת למה צריך את שני האגפים יחד | [תמונה](DBProject_216217489_326335387/שלב%20ג/bonus/visual/images/monitoring-sankey.png) |
-| **B14** מטופלת אחת, שני אגפים | ציר זמן של מטופלת: מרשמים ותוצאות מעבדה על אותו ציר | הסיפור של מטופלת אחת, שלפני האינטגרציה היה מפוצל בין שני בסיסים | [תמונה](DBProject_216217489_326335387/שלב%20ג/bonus/visual/images/patient-360.png) |
-| **B15** מפות חום | מרשמים לפי מחלקה וחודש, ועמידה בניטור לפי מחלקה וחומר פעיל | מוצא איפה הניטור נכשל | [מחלקה × חודש](DBProject_216217489_326335387/שלב%20ג/bonus/visual/images/heatmap-ward-month.png) · [עמידה](DBProject_216217489_326335387/שלב%20ג/bonus/visual/images/heatmap-compliance.png) |
-| **B16** גלקסיית האינטגרציה | כל הבסיס המשולב כגרף תלת־ממדי של 5,548 ישויות ו־69,447 קשרים: שתי גלקסיות נפרדות, והגשר שהאינטגרציה בונה ביניהן. Galaxy.sql מוכיח את זה ב־pgAdmin בחיפוש בגרף עם `WITH RECURSIVE` | הוכחה בגרף שלפני האינטגרציה אין אף מסלול בין האגפים ואחריה כל ישות מקושרת נגישה מכל ישות, ומסלול קצר ביותר בין כל שתי ישויות ב־SQL | [דף](DBProject_216217489_326335387/שלב%20ג/bonus/galaxy/galaxy.html) · [SQL](DBProject_216217489_326335387/שלב%20ג/bonus/galaxy/Galaxy.sql) · [GIF](DBProject_216217489_326335387/שלב%20ג/bonus/galaxy/images/galaxy-movie.gif) |
-
-#### B3 — נתונים אמיתיים
-
-`fetch_reference_data.py` שולף מהממשקים הציבוריים של הספרייה הרפואית הלאומית של ארה״ב (RxNorm, RxClass, Clinical Tables) ומ־openFDA. הפלט נשמר ב־CSV וב־`manifest.json` עם כתובות, זמנים וטביעות SHA-256. הבנייה קוראת את `RealReferenceData.sql` מהמאגר, ולכן היא עובדת גם בלי אינטרנט.
-
-```sql
--- מזהים ציבוריים מאומתים. קוד ATC נשמר רק כשהממשק החזיר סיווג אחד חד־משמעי
-BEGIN;
-UPDATE activeingredient SET rxcui='6809', atccode='A10BA', atcclassname='Biguanides' WHERE ingredientname='metformin';
---                          ↑ מזהה RxNorm   ↑ קוד ATC      ↑ קבוצת הסיווג              ↑ איזה חומר מעדכנים
-UPDATE activeingredient SET rxcui='1191', atccode=NULL, atcclassname=NULL WHERE ingredientname='aspirin';
--- לאספירין יש כמה סיווגי ATC, ולכן הקוד נשאר NULL במקום לנחש
-```
-
-#### B5 — הרשאות דרך מבטים
-
-```sql
--- יוצרים שלושה תפקידים בלי הרשאת התחברות (NOLOGIN), רק אם הם לא קיימים
-SELECT format('CREATE ROLE %I NOLOGIN', role_name)
-FROM (VALUES ('lab_staff'), ('pharmacy_staff'), ('integration_auditor')) AS wanted(role_name)
-WHERE NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = role_name)
-\gexec
-
-GRANT USAGE ON SCHEMA public TO lab_staff, pharmacy_staff, integration_auditor;   -- מותר "להיכנס" לסכמה
-REVOKE ALL ON ALL TABLES IN SCHEMA public FROM lab_staff, pharmacy_staff, integration_auditor;   -- אסור לגעת ישירות בטבלאות
-GRANT SELECT ON v_lab_results_overview TO lab_staff;            -- צוות המעבדה רואה רק את מבט המעבדה
-GRANT SELECT ON v_pharmacy_prescriptions TO pharmacy_staff;     -- צוות בית המרקחת רק את המבט שלו
-GRANT SELECT ON v_lab_results_overview, v_pharmacy_prescriptions, v_medication_monitoring_compliance TO integration_auditor;   -- המבקר רואה הכול
-
-CREATE OR REPLACE VIEW v_open_lab_alerts AS                     -- מבט פשוט על טבלה אחת, ולכן אפשר לעדכן דרכו
-SELECT alertid, severity, createdat, status FROM labalert WHERE status = 'Open'
-WITH LOCAL CHECK OPTION;                                        -- אסור לשנות שורה כך שתצא מתנאי המבט (status חייב להישאר Open)
-GRANT SELECT ON v_open_lab_alerts TO lab_staff;                 -- צוות המעבדה רשאי רק לקרוא את המבט הזה
-```
-
-**מה ההדגמה ([Demo.sql](DBProject_216217489_326335387/שלב%20ג/bonus/security/Demo.sql)) מראה:**
-
-1. `SET ROLE lab_staff` ואז קריאה מ־`v_lab_results_overview`: מצליחה ומחזירה תוצאה.
-2. `has_table_privilege` מחזיר false גם לטבלה `prescription` וגם למבט של בית המרקחת.
-3. `SELECT` ישיר מ־`prescription` נכשל בשגיאה 42501 (permission denied).
-4. אחרי `RESET ROLE`, בתוך טרנזקציה: עדכון התראה דרך `v_open_lab_alerts` ל־Resolved נכשל בשגיאה 44000 (new row violates check option), כי השורה הייתה יוצאת מתנאי המבט. ואז ROLLBACK.
-
-[הפלט המלא](DBProject_216217489_326335387/שלב%20ג/bonus/security/demo.log).
-
-#### B6 — מבט ממומש
-
-```sql
-BEGIN;                                                          -- הכול בתוך טרנזקציה שמבוטלת בסוף, כדי לא לשנות את הגיבוי
-CREATE MATERIALIZED VIEW mv_ward_month_pharmacy_stats AS SELECT * FROM v_ward_month_pharmacy_stats;   -- התוצאה נשמרת על הדיסק
-CREATE INDEX ON mv_ward_month_pharmacy_stats(month, wardtype);  -- למבט ממומש אפשר להוסיף אינדקס, למבט רגיל לא
-REFRESH MATERIALIZED VIEW mv_ward_month_pharmacy_stats;         -- מחשב מחדש. בלי זה הוא לא רואה שינויים בטבלאות
-\echo 'Original view (3 runs)'
-SELECT 'EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM v_ward_month_pharmacy_stats WHERE month = DATE ''2026-10-01'''
-FROM generate_series(1, 3)                                      -- generate_series מייצר 3 שורות, כלומר 3 עותקים של הפקודה
-\gexec                                                          -- \gexec מריץ כל שורה כפקודה: שלוש מדידות של המבט הרגיל
-\echo 'Materialized view (3 runs)'
-SELECT 'EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM mv_ward_month_pharmacy_stats WHERE month = DATE ''2026-10-01'''
-FROM generate_series(1, 3)
-\gexec                                                          -- ושלוש מדידות של המבט הממומש
-ROLLBACK;                                                       -- המבט הממומש נמחק, הבסיס נשאר זהה לגיבוי
-```
-
-| דרך | הרצה 1 | הרצה 2 | הרצה 3 |
-|---|---:|---:|---:|
-| מבט רגיל | 30.587 ms | 13.831 ms | 13.701 ms |
-| מבט ממומש | 0.093 ms | 0.036 ms | 0.027 ms |
-
-**ההסבר:** מבט רגיל הוא שאילתה שמורה, ובכל קריאה הוא מצרף ומסכם 20,000 מרשמים מחדש. מבט ממומש שומר את התוצאה המסוכמת כטבלה עם אינדקס. המחיר: הנתונים בו לא מתעדכנים עד `REFRESH`. ההרצה הראשונה איטית יותר בשתי החלופות, כי הנתונים עוד לא בזיכרון המטמון.
-
-#### B7 — מעבדת שאילתות
-
-שואלים שאלה בעברית, למשל "אילו מרשמי מטפורמין לא קיבלו בדיקת HbA1c בזמן". היישום מתאים לה אחת מ־12 תבניות SQL שנבדקו מראש, לפי מילות מפתח או בעזרת Gemini (אופציונלי). אחר כך הוא מציג את ה־SQL, הסבר, תוצאה, זמן ריצה ותוכנית EXPLAIN.
-
-**החלטת אבטחה מכוונת:** המודל לא כותב SQL חופשי. הוא רק בוחר מזהה תבנית מרשימה סגורה, ולכן רק SQL שנבדק מגיע לבסיס. היישום רואה רק שלושה מבטים מצומצמים בלי שמות ותעודות זהות, וכל תוצאה מוגבלת ל־200 שורות. מצב ברירת המחדל עובד בלי מודל, וחיבור Gemini ממתין למפתח.
-
-```sql
-ALTER ROLE query_lab_reader SET default_transaction_read_only = on;   -- המשתמש של היישום לא יכול לשנות נתונים
-ALTER ROLE query_lab_reader SET statement_timeout = '5s';             -- שאילתה ארוכה מ־5 שניות נעצרת
-ALTER ROLE query_lab_reader SET search_path = pg_catalog, query_lab;  -- רואה רק את הסכמה query_lab
-CREATE OR REPLACE VIEW query_lab.pharmacy AS                          -- מבט מצומצם: בלי שמות ובלי תעודות זהות
-SELECT dateissued, wardtype, medname, medication_type, prescription_status, dispensestatus,
-       date_anomaly, quantityinstock, minimumthreshold, expirationdate
-FROM public.v_pharmacy_prescriptions;
-REVOKE ALL ON SCHEMA public FROM query_lab_reader;                    -- אין גישה לטבלאות המקור
-```
-
-ניסיון DELETE דרך המשתמש הזה נדחה בשרת. [בדיקות הניתוב](DBProject_216217489_326335387/שלב%20ג/bonus/query_lab/routing_tests.txt) · [הדגמה](DBProject_216217489_326335387/שלב%20ג/bonus/query_lab/DEMO.md).
-
-#### B8 — טבלאות זרות (FDW)
-
-```sql
-CREATE EXTENSION IF NOT EXISTS postgres_fdw;                    -- הרחבה שמאפשרת לקרוא טבלאות משרת PostgreSQL אחר
-CREATE SERVER IF NOT EXISTS pharmacy_peer FOREIGN DATA WRAPPER postgres_fdw
-  OPTIONS (host :'peer_host', port :'peer_port', dbname 'pharmacy_peer');   -- הגדרת השרת המרוחק
-CREATE USER MAPPING IF NOT EXISTS FOR CURRENT_USER SERVER pharmacy_peer
-  OPTIONS (user :'peer_user', password :'peer_password');       -- עם איזה משתמש מתחברים אליו
-IMPORT FOREIGN SCHEMA public LIMIT TO (patient) FROM SERVER pharmacy_peer INTO pharmacy_remote;   -- יוצר טבלה זרה מקומית שמצביעה על patient המרוחקת
-
-SELECT count(*) AS national_id_overlap                          -- כמה מטופלים משותפים? התוצאה: 0
-FROM public.patient l JOIN pharmacy_remote.patient p ON l.idnumber = btrim(p.id);
-EXPLAIN (VERBOSE, ANALYZE)                                      -- התוכנית מראה Foreign Scan
-SELECT id FROM pharmacy_remote.patient WHERE id = '000000000';  -- ו־Pushdown: ה־WHERE נשלח לשרת המרוחק
-```
-
-| שיטה | יתרון | שיקול |
-|---|---|---|
-| א׳ FDW | הנתונים נשארים במקום, וקוראים אותם ב־SQL משרת אחר | תלוי בזמינות השרת המרוחק ובעלות העברת הנתונים |
-| ב׳ Migration | כל הנתונים מקומיים, ואפשר לתכנן מחדש | מעתיקים את כל הנתונים וממפים את כל המבנים |
-| ג׳ שינוי טבלאות משוחזרות (שלנו) | שאילתות, אילוצים וגיבויים ממשיכים לעבוד | דורש מיפוי זהיר של ישויות משותפות |
-
-#### B9 — CI
-
-[ה־workflow](.github/workflows/stage-c-integration.yml) רץ בכל push שנוגע בתיקיית שלב ג׳. שרת Ubuntu של GitHub מריץ את בדיקות ה־unittest של ההינדוס לאחור ושל מעבדת השאילתות, ואת `check_diagrams.py`. אחר כך הוא מריץ `rebuild`, `verify`, `replay` ו־`restore-test`, ובסוף משווה את טביעת האצבע שלו ל־`fingerprint_noa.txt`. אם יש הבדל אחד, הבנייה נכשלת. היומנים נשמרים כקובץ מצורף להרצה. התג בראש הדוח מראה את תוצאת ההרצה האחרונה.
-
-#### B11–B15 — בונוסים חזותיים
-
-![סרטון האינטגרציה](DBProject_216217489_326335387/שלב%20ג/bonus/visual/images/integration-movie.gif)
-
-הסרטון מראה את `Integrate.sql` שלב אחרי שלב: שני בסיסים נפרדים, שחזור לבסיס אחד, העברת תשע טבלאות ב־`ALTER TABLE … SET SCHEMA`, מיזוג מטופלים ורופאים, מיפוי המפתחות של המרשם ושכבת הניטור. הוא נוצר מקוד, לא צולם: פונקציה אחת מציירת SVG לכל רגע, ו־Chrome בלי חלון מצלם 675 פריימים. מאותה פונקציה עובד הסרטון האינטראקטיבי בחוקר.
-
-| | |
-|---|---|
-| ![Sankey](DBProject_216217489_326335387/שלב%20ג/bonus/visual/images/monitoring-sankey.png) | ![מטופלת אחת](DBProject_216217489_326335387/שלב%20ג/bonus/visual/images/patient-360.png) |
-| **B13.** 34.9% מהבדיקות בוצעו בזמן ו־47.6% לא בוצעו. לכל אחת מ־725 התוצאות החריגות נפתחה התראה, ואף אחת לא טופלה | **B14.** Shira Yitzhaki ממחלקת דיאליזה: 19 מרשמים עם חובת ניטור, 24 תוצאות מעבדה, 6 חריגות |
-| ![מחלקה × חודש](DBProject_216217489_326335387/שלב%20ג/bonus/visual/images/heatmap-ward-month.png) | ![עמידה בניטור](DBProject_216217489_326335387/שלב%20ג/bonus/visual/images/heatmap-compliance.png) |
-| **B15.** קרדיולוגיה וגריאטריה הכי עמוסות | **B15.** עמידה בניטור לפי מחלקה וחומר פעיל, ממוצע 42.3% |
-
-כל המספרים נשלפו מ־`hospital_integrated` בשאילתות SELECT בלבד ([VisualData.sql](DBProject_216217489_326335387/שלב%20ג/bonus/visual/VisualData.sql)). שום קובץ הגשה לא שונה, וטביעות האצבע של הטבלאות זהות לגיבוי. [ההסבר המלא והוראות ההפקה](#bonus-visual).
-
-#### B16 — גלקסיית האינטגרציה
-
-![גלקסיית האינטגרציה](DBProject_216217489_326335387/שלב%20ג/bonus/galaxy/images/galaxy-movie.gif)
-
-כל ישות בבסיס המשולב היא כוכב וכל קשר הוא קו: 3,500 מטופלים, 1,000 רופאים, 500 סוגי בדיקות, 500 תרופות, 20 מחלקות ו־28 חומרים פעילים. לפני האינטגרציה יש שתי גלקסיות, ואף קו לא עובר ביניהן. אחרי האינטגרציה 13 בדיקות־שער, 28 חומרים פעילים ו־3,464 קשרים חדשים בונים גשר. [galaxy.html](DBProject_216217489_326335387/שלב%20ג/bonus/galaxy/galaxy.html) נפתח בלחיצה כפולה וגם בלי אינטרנט: מסובבים, מעבירים בין לפני לאחרי, ומקבלים מסלול קצר ביותר בין כל שתי ישויות.
-
-[Galaxy.sql](DBProject_216217489_326335387/שלב%20ג/bonus/galaxy/Galaxy.sql) מוכיח את אותו הדבר בשבע שאילתות SELECT להרצה ב־pgAdmin. חיפוש בגרף עם `WITH RECURSIVE` מראה שלפני האינטגרציה מ־Uri Cohen (מעבדה) אפשר להגיע ל־3,620 ישויות ולאף ישות של בית המרקחת, ואחריה לכל 5,168 הישויות המקושרות, בלי יותר מ־6 צעדים. המסלול Uri Cohen → CA Calcium → calcitonin → Calcitonin 2 שהדף מצייר יוצא בדיוק אותו דבר גם ב־SQL. הכול לקריאה בלבד, וטביעות האצבע של הבסיס לא השתנו. [ההסבר המלא](#bonus-galaxy).
-
-<a name="bonus-fdw"></a>
-
-### הדגמת טבלאות זרות
-
-בדיקת הצטלבות מזהי מטופלים בוצעה עם שני שרתי PostgreSQL נפרדים ב־localhost, בפורטים 55433 ו־55434. התקבלו אפס מזהים משותפים. EXPLAIN הציג Foreign Scan, ובשאילתת הסינון הודגם Pushdown באמצעות Remote SQL עם WHERE. [פלט](DBProject_216217489_326335387/שלב%20ג/bonus/fdw/demo.log).
-
-ב־Docker הגדירו FDW_PASSWORD במשתנה סביבה והריצו מתיקייה זו:
-
-```powershell
-docker compose up -d
-docker compose exec -T lab_server pg_restore -U peer -d lab_peer --no-owner --no-privileges --exit-on-error /inputs/lab.dump
-docker compose exec -T pharmacy_server pg_restore -U peer -d pharmacy_peer --no-owner --no-privileges --exit-on-error /inputs/pharmacy.dump
-docker compose exec -T lab_server psql -U peer -d lab_peer -v peer_host=pharmacy_server -v peer_port=5432 -v peer_user=peer -v "peer_password=$env:FDW_PASSWORD" -f /demo/Demo.sql
-```
-
-| שיטה | יתרון | שיקול |
-|---|---|---|
-| א׳ FDW | המקור נגיש ב־SQL משרת אחר | זמינות השרת המרוחק ועלות העברת מידע |
-| ב׳ Migration | כל הנתונים מקומיים ואפשר לתכנן מחדש | העתקת נתונים ומיפוי של כל המבנים |
-| ג׳ שינוי טבלאות משוחזרות | המשכיות השאילתות, האילוצים והגיבויים | נדרש מיפוי זהיר של ישויות משותפות |
-
-בהרצה המקומית, צירוף המקורות באותו שרת לקח 7.643 ms לעומת 6.358 ms דרך FDW. אלו מדידות יחידות. [תוכנית ביצוע מקומית](DBProject_216217489_326335387/שלב%20ג/bonus/fdw/local_comparison.log).
-
-<a name="bonus-galaxy"></a>
-
-### מימוש והפקת גלקסיית האינטגרציה
-
-כל הבסיס המשולב כגרף אחד בתלת־ממד: **5,548 ישויות** (מטופלים, רופאים, סוגי בדיקות, תרופות, מחלקות וחומרים פעילים) ו־**69,447 קשרים** ביניהן. לפני האינטגרציה רואים שתי גלקסיות נפרדות, בלי אף קשר ביניהן. לוחצים על "הפעל" ורואים את האינטגרציה בונה גשר: 13 בדיקות־שער ששני העולמות חולקים, 28 חומרים פעילים חדשים ו־3,464 קשרים חדשים.
-
-לצד התמונה יש הוכחה. הקובץ [Galaxy.sql](DBProject_216217489_326335387/שלב%20ג/bonus/galaxy/Galaxy.sql) מוכיח את אותו הדבר בשבע שאילתות SELECT שרצות ב־pgAdmin. השאילתות מחפשות בגרף בעזרת `WITH RECURSIVE`, כלומר חיפוש לרוחב (BFS) שכתוב כולו ב־SQL: מה אפשר להשיג ממטופל אחד לפני האינטגרציה ומה אחריה, כמה צעדים מפרידים בין כל שתי ישויות, ומה המסלול הקצר ביותר ביניהן.
-
-הכול נשלף מ־`hospital_integrated` (הבסיס של `backup3`) בשאילתות קריאה בלבד. שום קובץ אחר בפרויקט לא שונה, ושום אובייקט לא נוצר בבסיס.
-
-![גלקסיית האינטגרציה](DBProject_216217489_326335387/שלב%20ג/bonus/galaxy/images/galaxy-movie.gif)
-
-[הסרטון ב־MP4](DBProject_216217489_326335387/שלב%20ג/bonus/galaxy/images/galaxy-movie.mp4) (24 שניות, 960×540)
-
----
-
-#### מה יש בתיקייה
-
-| קובץ | מה הוא עושה |
-|---|---|
-| [galaxy.html](DBProject_216217489_326335387/שלב%20ג/bonus/galaxy/galaxy.html) | **הדף.** קובץ אחד (862 KB) שעובד בלי אינטרנט: הגרף, הגופן והתוצאות של Galaxy.sql מוטמעים בתוכו. פותחים בלחיצה כפולה |
-| [Galaxy.sql](DBProject_216217489_326335387/שלב%20ג/bonus/galaxy/Galaxy.sql) | **ההוכחה ב־SQL.** שבעה סעיפים, כל אחד SELECT אחד, להרצה ב־pgAdmin על `hospital_integrated` |
-| [GalaxyData.sql](DBProject_216217489_326335387/שלב%20ג/bonus/galaxy/GalaxyData.sql) | אותו גרף כ־JSON: הישויות, הקשרים וההתראות הפתוחות, בשביל הדף |
-| [extract_data.py](DBProject_216217489_326335387/שלב%20ג/bonus/galaxy/extract_data.py) | מריץ את GalaxyData.sql ואת כל סעיפי Galaxy.sql בטרנזקציה לקריאה בלבד, ובודק שהגרף של הדף זהה לספירות של Galaxy.sql |
-| [layout.c](DBProject_216217489_326335387/שלב%20ג/bonus/galaxy/layout.c), [layout.py](DBProject_216217489_326335387/שלב%20ג/bonus/galaxy/layout.py) | פריסה בתלת־ממד: אלגוריתם כוחות (Fruchterman–Reingold) בשפת C על הקשרים של כל עולם |
-| [build.py](DBProject_216217489_326335387/שלב%20ג/bonus/galaxy/build.py), [src/galaxy.template.html](DBProject_216217489_326335387/שלב%20ג/bonus/galaxy/src/galaxy.template.html) | בניית הדף. הגופן Rubik נלקח מהבונוס החזותי ([../visual/src/vendor](DBProject_216217489_326335387/שלב%20ג/bonus/visual/src/vendor)) |
-| [render.py](DBProject_216217489_326335387/שלב%20ג/bonus/galaxy/render.py) | הסרטון והתמונות: Chrome בלי חלון מצייר כל פריים, ו־ffmpeg מחבר אותם |
-| [data/](DBProject_216217489_326335387/שלב%20ג/bonus/galaxy/data/) | מה שנשלף מהבסיס: `nodes.json`, `links.json`, `alerts.json`, `sql_results.json`, ו־`layout.json` |
-| [images/](DBProject_216217489_326335387/שלב%20ג/bonus/galaxy/images/) | הסרטון (GIF ו־MP4), תמונות לפני, אחרי ומסלול, וצילום של הדף |
-
----
-
-#### איך פותחים ובודקים
-
-**את הדף:** לחיצה כפולה על `galaxy.html`. הוא נפתח במצב "לפני".
-
-| פעולה | מה קורה |
-|---|---|
-| **▶ הפעל את האינטגרציה** | חמש שניות של מעבר: העולמות מתקרבים, 13 בדיקות־השער יוצאות מהמעבדה לעמודה באמצע, החומרים הפעילים מופיעים, והגשרים הסגולים נדלקים |
-| המחוון לפני ↔ אחרי | כל מצב ביניים, ידנית |
-| גרירה, גלגלת | סיבוב וזום |
-| ריחוף על כוכב | שם, סוג, עולם, מפתח ומספר קשרים. על בדיקת־שער גם כמה מטופלי מעבדה וכמה מטופלי בית מרקחת משתמשים בה, וכמה התראות פתוחות יש עליה |
-| לחיצה על כוכב, ואז על עוד אחד | מסלול קצר ביותר ביניהם. **במצב "לפני" אין מסלול בין העולמות**, ובמצב "אחרי" יש |
-| **העתק SQL ל־pgAdmin** | מעתיק את סעיף G5 של Galaxy.sql עם שתי הישויות שנבחרו. מדביקים ב־Query Tool ומקבלים בדיוק את אותו מסלול |
-| **📜 ההוכחות ב־SQL** | טבלאות התוצאה של כל שבעת הסעיפים |
-| תיבות הסימון | הצגה והסתרה של קשרי המעבדה, קשרי בית המרקחת, גשרי האינטגרציה, 725 ההתראות הפתוחות והתוויות |
-
-**את ה־SQL:** ב־pgAdmin פותחים Query Tool על `hospital_integrated` (Stage C PostgreSQL), טוענים את [Galaxy.sql](DBProject_216217489_326335387/שלב%20ג/bonus/galaxy/Galaxy.sql), מסמנים סעיף אחד, מהשורה `-- @g…` עד הנקודה־פסיק, ולוחצים Execute. כל סעיף לוקח בין עשירית שנייה לשלוש שניות.
-
----
-
-#### הגרף
-
-**ישויות (צמתים).** לכל ישות יש מפתח קצר ועולם מוצא:
-
-| מפתח | ישות | עולם | איך יודעים מאיזה עולם היא | כמה |
-|---|---|---|---|---|
-| `P:<patientid>` | מטופל | מעבדה / בית מרקחת | הגיע עם מחלקה (`wardid`) מבית המרקחת ב־Integrate.sql, אחרת מעבדה | 3,000 + 500 |
-| `D:<doctorid>` | רופא | מעבדה / בית מרקחת | הגיע עם תעודת זהות (`nationalid`) מבית המרקחת, אחרת מעבדה | 500 + 500 |
-| `T:<testtypeid>` | סוג בדיקה | מעבדה | | 500 |
-| `M:<medicationcode>` | תרופה | בית מרקחת | | 500 |
-| `W:<wardid>` | מחלקה | בית מרקחת | | 20 |
-| `I:<ingredientid>` | חומר פעיל | נוצר באינטגרציה | `activeingredient` נוספה ב־Integrate.sql | 28 |
-
-**קשרים (קשתות).** כל קשר שייך לעולם שיצר אותו:
-
-| עולם | קשר | מאיפה | כמה |
-|---|---|---|---|
-| מעבדה | מטופל–סוג בדיקה, מטופל–רופא | ההזמנות של המעבדה עצמה (`testorder` בלי `prescriptioncode`) ו־`labtest` | 27,000 |
-| בית מרקחת | מטופל–רופא, מטופל–תרופה, מטופל–מחלקה | `prescription`, `patient.wardid` | 38,983 |
-| **אינטגרציה** | תרופה–חומר פעיל, חומר פעיל–סוג בדיקה, מטופל בית מרקחת–סוג בדיקה | `medication.ingredientid`, `monitoringrule`, הזמנות עם `prescriptioncode` | **3,464** |
-
----
-
-#### מה Galaxy.sql מוכיח
-
-התוצאות כאן הן הפלט האמיתי על `hospital_integrated` (הן נשמרות גם ב־[data/sql_results.json](DBProject_216217489_326335387/שלב%20ג/bonus/galaxy/data/sql_results.json)).
-
-##### G1 — לפני האינטגרציה: שני עולמות בלי שום דבר משותף
-
-| ישות | מהמעבדה | מבית המרקחת | בשני העולמות | נוצרו באינטגרציה |
-|---|---:|---:|---:|---:|
-| מטופלים | 3,000 | 500 | **0** | 0 |
-| רופאים | 500 | 500 | **0** | 0 |
-| סוגי בדיקות | 500 | 0 | 0 | 0 |
-| תרופות | 0 | 500 | 0 | 0 |
-| מחלקות | 0 | 20 | 0 | 0 |
-| חומרים פעילים | 0 | 0 | 0 | 28 |
-
-"בשני העולמות" הוא מטופל שיש לו גם הזמנת מעבדה מקורית וגם מרשם, או רופא שגם הזמין בדיקה וגם רשם מרשם. אין אף אחד כזה. זה מתאים ל־[audit/counts.md](DBProject_216217489_326335387/שלב%20ג/audit/counts.md): 3,000 + 500 = 3,500 מטופלים, כי אף תעודת זהות של בית המרקחת לא נמצאה במעבדה.
-
-##### G2 — הגשר שהאינטגרציה בנתה
-
-| גשר | כמה | נבנה ב־ |
-|---|---:|---|
-| תרופה → חומר פעיל | 500 | IntegrationData.sql |
-| חומר פעיל → סוג בדיקה (כלל ניטור) | 29 | IntegrationData.sql |
-| מרשם → הזמנת בדיקה | 1,857 | `testorder.prescriptioncode` |
-| בדיקות מעבדה למטופלי בית מרקחת | 4,177 | `labtest` |
-| זוגות שונים של מטופל בית מרקחת → סוג בדיקה | 2,935 | קשתות הגרף |
-| בדיקות־שער ששני העולמות משתמשים בהן | 13 | |
-| התראות פתוחות על תוצאות ניטור חריגות | 725 | `v_medication_monitoring_compliance` + `labalert` |
-
-##### G3 — ההוכחה בחיפוש בגרף (`WITH RECURSIVE`)
-
-מתחילים ממטופל אחד ומתפשטים לאורך הקשרים עד שאין יותר ישויות חדשות. "לפני" משתמש רק בקשרי המעבדה ובית המרקחת. "אחרי" משתמש בכל הקשרים.
-
-| תרחיש | מעבדה | בית מרקחת | אינטגרציה | הושגו | מתוך המקושרות |
-|---|---:|---:|---:|---:|---:|
-| לפני, מ־Uri Cohen (מטופל מעבדה, `P:17`) | 3,620 | **0** | 0 | 3,620 | 70.0% |
-| לפני, מ־Shira Kadosh (מטופלת בית מרקחת, `P:3001`) | **0** | 1,520 | 0 | 1,520 | 29.4% |
-| אחרי, מ־Uri Cohen | 3,620 | 1,520 | 28 | 5,168 | **100%** |
-| אחרי, מ־Shira Kadosh | 3,620 | 1,520 | 28 | 5,168 | **100%** |
-| אף פעם לא מקושרות | 380 | 0 | 0 | 380 | |
-
-כלומר לפני האינטגרציה הגרף מתפרק לשני רכיבי קשירות, ואחריה יש רכיב אחד שמכיל את כל 5,168 הישויות המקושרות. 380 הישויות שנשארו בחוץ הן רופאי מעבדה שלא הזמינו אף בדיקה. בדף הם "אבק" בשולי גלקסיית המעבדה.
-
-##### G4 — דרגות הפרדה אחרי האינטגרציה
-
-מ־Uri Cohen אפשר להגיע לכל ישות מקושרת **ב־6 צעדים לכל היותר**. לכל תרופה ולכל מחלקה של בית המרקחת בדיוק ב־3 צעדים: Uri → סוג בדיקה → מטופל בית מרקחת שעשה אותה בדיקה → התרופה או המחלקה שלו.
-
-##### G5 — המסלול הקצר ביותר בין שתי ישויות
-
-```
- step | entity            | key    | kind              | world       | link_from_previous
-------+-------------------+--------+-------------------+-------------+--------------------
-    0 | 👤 Uri Cohen       | P:17   | patient           | lab         |
-    1 | 🧪 CA - Calcium    | T:8    | test type         | lab         | lab
-    2 | ⚗️ calcitonin      | I:6    | active ingredient | integration | integration
-    3 | 💊 Calcitonin 2    | M:1201 | medication        | pharmacy    | integration
-```
-
-מטופל מעבדה שעשה בדיקת סידן מחובר לתרופה של בית המרקחת דרך כלל הניטור "calcitonin מחייב בדיקת סידן". את שני המפתחות בשורה `params` אפשר להחליף בכל שתי ישויות. כשאין מסלול, התוצאה ריקה.
-
-##### G6 — בדיקות־השער
-
-13 סוגי הבדיקות שבהם שני העולמות נפגשים. כל אחד משמש 300 מטופלי מעבדה, ובנוסף בין 114 ל־334 מטופלי בית מרקחת. בראש הרשימה ALT (334 מטופלי בית מרקחת, 4 חומרים פעילים מנוטרים, 102 התראות פתוחות), WBC ו־GLU. העמודה האחרונה היא פס `█` שמצויר ב־SQL עצמו עם `repeat()`.
-
-##### G7 — הגרף שהדף מצייר
-
-27,000 קשרי מעבדה, 38,983 קשרי בית מרקחת ו־3,464 קשרי אינטגרציה. `extract_data.py` בודק שהגרף שבדף זהה לספירות האלה בדיוק.
-
----
-
-#### איך החיפוש ב־SQL עובד
-
-הגרף לא נשמר בשום טבלה. בכל סעיף הוא נבנה מחדש ב־CTE:
-
-1. `nodes` מאחד את שש טבלאות הישויות עם מפתח כמו `'P:' || patientid`.
-2. `links` מאחד שמונה שאילתות קשרים, כל אחת עם העולם שלה. `UNION` מסיר כפילויות.
-3. `edges` מכפיל כל קשר לשני הכיוונים.
-4. **הישג (G3):** CTE רקורסיבי שמתחיל מצומת אחד ומוסיף בכל סיבוב את השכנים. `UNION` (ולא `UNION ALL`) זורק צמתים שכבר נמצאו, ולכן הרקורסיה נעצרת לבד כשאין חדשים.
-5. **מרחקים (G4, G5):** `walk(node, hops)` מתקדם צעד אחד בכל סיבוב, עד 8 צעדים. `min(hops)` לכל צומת הוא המרחק הקצר ביותר.
-6. **המסלול (G5):** הקשתות שמתקרבות צעד אחד אל המקור נשמרות ב־CTE בשם `back` (עם `MATERIALIZED`, כדי שיחושב פעם אחת). מהיעד הולכים אחורה, ובכל צעד בוחרים את השכן הקטן ביותר לפי `COLLATE "C"`. הכלל הזה דטרמיניסטי, והדף משתמש בדיוק באותו כלל, ולכן הדף ו־SQL מחזירים את אותו מסלול.
-
-```sql
-lab_before(node) AS (
-    SELECT 'P:17'
-    UNION SELECT e.dst FROM lab_before r JOIN edges e ON e.src = r.node WHERE e.world <> 'integration'
-),
-```
-
----
-
-#### התמונה
-
-| | |
-|---|---|
-| ![לפני](DBProject_216217489_326335387/שלב%20ג/bonus/galaxy/images/galaxy-before.png) | ![אחרי](DBProject_216217489_326335387/שלב%20ג/bonus/galaxy/images/galaxy-after.png) |
-| **לפני.** משמאל המעבדה: אשכולות של מטופלים שחולקים סוגי בדיקות, והקווים הבהירים הם רופאי המעבדה. מימין בית המרקחת: כדור צפוף, כי לכל מטופל יש כ־40 מרשמים | **אחרי.** בדיקות־השער (כתום) בעמודה באמצע, החומרים הפעילים (סגול) לידן, והגשרים הסגולים מגיעים אליהן מכל מטופלי בית המרקחת. הנקודות האדומות הן 725 ההתראות הפתוחות |
-| ![מסלול](DBProject_216217489_326335387/שלב%20ג/bonus/galaxy/images/galaxy-path.png) | ![הדף](DBProject_216217489_326335387/שלב%20ג/bonus/galaxy/images/galaxy-page.png) |
-| **המסלול של G5** בין Uri Cohen ל־Calcitonin 2, כפי שהדף מצייר אותו | **הדף** במצב "לפני": המספרים בצד נלקחים מתוצאות Galaxy.sql |
-
-**מה המיקום אומר ומה לא.** כל עולם נפרס לבד באלגוריתם כוחות ([layout.c](DBProject_216217489_326335387/שלב%20ג/bonus/galaxy/layout.c)): קשר מושך את שני הקצוות זה לזה, וכל שתי ישויות דוחות זו את זו, ולכן ישויות עם הרבה שכנים משותפים מתקבצות. הנפח של כל עולם יחסי למספר הישויות בו. במצב "אחרי" בדיקות־השער והחומרים הפעילים מסודרים בעמודה במרווח בין העולמות, כדי שהגשר ייראה. **המיקום הוא תמונה של הגרף, לא נתון.** למרחק במרחב אין משמעות קלינית, וכל המספרים באים מ־SQL.
-
----
-
-#### בדיקות שנעשו
-
-| בדיקה | תוצאה |
-|---|---|
-| Galaxy.sql רץ בטרנזקציה לקריאה בלבד (`BEGIN READ ONLY`) | עובר. אף סעיף לא כותב |
-| טביעת האצבע של הבסיס אחרי כל ההרצות מול [audit/fingerprint_noa.txt](DBProject_216217489_326335387/שלב%20ג/audit/fingerprint_noa.txt) | זהה |
-| הגרף של הדף מול ספירות G7 ו־G2 (`extract_data.py`) | זהה: 27,000 / 38,983 / 3,464 קשרים ו־725 התראות |
-| המסלול של הדף מול G5, על 12 זוגות (5 קבועים ו־7 אקראיים) | 12 מתוך 12 זהים, כולל שני זוגות בלי מסלול |
-| הדף בלי שגיאות JavaScript (`render.py` נכשל אם יש) | עובר |
-
----
-
-#### הפקה מחדש
-
-צריך Python 3, `psql`, `gcc`, Playwright עם Chrome ו־ffmpeg. פרטי ההתחברות בשמות `PGHOST`, `PGPORT`, `PGUSER`, `PGPASSWORD` הרגילים.
-
-```bash
-python3 extract_data.py hospital_integrated   # data/*.json מהבסיס, לקריאה בלבד
-python3 layout.py                             # data/layout.json (מקמפל את layout.c)
-python3 build.py                              # galaxy.html
-python3 render.py                             # images/: סרטון ותמונות
-```
-
-אותו בסיס נותן אותו גרף ואותם מספרים. הפריסה מתחילה מזרע קבוע, ו־`layout.json` שמור בתיקייה, כך שהדף והסרטון לא תלויים במחשב שבו בונים.
-
----
-
-#### שאלות שהמרצה עשויה לשאול
-
-**למה אין אף מטופל משותף לפני האינטגרציה?** כי Integrate.sql ממזג מטופלים לפי תעודת זהות, ואף אחת מ־500 התעודות של בית המרקחת לא קיימת במעבדה. לכן 3,000 + 500 = 3,500. הגרף מראה שהחיבור בין האגפים לא בא ממטופלים משותפים, אלא משכבת הניטור שהאינטגרציה הוסיפה.
-
-**מה בדיוק מחבר את שני העולמות?** שלושה סוגי קשרים חדשים: כל תרופה מקבלת חומר פעיל, 29 כללי ניטור מחברים חומר פעיל לסוג בדיקה, ו־1,857 הזמנות בדיקה למטופלי בית מרקחת נושאות `prescriptioncode`. בלי הקשרים האלה (תיבת הסימון "גשרי האינטגרציה") הגרף חוזר להיות שני רכיבים.
-
-**הנתונים של שכבת הניטור אמיתיים?** לא. כמו שכתוב ב־IntegrationData.sql, זה אכלוס לימודי דטרמיניסטי. הגרף מציג אותו כמו שהוא, ומסמן אותו כ"נוצר באינטגרציה".
-
-**למה 380 רופאים לא מקושרים?** אלה רופאי מעבדה שלא הזמינו אף בדיקה בנתונים של שלב ב׳. הם קיימים בטבלה ואין להם אף קשר.
-
-**למה לא פשוט COUNT?** ספירה מראה כמה שורות יש בכל טבלה. היא לא מראה אם אפשר לעבור מטבלה של אגף אחד לטבלה של האגף השני דרך הנתונים עצמם. חיפוש בגרף מוכיח את זה ישירות, ממטופל ספציפי ועד תרופה ספציפית.
-
-<a name="bonus-monitoring"></a>
-
-### תרחיש ניטור בין האגפים
-
-מרשם מבית המרקחת, הזמנה של המעבדה ותוצאת בדיקה מוצגים דרך אותו מזהה מרשם. השורה הראשונה בדוח 3.2 מציגה מרשם פעיל עם תוצאה חריגה והתראה פתוחה. זהו תרחיש סינתטי מתוך בסיס הפרויקט.
-
-הריצו את שתיים משאילתות הניטור ב־[ViewQueries.sql](DBProject_216217489_326335387/שלב%20ג/ViewQueries.sql) ועיינו ב־[נתוני הפלט](DBProject_216217489_326335387/שלב%20ג/audit/views_output.md#32-simulated-abnormal-results-in-active-prescriptions).
-
-<a name="bonus-mview"></a>
-
-### מדידות ביצוע של המבט הממומש
-
-`Benchmark.sql` מרענן מבט ממומש, מוסיף אינדקס ומשווה שלוש הרצות לשאילתת אוקטובר 2026. הריצו עם psql באמצעות `-f Benchmark.sql`.
-
-| דרך | הרצה 1 | הרצה 2 | הרצה 3 |
-|---|---:|---:|---:|
-| מבט רגיל | 30.587 ms | 13.831 ms | 13.701 ms |
-| מבט ממומש | 0.093 ms | 0.036 ms | 0.027 ms |
-
-הפרש הזמנים נמדד במחשב זה בלבד. המבט הממומש שומר את תוצאת הצבירה, וצריך להריץ REFRESH כדי לכלול שינויים חדשים. ההדגמה מסתיימת ב־ROLLBACK. [EXPLAIN ANALYZE](DBProject_216217489_326335387/שלב%20ג/bonus/mview/benchmark.log).
-
-<a name="bonus-query-lab"></a>
-
-### הפעלת מעבדת השאילתות
-
-היישום ממפה שאלה בעברית לאחת מ־12 תבניות מצרפיות, מציג SQL, הסבר, תוצאה וזמן, ומפיק EXPLAIN. במצב אופציונלי Gemini בוחר מזהה תבנית מרשימה סגורה. כך רק SQL שנבדק מראש מגיע למסד. תצוגות ייעודיות משמיטות שמות ומספרי זיהוי. לכל תוצאה LIMIT 200, והתפקיד מוגבל לשלוש תצוגות ו־statement_timeout של חמש שניות.
-
-אחרי בניית הבסיס המשולב, הגדירו QUERY_LAB_PASSWORD ב־.env ובמשתנה הסביבה של PowerShell. מתוך תיקיית שלב ג׳ הריצו:
-
-```powershell
-docker compose --env-file .env -f docker/docker-compose.yml exec -T -e QUERY_LAB_PASSWORD db psql -X -d hospital_integrated -f /stage/bonus/query_lab/Setup.sql
-docker compose --env-file .env -f docker/docker-compose.yml --profile ai up -d query_lab
-```
-
-פתחו את הפורט 8501 ב־localhost. מצב ברירת המחדל אינו דורש חיבור מודל. להפעלת Gemini הגדירו GEMINI_API_KEY ו־GEMINI_MODEL ב־.env והריצו שוב את פקודת ה־Compose. היישום שולח את השאלה ורשימת תבניות. [תיעוד מודלים רשמי](https://ai.google.dev/gemini-api/docs/models).
-
-[הרצת התבניות ובדיקת הרשאות](DBProject_216217489_326335387/שלב%20ג/bonus/query_lab/DEMO.md). ממשק Streamlit נבדק במצב מקומי והריץ בהצלחה שאלה בעברית מול PostgreSQL. [צילום תוצאה](DBProject_216217489_326335387/שלב%20ג/screenshots/query-lab/offline.jpg). החיבור האופציונלי ל־Gemini ממתין למפתח ולמודל.
-
-<a name="bonus-real-data"></a>
-
-### מקורות נתוני הייחוס
-
-נמשכו ואומתו 28 מזהי RxCUI ו־20 קודי LOINC מול ממשקי NLM. תוויות openFDA סיפקו קטעים הקשריים לתשע מתוך 13 תרופות שנבדקו. ריבוי סיווגי ATC נשמר בטבלה. כשהממשק החזיר כמה סיווגים, הקוד ב־activeingredient נשאר ריק.
-
-[28 החומרים וסיווגי ATC](DBProject_216217489_326335387/שלב%20ג/bonus/real_data/drugs.csv) · [20 בדיקות LOINC](DBProject_216217489_326335387/שלב%20ג/bonus/real_data/tests.csv) · [קטעי תוויות](DBProject_216217489_326335387/שלב%20ג/bonus/real_data/labels.csv) · [כתובות, זמנים וטביעות SHA-256](DBProject_216217489_326335387/שלב%20ג/bonus/real_data/manifest.json).
-
-`fetch_reference_data.py` מרענן את התיעוד ממקורות פתוחים. צינור השחזור קורא את [RealReferenceData.sql](DBProject_216217489_326335387/שלב%20ג/bonus/real_data/RealReferenceData.sql) מהמאגר ועובד גם ללא רשת. ערכי הניטור ומרווחי הזמן הוגדרו לצורך ההדגמה. הקוד אינו מסיק חלונות קליניים מתוויות.
-
-מקורות: [NLM RxNorm](https://rxnav.nlm.nih.gov/RxNormAPIs.html) · [NLM RxClass](https://rxnav.nlm.nih.gov/RxClassAPIs.html) · [NLM Clinical Tables](https://clinicaltables.nlm.nih.gov/) · [openFDA Drug Label](https://open.fda.gov/apis/drug/label/).
-
-<a name="bonus-reproducibility"></a>
-
-### שחזור סביבת האינטגרציה
-
-סקריפט הבנייה הופעל מטעם נועה במחשב שלה מול PostgreSQL 16.16 נייד עם שני הגיבויים המקוריים. בדיקת Verify וטביעות הטבלאות עברו. [יומן בנייה](DBProject_216217489_326335387/שלב%20ג/audit/pipeline_rebuild.log) · [טביעות](DBProject_216217489_326335387/שלב%20ג/audit/fingerprint_noa.txt) · [השוואת שחזור](DBProject_216217489_326335387/שלב%20ג/audit/restore_fingerprint_comparison.txt).
-
-מוריה הריצה במחשב שלה ב־6.12.2026 את `.\stage-c.ps1 rebuild`, את `verify` ואת `restore-test`, ושחזרה את `backup3.dump` גם ב־pgAdmin. טביעות כל 19 הטבלאות זהות לטביעת ההגשה. [ראיות](#integration-partner-restore). [הוראות למחשב של מוריה](DBProject_216217489_326335387/שלב%20ג/PARTNER_COMPUTER.md).
-
-<a name="bonus-security"></a>
-
-### תפקידי משתמש והרשאות למבטים
-
-`Roles.sql` יוצר שלושה תפקידים ללא LOGIN ומעניק לכל אחד הרשאות קריאה מתאימות. `Demo.sql` קורא תוצאה דרך תפקיד המעבדה, מוכיח שהרשאה לטבלת המרשמים חסרה ומדגים CHECK OPTION במבט התראות פתוחות.
-
-בשרת שבשליטתכם, הריצו דרך psql על עותק משוחזר `-f Roles.sql -f Demo.sql`. ההרצה המקומית החזירה 42501 בקריאה חסומה ו־44000 בעדכון שסותר את תנאי המבט. התפקידים שייכים לשרת, וההדגמה בוצעה בעותק נפרד. [פלט](DBProject_216217489_326335387/שלב%20ג/bonus/security/demo.log).
-
-<a name="bonus-visual"></a>
-
-### הפקת החוקר, התרשימים והסרטון
-
-חמישה בונוסים שאפשר **לראות**: סרטון של האינטגרציה, דף אינטראקטיבי אחד שעובד בלי אינטרנט, וארבעה תרשימים שמספרים את הסיפור של הבסיס המשולב. כל מספר בהם נשלף מ־`hospital_integrated`, כלומר מהבסיס של `backup3`, בשאילתות קריאה בלבד. שום קובץ של ההגשה לא שונה בשבילם.
-
-| בונוס | מה רואים | קובץ |
-|---|---|---|
-| **B11** סרטון האינטגרציה | שמונת השלבים של `Integrate.sql` כאנימציה של 27 שניות: שני בסיסים נפרדים מתאחדים לאחד | [GIF](DBProject_216217489_326335387/שלב%20ג/bonus/visual/images/integration-movie.gif) · [MP4](DBProject_216217489_326335387/שלב%20ג/bonus/visual/images/integration-movie.mp4) |
-| **B12** חוקר אינטראקטיבי | דף HTML אחד (497 KB) עם כל התרשימים, סרטון שאפשר לעצור ולגלול, ומפת סכמה שלוחצים בה על טבלה ורואים עמודות, מפתחות ומקור | [explorer/index.html](DBProject_216217489_326335387/שלב%20ג/bonus/visual/explorer/index.html) |
-| **B13** מסע דרישות הניטור | תרשים Sankey: 10,458 דרישות ניטור זורמות מהתרופה, דרך מצב הבדיקה ותוצאת המעבדה, עד להתראה | [PNG](DBProject_216217489_326335387/שלב%20ג/bonus/visual/images/monitoring-sankey.png) |
-| **B14** מטופלת אחת, שני אגפים | ציר זמן של מטופלת אמיתית מהנתונים: מרשמים מבית המרקחת ותוצאות מהמעבדה על אותו ציר | [PNG](DBProject_216217489_326335387/שלב%20ג/bonus/visual/images/patient-360.png) |
-| **B15** מפות חום | מרשמים לפי מחלקה וחודש, ואחוז העמידה בניטור לפי מחלקה וחומר פעיל | [מחלקה × חודש](DBProject_216217489_326335387/שלב%20ג/bonus/visual/images/heatmap-ward-month.png) · [עמידה בניטור](DBProject_216217489_326335387/שלב%20ג/bonus/visual/images/heatmap-compliance.png) |
-
----
-
-#### B11 — סרטון האינטגרציה
-
-![סרטון האינטגרציה](DBProject_216217489_326335387/שלב%20ג/bonus/visual/images/integration-movie.gif)
-
-**מה רואים, שלב אחרי שלב:**
-
-| זמן | שלב | מה זז על המסך | הפקודה האמיתית ב־Integrate.sql |
-|---|---|---|---|
-| 0–3 ש׳ | שני בסיסים | המעבדה (כחול) ובית המרקחת (ירוק), כל אחד במסגרת משלו, עם מספר השורות האמיתי | — |
-| 3–6 | שחזור | שתי המסגרות נכנסות לבסיס אחד, `hospital_integrated`. בית המרקחת בסכמה זמנית `pharmacy` | `pg_restore` ו־`ALTER SCHEMA public RENAME TO pharmacy` בסקריפט הבנייה |
-| 6–9.5 | העברת טבלאות | תשע הטבלאות של בית המרקחת זזות פנימה, והמסגרת של `pharmacy` נעלמת | `ALTER TABLE pharmacy.ward SET SCHEMA public;` ועוד שמונה |
-| 9.5–12.5 | מיזוג מטופלים | הקופסה הירוקה של `patient` טסה לתוך הכחולה, המונה עולה מ־3,000 ל־3,500, והצבע הופך לכתום (משותפת) | `INSERT INTO patient … SELECT … FROM pharmacy.patient` |
-| 12.5–15.5 | מיזוג רופאים | אותו דבר ל־`doctor`, 500 + 500, עם תג על שני הרישיונות הכפולים | `INSERT INTO doctor … SELECT integrated_license … FROM doctor_mapping`, כשברישיון כפול `integrated_license` מקבל סיומת `-D2` |
-| 15.5–18.5 | מיפוי מפתחות | שני חצים כתומים נמתחים מ־`prescription` ל־`patient` ול־`doctor` | `ALTER TABLE prescription ADD COLUMN patient_ref integer`, `UPDATE … SET patient_ref = p.patientid`, ואז `DROP COLUMN patientid` ו־`RENAME COLUMN patient_ref TO patientid` |
-| 18.5–22 | שכבת הניטור | שתי טבלאות סגולות חדשות מופיעות, והחץ `Monitors` מחבר את הזמנת הבדיקה למרשם. המונים של המעבדה עולים | `CREATE TABLE activeingredient`, `CREATE TABLE monitoringrule`, `ALTER TABLE testorder ADD COLUMN prescriptioncode` |
-| 22–27 | התוצאה | נקודה סגולה עוברת במסלול: כלל ניטור → חומר פעיל → תרופה → מרשם → הזמנה → בדיקה → תוצאה → התראה | — |
-
-**איך זה בנוי:** הסרטון הוא לא וידאו שצולם. זו פונקציית JavaScript אחת, `renderMovie(svg, t)`, שמציירת SVG לכל רגע `t`. מיקום, צבע ושקיפות של כל קופסה מחושבים מ־`t` בעזרת פונקציית האטה (easing). הסקריפט `render.py` פותח את הדף ב־Chrome בלי חלון, מקדם את השעון ב־1/25 שנייה, מצלם 675 פריימים ומחבר אותם ב־ffmpeg ל־MP4 ול־GIF. מאותה פונקציה בדיוק עובד גם הסרטון האינטראקטיבי ב־B12, עם כפתור עצירה וסרגל גלילה.
-
-**מה זה מוכיח בהגנה:** שכל שלב של האינטגרציה מתועד ומובן, ושהמספרים על המסך הם המספרים של `audit/counts.md`.
-
----
-
-#### B12 — החוקר האינטראקטיבי
-
-קובץ אחד: [explorer/index.html](DBProject_216217489_326335387/שלב%20ג/bonus/visual/explorer/index.html). פותחים אותו בדפדפן בלחיצה כפולה, גם בלי אינטרנט. הספרייה d3, הגופן Rubik והנתונים מוטמעים בתוכו.
-
-| לשונית | מה אפשר לעשות |
-|---|---|
-| סרטון האינטגרציה | לנגן, לעצור, לגרור את הסרגל לכל שלב |
-| מפת הסכמה | ללחוץ על כל אחת מ־19 הטבלאות: בצד מופיעים העמודות והטיפוסים, מפתח ראשי (🔑), מפתחות זרים (↗), מספר השורות, מאיזה אגף הטבלה הגיעה ומה האינטגרציה שינתה בה. החיצים של הטבלה נדלקים והשאר מתעמעמים |
-| מסע דרישות הניטור | ריחוף על זרם מראה כמה דרישות עוברות בו ואיזה אחוז מהכול |
-| מטופלת אחת, שני אגפים | ריחוף על נקודה מראה את הבדיקה, התאריך והיעד |
-| מפות החום | ריחוף על תא מראה את המספרים שמאחורי הצבע |
-
-![מפת הסכמה](DBProject_216217489_326335387/שלב%20ג/bonus/visual/images/schema-map.png)
-
----
-
-#### B13 — המסע של 10,458 דרישות ניטור
-
-![Sankey](DBProject_216217489_326335387/שלב%20ג/bonus/visual/images/monitoring-sankey.png)
-
-**איך קוראים:** כל יחידה היא דרישת ניטור אחת, כלומר זוג של מרשם ובדיקת דם שהחומר הפעיל שלו מחייב. הנתונים הם מהמבט `v_medication_monitoring_compliance`, שהוא המבט חוצה האגפים של שלב ג׳. העמודה הראשונה היא בית המרקחת, העמודות שאחריה הן המעבדה.
-
-**מה רואים בנתונים:**
-
-- 3,647 בדיקות בוצעו בזמן (34.9%), ו־4,976 לא בוצעו עד היעד (47.6%).
-- מתוך הבדיקות שבוצעו, 725 חזרו חריגות, ולכל אחת מהן נפתחה התראה. אף התראה עוד לא טופלה, ולכן העמודה האחרונה כולה "התראה פתוחה".
-- זה בדיוק הפער ששלב ד׳ סוגר: הפרוצדורה מזמינה את הבדיקות החסרות, והטריגר סוגר התראה כשהתוצאה מתוקנת.
-
-השאילתה (קריאה בלבד) נמצאת ב־[VisualData.sql](DBProject_216217489_326335387/שלב%20ג/bonus/visual/VisualData.sql) תחת `-- @sankey`.
-
----
-
-#### B14 — מטופלת אחת, שני אגפים
-
-![ציר זמן של מטופלת](DBProject_216217489_326335387/שלב%20ג/bonus/visual/images/patient-360.png)
-
-Shira Yitzhaki, מחלקת דיאליזה, מטופלת שהגיעה מבית המרקחת. ל־19 מהמרשמים שלה יש חובת ניטור. כל שורה היא מרשם:
-
-- הנקודה הירוקה הכהה היא יום ההנפקה בבית המרקחת.
-- הפס הוא החלון שבו הבדיקה צריכה להתבצע, לפי `monitoringrule.maxdaysafterprescription`.
-- עיגול ירוק או אדום הוא תוצאה אמיתית מהמעבדה, מהמבט `v_lab_results_overview`.
-- X אדום הוא בדיקה שלא בוצעה עד היעד.
-
-**למה זה מרשים:** לפני האינטגרציה, המידע הזה היה מפוצל בין שני בסיסי נתונים שלא הכירו זה את זה. עכשיו שאילתה אחת מציגה את כל הסיפור של המטופלת.
-
----
-
-#### B15 — מפות חום
-
-![מרשמים לפי מחלקה וחודש](DBProject_216217489_326335387/שלב%20ג/bonus/visual/images/heatmap-ward-month.png)
-
-מהמבט `v_ward_month_pharmacy_stats`: מספר המרשמים בכל מחלקה בכל חודש. קרדיולוגיה וגריאטריה הכי עמוסות, פנימית ב׳ הכי שקטה.
-
-![עמידה בניטור](DBProject_216217489_326335387/שלב%20ג/bonus/visual/images/heatmap-compliance.png)
-
-מהמבט `v_medication_monitoring_compliance`: באיזה אחוז מהמקרים הבדיקה הנדרשת בוצעה בזמן, לכל מחלקה ולכל חומר פעיל. הממוצע הכללי 42.3%. כל תא אדום הוא מקום שבו הפרוצדורה של שלב ד׳ תיצור הכי הרבה הזמנות.
-
----
-
-#### איך מפיקים מחדש
-
-```bash
-# 1. שליפת הנתונים (קריאה בלבד) מהבסיס המשולב. פרטי החיבור במשתני PG* הרגילים
-python3 extract_data.py hospital_integrated
-
-# 2. בניית הדף האינטראקטיבי: מטמיע את הקוד, d3, הגופן והנתונים בקובץ אחד
-python3 build.py
-
-# 3. צילום התמונות והסרטון ב־Chrome בלי חלון (דורש playwright ו־ffmpeg)
-python3 render.py
-```
-
-| קובץ | תפקיד |
-|---|---|
-| [VisualData.sql](DBProject_216217489_326335387/שלב%20ג/bonus/visual/VisualData.sql) | שבע שאילתות SELECT שמחזירות JSON. אין בהן אף פקודת שינוי |
-| [extract_data.py](DBProject_216217489_326335387/שלב%20ג/bonus/visual/extract_data.py) | מריץ את השאילתות ב־psql ושומר את התוצאה ב־[data/](DBProject_216217489_326335387/שלב%20ג/bonus/visual/data/) |
-| [src/explorer.template.html](DBProject_216217489_326335387/שלב%20ג/bonus/visual/src/explorer.template.html) | הקוד של כל התרשימים והסרטון (SVG ו־d3) |
-| [build.py](DBProject_216217489_326335387/שלב%20ג/bonus/visual/build.py) | יוצר את [explorer/index.html](DBProject_216217489_326335387/שלב%20ג/bonus/visual/explorer/index.html) |
-| [render.py](DBProject_216217489_326335387/שלב%20ג/bonus/visual/render.py) | מצלם את [images/](DBProject_216217489_326335387/שלב%20ג/bonus/visual/images/) |
-| [src/vendor/](DBProject_216217489_326335387/שלב%20ג/bonus/visual/src/vendor/) | d3 7.9 ו־d3-sankey 0.12 (רישיון ISC), גופן Rubik (רישיון OFL) |
-
-**מה לא השתנה:** הבונוסים האלה רק קוראים מהבסיס. `Integrate.sql`, `Views.sql`, `backup3` ושאר קובצי ההגשה לא נגעו, וטביעות האצבע של הטבלאות זהות לאלה שב־[audit/fingerprint_noa.txt](DBProject_216217489_326335387/שלב%20ג/audit/fingerprint_noa.txt).
-
-[לתוכן העניינים](#contents)
-
-<a name="delivery"></a>
+<a name="delivery-d"></a>
 
 ## הגשה והכנה להגנה
-
-<a name="submission-status"></a>
-
-### סטטוס ההגשה
-
-| שלב | תוצר | תג הגשה ומצב |
-|---|---|---|
-| א׳ | [סכמה ואכלוס](#schema) | [stage-a-2026-11-08](https://github.com/moriyakaduri/databaseproject/tree/stage-a-2026-11-08) · הוגש והוצג בהגנה |
-| ב׳ | [שאילתות ואילוצים](#queries) | [stage-b-final](https://github.com/moriyakaduri/databaseproject/tree/stage-b-final) · הוגש והוצג בהגנה |
-| ג׳ | [אינטגרציה ומבטים](#integration) | [stage-c-final](https://github.com/moriyakaduri/databaseproject/tree/stage-c-final) · פרטי האישור מופיעים ב[רשימת דרישות ההגשה](#integration-delivery) |
-| ד׳ | [תוכניות PL/pgSQL](#programs) | התוכניות והבדיקות הושלמו, ממתינות להצגה למרצה |
-
-<a name="lab-delivery"></a>
-
-### מצב דרישות ההגשה
-
-| דרישה | מצב והוכחה |
-|---|---|
-| 8 טבלאות ושדות לפי התרשימים המאושרים | נבדק מול הקטלוג וה־DSD; ללא שינוי מבנה |
-| לפחות 6 ישויות | מתקיים; דרישת קבוצת יעקב אינה חלה |
-| שני שדות DATE משמעותיים | מתקיים: PATIENT.DateOfBirth ו־LABTECHNICIAN.CertificationExpiresOn, שנוסף בתיקוני שלב ב׳ ([StageAChanges.md](#lab-migration)) |
-| 500 בכל טבלה ו־20,000 בשתיים | עבר, ראו ספירות |
-| שלוש שיטות אכלוס בפועל | SQL, Python ו־CSV; מקור, פלט ויומנים שמורים |
-| מילון נתונים | [מילון הנתונים](#data-dictionary) |
-| נרמול 3NF | ניתוח תלויות והנחות מפורט לעיל |
-| ארבעת קובצי SQL | קיימים; הקמה/אכלוס/מחיקה זמנית נבדקו |
-| שמירת נתונים קיימים | טביעות הרשומות המקוריות זהות לפני ואחרי |
-| שתי שיטות גיבוי ושחזור מקומי | CLI ו־pgAdmin, עם בדיקת שחזור לכל קובץ |
-| שחזור במחשב אחר | בוצע במחשב של מוריה; [partner_restore_result.txt](DBProject_216217489_326335387/שלב%20א/audit/partner_restore_result.txt) והצילומים בסוף הדוח |
-| אפיון ב־AI Studio | קישור לאבטיפוס מצורף; יצירת מסכים אינה דרישה שנותרה לפי עדכון המגישות |
-| ERD/DSD ותמונות | קובצי המקור נמצאו, אומתו מבנית ונשמרו ללא שינוי לצד התמונות |
-| צילומי הוכחה | צילום ממשק גיבוי pgAdmin וצילומי יומני האכלוס, התקינות והשחזור נשמרו; ראו הגלריה וההסבר |
-| Commit ו־TAG | [ענף ההגשה ב־GitHub](https://github.com/moriyakaduri/databaseproject/tree/stage-a-submission) ו־[TAG שלב א׳](https://github.com/moriyakaduri/databaseproject/tree/stage-a-2026-11-08) |
-
-שלב א׳ הוגש בתג `stage-a-2026-11-08`. תיקוני המבנה שנעשו בשלב ב׳ מתועדים ב־[StageAChanges.md](#lab-migration).
-
-<a name="receiving-team"></a>
-
-### העברת גיבוי המעבדה לצוות המקבל
-
-1. קחו את [backup2.dump](DBProject_216217489_326335387/שלב%20ב/backup2.dump) משלב ב׳ של המעבדה. SHA-256 הוא `6fcacd9ef01f0bad38d48ff35348453af207af81723bd78855ac054150ff6a98`.
-2. שחזרו ל־PostgreSQL 16 או לגרסה חדשה תואמת. בדקו שהשחזור נעשה לבסיס ריק בסביבה נפרדת.
-3. השתמשו ב־[createTables_lab_current.sql](DBProject_216217489_326335387/שלב%20ג/ForReceivingPair/createTables_lab_current.sql) כקלט ההגדרות להינדוס לאחור. הוא הופק מהגיבוי המשוחזר והוא כולל CREATE TABLE, אילוצים ואינדקסים. פקודת ההפקה היא `pg_dump -s -O -x -d lab_source`.
-
-<a name="integration-delivery"></a>
-
-### דרישות ההגשה לאינטגרציה
-
-| דרישה של המרצה | איפה | מצב |
-|---|---|---|
-| DSD של האגף החדש | [diagrams/erdplus-export/pharmacy-DSD.png](DBProject_216217489_326335387/שלב%20ג/diagrams/erdplus-export/pharmacy-DSD.png) | הושלם |
-| ERD של האגף החדש בהינדוס לאחור | [diagrams/erdplus-export/pharmacy-ERD.png](DBProject_216217489_326335387/שלב%20ג/diagrams/erdplus-export/pharmacy-ERD.png) | הושלם, ממתין לאישור המרצה |
-| אלגוריתם הינדוס לאחור | [reverse_engineering/ALGORITHM.md](DBProject_216217489_326335387/שלב%20ג/reverse_engineering/ALGORITHM.md) ו[הינדוס לאחור ותרשימי שני האגפים](#reverse-engineering) | הושלם |
-| ERD משולב והחלטות | [diagrams/erdplus-export/integrated-ERD.png](DBProject_216217489_326335387/שלב%20ג/diagrams/erdplus-export/integrated-ERD.png) ו[החלטות האינטגרציה](#integration-design) | הושלם, ממתין לאישור המרצה |
-| DSD לאחר אינטגרציה | [diagrams/erdplus-export/integrated-DSD.png](DBProject_216217489_326335387/שלב%20ג/diagrams/erdplus-export/integrated-DSD.png) | הושלם |
-| שינוי הטבלאות הקיימות ב־ALTER | [Integrate.sql](DBProject_216217489_326335387/שלב%20ג/Integrate.sql) ו[מימוש האינטגרציה ב־Integrate.sql](#integration-sql) | הושלם |
-| נתונים בכל הטבלאות | [audit/counts.md](DBProject_216217489_326335387/שלב%20ג/audit/counts.md) | הושלם |
-| הרצת שאילתות שלב ב׳ | [stage_b_rerun/](DBProject_216217489_326335387/שלב%20ג/stage_b_rerun/) ו[שאילתות המעבדה על הבסיס המשולב](#queries-on-integrated-db) | הושלם |
-| שני מבטים ושתי שאילתות לכל מבט | [Views.sql](DBProject_216217489_326335387/שלב%20ג/Views.sql), [ViewQueries.sql](DBProject_216217489_326335387/שלב%20ג/ViewQueries.sql), [המבטים](#views) ו[השאילתות עליהם](#view-queries) | הושלם, עם מבט שלישי |
-| backup3 | [backup3.dump](DBProject_216217489_326335387/שלב%20ג/backup3.dump), [backup3.sql](DBProject_216217489_326335387/שלב%20ג/backup3.sql) | הושלם, שוחזר בשני מחשבים |
-| דוח | הקובץ הזה | הושלם |
-| תשובה לשאלות המרצה על ה־ERD | [createTables_integrated.sql](DBProject_216217489_326335387/שלב%20ג/createTables_integrated.sql), [הסקריפט של בית המרקחת](DBProject_216217489_326335387/שלב%20ג/source_pharmacy/createTables_pharmacy_original.sql), [הינדוס לאחור](#reverse-engineering) ו[החלטות האינטגרציה](#integration-design) | נשלח, ממתין לאישור המרצה |
-| תג `stage-c-final` | [גרסה מתויגת](https://github.com/moriyakaduri/databaseproject/tree/stage-c-final) | תג קיים במאגר |
-
-מצב אישור המרצה לגבי שני תרשימי ה־ERD מתועד בפריטי ההגשה שלעיל.
-
-**המשך הפרויקט.** התוכניות לתזמון ניטור וליצירת התראות מתוארות ב[תוכניות PL/pgSQL](#programs). בשלב ה׳ המבטים מתחברים למסכי התוצאות, המרשמים והניטור. [נקודות פתוחות](DBProject_216217489_326335387/שלב%20ג/audit/ISSUES.md) · [צילומים והשלמות](DBProject_216217489_326335387/שלב%20ג/SCREENSHOTS_TODO.md) · [העברה לזוג המקבל](#receiving-team).
-
-<a name="integration-defense"></a>
-
-### שאלות להגנה על האינטגרציה
-
-#### הינדוס לאחור ותרשימים
-
-**ש: איך יודעים מטבלה בלבד שמדובר בירושה ולא בקשר 1:1 רגיל?**
-ת: בשניהם ה־PK של הטבלה הוא גם FK. ירושה מסומנת כשכמה טבלאות מפנות כך לאותו אב, ולכל אחת יש עמודות ייחודיות. אצלנו regularmed, fridgemed ו־specialmed מפנות ל־medication. בדקנו גם בנתונים שכל תרופה נמצאת בדיוק בתת־סוג אחד.
-
-**ש: איך קבעתם שהירושה זרה ומלאה?**
-ת: ספרנו לכל תרופה בכמה טבלאות תת־סוג היא מופיעה. כל 500 הופיעו בדיוק באחת: אף אחת לא באפס (מלאה) ואף אחת לא בשתיים (זרה). זו תצפית על הנתונים. הסכמה עצמה לא אוכפת זרות, ולשם כך היה צריך טריגר.
-
-**ש: מה ההבדל בין drawn_from לבין prescription? בשתיהן יש כמה FK.**
-ת: ב־drawn_from ה־PK מורכב משני FK, ולכן זה קשר M:N (כלל R3). ב־prescription יש PK עצמאי (`prescriptioncode`), וה־FK הם עמודות רגילות, ולכן זו ישות חזקה עם ארבעה קשרי N:1 (כלל R1).
-
-**ש: למה headnumid הוא מאפיין ולא קשר לרופא, הרי השם מרמז על "ראש מחלקה"?**
-ת: בהינדוס לאחור מסיקים קשר רק מאילוץ FK או מראיה בנתונים. אין FK, ואף ערך לא תואם רופא קיים. הוספת FK הייתה נכשלת על הנתונים.
-
-**ש: למה עבדתם מהקטלוג ולא מקובץ ה־createTables שלהם?**
-ת: הקטלוג משקף את מה שבאמת קיים אחרי שחזור, כולל אילוצים ואינדקסים שנוספו ב־ALTER בשלב ב׳ שלהם. ה־createTables מתאר רק את המצב ההתחלתי.
-
-**ש: איך ידעתם שהתרשים שלכם נכון?**
-ת: הלוך־חזור. ממירים את ה־ERD בחזרה לטבלאות לפי כללי ההמרה, ו־`check_diagrams.py` משווה כל עמודה, טיפוס, PK, FK ו־NULL לקטלוג האמיתי.
-
-**ש: לתתי־הסוגים של MEDICATION אין קשרים משלהם. למה הם ב־ERD?**
-ת: כי הם טבלאות קיימות בגיבוי, וההינדוס לאחור משחזר את מה שקיים: PK שהוא FK לאב בשלוש טבלאות הוא ירושה. הם גם בשימוש: שש משאילתות שלב ב׳ של בית המרקחת נשענות עליהם, והמבט שלנו מסווג לפיהם כל מרשם. איחוד שלהם לעמודת סוג היה דורש למחוק טבלאות ולשנות את השאילתות שלהן.
-
-#### אינטגרציה
-
-**ש: האם החיבור בין שני האגפים הוא רק דרך הרופא והמטופל?**
-ת: לא. יש קשר ישיר חדש, Monitors, בין מרשם להזמנת בדיקה, ושכבת ניטור: ACTIVEINGREDIENT וקשר M:N בשם monitoringrule לסוג הבדיקה. בנתונים אין מטופל משותף לשני המקורות, ולכן Monitors הוא מה שמחבר בפועל נתונים של שני האגפים ([החלטות האינטגרציה (5.1)](#integration-design)).
-
-**ש: לא יצרתם טבלאות מחדש. אז מאיפה createTables_integrated.sql?**
-ת: הוא הופק מהקטלוג של הבסיס המשולב אחרי Integrate.sql, כדי שאפשר יהיה לקרוא את הסכמה ולהשוות אותה ל־ERD. הבסיס עצמו נוצר רק ב־ALTER TABLE על הטבלאות ששוחזרו.
-
-
-**ש: למה לא לקחתם תעודת זהות כ־PK של המטופל?**
-ת: כל טבלאות המעבדה כבר מפנות ל־`patientid`, והחלפה הייתה שוברת עשרות אלפי שורות ואת כל השאילתות. מפתח שלם גם קטן ומהיר יותר בצירופים. תעודת הזהות נשמרה כעמודה עם התאמה.
-
-**ש: מה קורה אם אותו אדם קיים בשני האגפים?**
-ת: הקוד מוכן לזה: `UPDATE … FROM` משלים כתובת ומחלקה למי שקיים, ו־`INSERT … WHERE NOT EXISTS` מוסיף רק את מי שחסר. בנתונים בפועל נמצאו 0 חפיפות.
-
-**ש: למה לא איחדתם את שני הרופאים עם אותו מספר רישיון?**
-ת: לשניהם תעודות זהות שונות, כלומר אלה שני אנשים. איחוד היה מאבד את המרשמים של אחד מהם. במעבדה הרישיון ייחודי, ולכן השני קיבל סיומת `-D2`, והערך המקורי נשמר ביומן.
-
-**ש: מה קורה אם המיפוי נכשל באמצע?**
-ת: הכול רץ בטרנזקציה אחת. בדיקה שנכשלת מכניסה false לטבלה עם `CHECK (ok)`, הפקודה נכשלת, וכל הטרנזקציה מתבטלת. הבסיס נשאר כפי שהיה.
-
-**ש: מה עושה `SET SCHEMA`? האם הנתונים מועתקים?**
-ת: לא. זו פעולת קטלוג בלבד: משנים לאיזו סכמה הטבלה שייכת. הנתונים, האינדקסים, האילוצים וה־FK עוברים איתה, ולכן זה מהיר גם בטבלה גדולה.
-
-**ש: למה מחקתם את העמודות הישנות במרשם רק בסוף?**
-ת: קודם מילאנו עמודות חדשות, ובדקנו בשתי הצהרות שאין אף מרשם לא ממופה. רק אחרי ההוכחה מחקנו. כך אין מצב ביניים שבו מרשם מאבד את המטופל שלו.
-
-**ש: למה צריך אינדקס על FK? הוא לא נוצר אוטומטית?**
-ת: ב־PostgreSQL אינדקס נוצר אוטומטית רק ל־PK ול־UNIQUE, לא ל־FK. בלי אינדקס, צירוף מטופל למרשמים שלו סורק את כל 20,000 המרשמים.
-
-**ש: למה האינדקס על testorder.prescriptioncode חלקי?**
-ת: רק 1,857 מתוך 6,857 ההזמנות קשורות למרשם. לשאר יש NULL, ואף שאילתה לא מחפשת אותן לפי מרשם. אינדקס חלקי קטן יותר ומהיר יותר לעדכון.
-
-**ש: למה לא תיקנתם את התאריכים החריגים?**
-ת: אלה נתוני מקור של זוג אחר, ואין דרך לדעת מה הערך הנכון. סימנו אותם ב־`date_anomaly` והוצאנו אותם מהממוצעים, כך שהם לא מעוותים את התוצאות.
-
-**ש: האם שכבת הניטור היא נתונים אמיתיים?**
-ת: לא. כללי הניטור והתוצאות הם נתוני הוראה מדומים. המזהים RxCUI ו־LOINC אמיתיים. הנתונים דטרמיניסטיים, ולכן כל בנייה נותנת אותה תוצאה.
-
-#### מבטים ושאילתות
-
-**ש: אפשר להכניס או לעדכן נתונים דרך המבטים שלכם?**
-ת: לא. ב־PostgreSQL מבט ניתן לעדכון אוטומטי רק אם הוא על טבלה אחת, בלי JOIN, GROUP BY, DISTINCT או צבירה. בבונוס B5 יש מבט כזה עם `WITH CHECK OPTION`.
-
-**ש: מה ההבדל בין מבט למבט ממומש?**
-ת: מבט רגיל הוא שאילתה שמורה שרצה מחדש בכל קריאה, ולכן הוא תמיד עדכני. מבט ממומש שומר את התוצאה על הדיסק, אפשר לשים עליו אינדקס, והוא מהיר מאוד, אבל לא מתעדכן עד `REFRESH`.
-
-**ש: מה זה LATERAL?**
-ת: תת־שאילתה ב־FROM שמותר לה להשתמש בעמודות של טבלאות שלפניה. היא רצה פעם לכל שורה, ולכן היא מתאימה ל"התוצאה הראשונה לכל מרשם". זו גם הסיבה ששאילתות 3.1 ו־3.2 לוקחות כשנייה.
-
-**ש: למה בספירת ההתראות במבט המעבדה יש תת־שאילתה עם GROUP BY, ולא JOIN ישיר ל־labalert?**
-ת: JOIN ישיר היה מכפיל את שורת התוצאה לכל התראה. סופרים קודם לכל תוצאה, ואז מצרפים שורה אחת לכל תוצאה. LEFT JOIN שומר גם תוצאות בלי התראה, ו־`coalesce` הופך NULL ל־0.
-
-**ש: מה ההבדל בין `count(*) FILTER (WHERE …)` לבין `WHERE`?**
-ת: `WHERE` מסנן את כל השורות לפני הקיבוץ. `FILTER` משפיע רק על פונקציית הצבירה הספציפית. כך באותה שאילתה מקבלים גם סך הכול וגם כמה מתוכן חריגות, ומחשבים אחוז.
-
-**ש: למה ב־2.1 כתבתם טווח תאריכים ולא `extract(year FROM month) = 2026`?**
-ת: פונקציה על העמודה מונעת שימוש באינדקס על העמודה. טווח חצי פתוח (`>=` ו־`<`) מאפשר שימוש באינדקס ולא מפספס את היום האחרון.
-
-**ש: למה Q1B נהייתה איטית כל כך אחרי האינטגרציה?**
-ת: זו הצורה עם תתי־שאילתות מתואמות, שרצות פעם לכל שורה. העלות שלה גדלה מהר עם כמות הנתונים, ולכן הזמן עלה מ־5.4 ל־22 שניות. צורה A, עם JOIN ו־GROUP BY, נשארה סביב 50 ms.
-
-#### גיבוי ושחזור
-
-**ש: מה ההבדל בין שני קובצי הגיבוי?**
-ת: `.dump` הוא בפורמט Custom: דחוס, משוחזר ב־pg_restore או ב־pgAdmin, ומאפשר שחזור חלקי ומקבילי. `.sql` הוא טקסט רגיל שאפשר לקרוא, ומשוחזר ב־psql.
-
-**ש: מה עושים `-O` ו־`-x`?**
-ת: `-O` משמיט פקודות בעלות, ו־`-x` משמיט הרשאות. כך הגיבוי נטען אצל כל משתמש בלי שגיאות על תפקידים שלא קיימים במחשב אחר.
-
-**ש: איך הוכחתם שהשחזור זהה למקור?**
-ת: שתי דרכים. `Verify.sql` בודק 31 תנאים: ספירות, FK, מבטים וכללים עסקיים. טביעת האצבע משווה MD5 של כל התוכן בכל אחת מ־19 הטבלאות. שינוי של ערך אחד היה משנה את הטביעה.
-
-**ש: למה הטביעות זהות גם בין שני מחשבים שונים?**
-ת: הבנייה דטרמיניסטית: אין `random()`, הכנסות נעשות ב־`ORDER BY` קבוע, ותאריך הייחוס קבוע. הטביעה עצמה ממיינת לפי PK ומקבעת אזור זמן ופורמט תאריך.
 
 <a name="program-delivery"></a>
 
@@ -5176,3 +5289,18 @@ T2 מעדכן ב־`prescription` רק את `reviewrequired`, ו־T1 מוגדר `
 כי שלב ג׳ עוד לא אושר. `AlterTable.sql` משנה טבלאות, ואם היינו מריצים אותו על הבסיס של שלב ג׳, הגיבוי `backup3` והבדיקות של שלב ג׳ היו מפסיקים להתאים.
 
 [לתוכן העניינים](#contents)
+
+<a name="submission"></a>
+
+# סיכום ההגשה
+
+<a name="submission-status"></a>
+
+## סטטוס ההגשה
+
+| שלב | תוצר | תג הגשה ומצב |
+|---|---|---|
+| א׳ | [סכמה ואכלוס](#schema) | [stage-a-2026-11-08](https://github.com/moriyakaduri/databaseproject/tree/stage-a-2026-11-08) · הוגש והוצג בהגנה |
+| ב׳ | [שאילתות ואילוצים](#queries) | [stage-b-final](https://github.com/moriyakaduri/databaseproject/tree/stage-b-final) · הוגש והוצג בהגנה |
+| ג׳ | [אינטגרציה ומבטים](#integration) | [stage-c-final](https://github.com/moriyakaduri/databaseproject/tree/stage-c-final) · פרטי האישור מופיעים ב[רשימת דרישות ההגשה](#integration-delivery) |
+| ד׳ | [תוכניות PL/pgSQL](#programs) | התוכניות והבדיקות הושלמו, ממתינות להצגה למרצה |
