@@ -2,10 +2,10 @@
 -- PostgreSQL database dump
 --
 
-\restrict aGQdoBVWcknPLw0Afc0dfmrOh7h0RDupot57W7TCSz86DiXz7ZOzCZ4waLKQEza
+\restrict 6uI7LgJtZf3H6pmwXrMF7kZHCgMHbd0FYJpWjuLVIxMjIlbMWIbZ9d5ohKm748n
 
--- Dumped from database version 16.16 (Debian 16.16-1.pgdg13+1)
--- Dumped by pg_dump version 16.16 (Debian 16.16-1.pgdg13+1)
+-- Dumped from database version 16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)
+-- Dumped by pg_dump version 16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
@@ -62,8 +62,11 @@ SELECT pr.prescriptioncode,
        r.testtypeid,
        t.testcode,
        pr.dateissued,
+       -- המועד האחרון לבדיקה: תאריך המרשם ועוד מספר הימים שהכלל מתיר
        pr.dateissued + r.maxdaysafterprescription,
+       -- ימי האיחור: התאריך הנבדק פחות המועד האחרון
        p_as_of - (pr.dateissued + r.maxdaysafterprescription),
+       -- בודק אם כבר קיימת בדיקה מתוזמנת או בתהליך למרשם הזה
        CASE WHEN EXISTS (
                 SELECT 1
                 FROM testorder o
@@ -72,16 +75,22 @@ SELECT pr.prescriptioncode,
                   AND l.testtypeid = r.testtypeid
                   AND l.status IN ('Scheduled', 'InProgress'))
             THEN 'Ordered' ELSE 'NotOrdered' END
+-- [4] החיבור לבסיס הנתונים המורחב משלב ג
+-- מתחילים ממרשם ותרופה בבית המרקחת
+-- ומגיעים דרך החומר הפעיל וכלל הניטור אל סוג הבדיקה במעבדה
 FROM prescription pr
 JOIN patient p ON p.patientid = pr.patientid
+-- LEFT JOIN: גם מטופל בלי מחלקה נשאר ברשימה
 LEFT JOIN ward w ON w.wardid = p.wardid
 JOIN medication m ON m.medicationcode = pr.medicationcode
 JOIN activeingredient a ON a.ingredientid = m.ingredientid
 JOIN monitoringrule r ON r.ingredientid = a.ingredientid
 JOIN testtype t ON t.testtypeid = r.testtypeid
+-- רק מרשמים פעילים שכבר ניתנו, ושהמועד שלהם הגיע או קרוב
 WHERE pr.status = 'Active'
   AND pr.dateissued <= p_as_of
   AND pr.dateissued + r.maxdaysafterprescription <= p_as_of + p_horizon_days
+  -- NOT EXISTS: מוציא מהרשימה בדיקות שכבר הגיעה להן תוצאה בזמן
   AND NOT EXISTS (
         SELECT 1
         FROM testorder o
@@ -110,15 +119,21 @@ COMMENT ON FUNCTION public.fn_monitoring_due(p_as_of date, p_horizon_days intege
 CREATE FUNCTION public.fn_monitoring_worklist(p_as_of date DEFAULT '2026-12-01'::date, p_ward_type character varying DEFAULT NULL::character varying, p_horizon_days integer DEFAULT 7, p_cursor refcursor DEFAULT 'monitoring_worklist'::refcursor) RETURNS refcursor
     LANGUAGE plpgsql
     AS $_$
+-- DECLARE: כאן מגדירים את המשתנים של הפונקציה
 DECLARE
     v_ward_exists boolean;
     v_valid_wards text;
+    -- [4g] record: רשומה, משתנה אחד שמחזיק שורה שלמה עם כמה שדות
     v_bucket      record;
     v_to_order    integer := 0;
     v_ordered     integer := 0;
     v_sql         text;
+-- BEGIN: מכאן מתחיל הקוד שרץ
 BEGIN
     -- 1. Validate the parameters.
+    -- [4d] IF / ELSIF: הסתעפות שבודקת אם הפרמטרים תקינים
+    -- [4f] RAISE EXCEPTION: זורק חריגה, עוצר את הפונקציה ומחזיר הודעת שגיאה
+    -- ERRCODE: קוד השגיאה, כדי שמי שקרא לפונקציה יוכל לזהות אותה
     IF p_as_of IS NULL THEN
         RAISE EXCEPTION 'p_as_of must not be NULL'
             USING ERRCODE = 'null_value_not_allowed';
@@ -127,13 +142,19 @@ BEGIN
             USING ERRCODE = 'invalid_parameter_value';
     END IF;
 
+    -- אם התקבלה מחלקה, בודקים שהיא באמת קיימת במסד
     IF p_ward_type IS NOT NULL THEN
+        -- [4a] SELECT ... INTO: סמן מרומז
+        -- המסד פותח וסוגר את הסמן לבד, והתוצאה נכנסת ישר למשתנה
         SELECT EXISTS (SELECT 1 FROM ward WHERE wardtype = p_ward_type)
         INTO v_ward_exists;                                   -- implicit cursor
+        -- אם המחלקה לא קיימת, אוספים את כל השמות החוקיים כדי להציג אותם
         IF NOT v_ward_exists THEN
             SELECT string_agg(DISTINCT wardtype, ', ' ORDER BY wardtype)
             INTO v_valid_wards
             FROM ward;
+            -- [4f] RAISE EXCEPTION: חריגה על מחלקה שלא קיימת
+            -- HINT: רמז למשתמש, כאן רשימת המחלקות החוקיות
             RAISE EXCEPTION 'Unknown ward type "%"', p_ward_type
                 USING ERRCODE = 'invalid_parameter_value',
                       HINT = 'Valid ward types: ' || v_valid_wards;
@@ -141,26 +162,39 @@ BEGIN
     END IF;
 
     -- 2. Summary for the person running it (implicit cursor in a FOR loop).
+    -- [4a] FOR ... IN SELECT: סמן מרומז בתוך לולאה
+    -- [4e] FOR ... LOOP: לולאה שעוברת על כל שורה בתוצאה
+    -- [4g] v_bucket: בכל סיבוב הרשומה מקבלת את השורה הנוכחית
     FOR v_bucket IN
         SELECT CASE WHEN d.days_overdue > 0 THEN 'Overdue' ELSE 'Due within horizon' END AS bucket,
                d.order_state,
                count(*) AS tests
+        -- קריאה לפונקציית העזר, שמחזירה את כל הבדיקות החסרות
         FROM fn_monitoring_due(p_as_of, p_horizon_days) d
         WHERE p_ward_type IS NULL OR d.wardtype = p_ward_type
         GROUP BY 1, 2
         ORDER BY 1, 2
     LOOP
+        -- RAISE NOTICE: מדפיס הודעה ללשונית ההודעות, בלי לעצור
         RAISE NOTICE '  % / %: % test(s)', v_bucket.bucket, v_bucket.order_state, v_bucket.tests;
+        -- [4d] CASE: הסתעפות, סופר בנפרד מה כבר הוזמן ומה עוד לא
         CASE v_bucket.order_state
             WHEN 'NotOrdered' THEN v_to_order := v_to_order + v_bucket.tests;
             ELSE v_ordered := v_ordered + v_bucket.tests;
         END CASE;
     END LOOP;
 
+    -- הדפסת סיכום: כמה בדיקות צריך להזמין וכמה כבר הוזמנו
     RAISE NOTICE 'Monitoring worklist as of % (%): % test(s) to order, % already ordered',
         p_as_of, coalesce(p_ward_type, 'all wards'), v_to_order, v_ordered;
 
     -- 3. Build the query. The ward filter is added only when a ward was given.
+    -- שאילתה דינמית: הטקסט של השאילתה נבנה בתוך משתנה ורץ רק אחר כך
+    -- הסימנים של דולר עם מספר הם מקומות שמורים לערכים שיישלחו בהמשך
+    -- העדיפות נקבעת לפי האיחור
+    --   STAT: יותר מ-60 ימי איחור
+    --   Urgent: יש איחור, עד 60 ימים
+    --   Routine: המועד עוד לא עבר
     v_sql := $q$
         SELECT d.prescriptioncode,
                d.patientid,
@@ -177,13 +211,18 @@ BEGIN
         FROM fn_monitoring_due($1, $2) d
         WHERE d.order_state = 'NotOrdered'
     $q$;
+    -- [4d] IF: מוסיף סינון לפי מחלקה רק אם התקבלה מחלקה
+    -- הערך נשלח בנפרד ולא מודבק לטקסט, וכך נמנעת הזרקת קוד זדוני
     IF p_ward_type IS NOT NULL THEN
         v_sql := v_sql || ' AND d.wardtype = $3';
     END IF;
     v_sql := v_sql || ' ORDER BY d.days_overdue DESC, d.prescriptioncode, d.testcode';
 
     -- 4. Open the REF CURSOR and hand it to the caller.
+    -- [4b] OPEN ... FOR EXECUTE: פותח את הסמן על השאילתה שנבנתה
+    -- USING: שולח את הערכים למקומות השמורים לפי הסדר
     OPEN p_cursor FOR EXECUTE v_sql USING p_as_of, p_horizon_days, p_ward_type;
+    -- [4b] RETURN: מחזיר את הסמן הפתוח למי שקרא לפונקציה
     RETURN p_cursor;
 END;
 $_$;
@@ -206,25 +245,36 @@ CREATE FUNCTION public.fn_stock_forecast(p_inventoryid integer, p_as_of date DEF
 DECLARE
     -- Explicit cursor: dispensed quantity per week for one batch.
     -- Dispensing reaches a batch through prescription -> medication -> medwarehouse.
+    -- [4a] CURSOR: סמן מפורש עם פרמטרים
+    -- מפורש אומר שאנחנו מגדירים אותו, פותחים, קוראים וסוגרים בעצמנו
+    -- כל שורה שלו היא שבוע אחד והכמות שנופקה בו
     c_weeks CURSOR (c_inventoryid integer, c_from date, c_to date) FOR
         SELECT wk.week_start::date AS week_start,
                coalesce(sum(ds.quantitydispensed), 0)::integer AS used
+        -- generate_series: יוצר שורה לכל שבוע, גם לשבוע שלא נופק בו כלום
         FROM generate_series(c_from::timestamp, (c_to - 7)::timestamp, interval '7 days') AS wk(week_start)
+        -- LEFT JOIN: שבוע בלי ניפוק נשאר ברשימה עם כמות אפס
         LEFT JOIN (prescription pr
                    JOIN medication m  ON m.medicationcode = pr.medicationcode
                    JOIN dispensing ds ON ds.dispenseid = pr.dispenseid)
                ON m.inventoryid = c_inventoryid
+              -- רק ניפוקים שבאמת בוצעו, במלואם או בחלקם
               AND ds.dispensestatus IN ('Completed', 'Partially Dispensed')
               AND ds.dispensedate >= wk.week_start
               AND ds.dispensedate <  wk.week_start + interval '7 days'
         GROUP BY wk.week_start
         ORDER BY wk.week_start;
 
+    -- CONSTANT: ערך קבוע שלא משתנה
+    -- 12 שבועות אחורה, ופחות מ-14 ימי כיסוי נחשב מצב קריטי
     c_lookback_weeks CONSTANT integer := 12;
     c_critical_days  CONSTANT integer := 14;
 
+    -- [4g] %ROWTYPE: רשומה שהמבנה שלה זהה לשורה בטבלת המלאי
     v_batch    medwarehouse%ROWTYPE;
+    -- [4g] record: רשומה כללית, מחזיקה שבוע אחד מהסמן
     v_week     record;
+    -- [4g] stock_forecast: הרשומה שתוחזר בסוף
     v_result   stock_forecast;
     v_weight   integer := 0;
     v_weighted numeric := 0;
@@ -232,23 +282,31 @@ DECLARE
     v_days_to_expiry integer;
     v_need     numeric;
 BEGIN
+    -- [4d] IF: בדיקת פרמטרים
+    -- [4f] RAISE EXCEPTION: חריגה אם הפרמטרים לא תקינים
     IF p_as_of IS NULL OR p_horizon_days IS NULL OR p_horizon_days <= 0 THEN
         RAISE EXCEPTION 'p_as_of is required and p_horizon_days must be positive (got %, %)', p_as_of, p_horizon_days
             USING ERRCODE = 'invalid_parameter_value';
     END IF;
 
     -- The batch must exist: STRICT turns "no row" into no_data_found.
+    -- [4f] BEGIN ... EXCEPTION: בלוק פנימי שתופס חריגות
+    -- אם מתרחשת שגיאה בין ההתחלה לחלק של החריגות, הקוד קופץ לשם
     BEGIN
+        -- [4a] SELECT ... INTO STRICT: סמן מרומז שדורש בדיוק שורה אחת
+        -- אם האצווה לא קיימת נזרקת חריגה
         SELECT * INTO STRICT v_batch
         FROM medwarehouse
         WHERE inventoryid = p_inventoryid;
     EXCEPTION
+        -- [4f] no_data_found: תופסים את החריגה וזורקים אותה שוב עם הודעה ברורה
         WHEN no_data_found THEN
             RAISE EXCEPTION 'Stock batch % does not exist', p_inventoryid
                 USING ERRCODE = 'no_data_found',
                       HINT = 'Pick an inventoryid from medwarehouse.';
     END;
 
+    -- [4g] ממלאים את שדות הרשומה, וניגשים לכל שדה עם נקודה
     v_result.inventoryid      := v_batch.inventoryid;
     v_result.quantityinstock  := v_batch.quantityinstock;
     v_result.minimumthreshold := v_batch.minimumthreshold;
@@ -256,41 +314,59 @@ BEGIN
     v_result.weeks_analysed   := 0;
     v_result.peak_week_use    := 0;
 
+    -- [4a] SELECT ... INTO: סמן מרומז
+    -- string_agg: מחבר את שמות כל התרופות של האצווה לטקסט אחד
     SELECT coalesce(string_agg(medname || ' ' || dosage, ', ' ORDER BY medname), '(no medication linked)')
     INTO v_result.medications
     FROM medication
     WHERE inventoryid = p_inventoryid;
 
     -- Weighted moving average: week 1 has weight 1, the latest week has weight 12.
+    -- [4a] OPEN: פותחים את הסמן המפורש ושולחים לו את הפרמטרים
     OPEN c_weeks(p_inventoryid, p_as_of - 7 * c_lookback_weeks, p_as_of);
+    -- [4e] LOOP: לולאה שרצה פעם אחת לכל שבוע
     LOOP
+        -- [4a] FETCH: קורא את השורה הבאה מהסמן אל הרשומה
         FETCH c_weeks INTO v_week;
+        -- [4e] EXIT WHEN NOT FOUND: יוצא מהלולאה כשנגמרו השורות
         EXIT WHEN NOT FOUND;
+        -- ממוצע משוקלל: השבוע הישן ביותר מקבל משקל 1 והאחרון מקבל משקל 12
+        -- כך צריכה מהזמן האחרון משפיעה יותר
         v_weight   := v_weight + 1;
         v_weighted := v_weighted + v_week.used * v_weight;
         v_weights  := v_weights + v_weight;
         v_result.weeks_analysed := v_result.weeks_analysed + 1;
+        -- [4d] IF: שומר את השבוע עם הצריכה הגבוהה ביותר
         IF v_week.used > v_result.peak_week_use THEN
             v_result.peak_week_use := v_week.used;
         END IF;
     END LOOP;
+    -- [4a] CLOSE: סוגרים את הסמן המפורש
     CLOSE c_weeks;
 
+    -- צריכה יומית: הממוצע השבועי המשוקלל חלקי 7
     v_result.avg_daily_use := round(v_weighted / v_weights / 7, 2);
 
     -- Days of cover. With no use at all the division fails and the stock never runs out.
+    -- [4f] BEGIN ... EXCEPTION: בלוק פנימי נוסף, סביב החילוק
     BEGIN
+        -- ימי כיסוי: המלאי הקיים חלקי הצריכה היומית
         v_result.days_of_cover := round(v_batch.quantityinstock / v_result.avg_daily_use, 1);
     EXCEPTION
+        -- [4f] division_by_zero: אם אין צריכה בכלל, יש חלוקה באפס
+        -- במקום ליפול, מחזירים ערך ריק שאומר שהמלאי לא ייגמר
         WHEN division_by_zero THEN
             v_result.days_of_cover := NULL;
     END;
 
+    -- המלאי הצפוי בסוף התקופה: המלאי היום פחות הצריכה הצפויה
+    -- greatest: דואג שהתוצאה לא תרד מתחת לאפס
     v_result.projected_stock :=
         greatest(v_batch.quantityinstock - ceil(v_result.avg_daily_use * p_horizon_days), 0)::integer;
 
     -- Stock that will still be on the shelf when the batch expires inside the horizon.
     v_days_to_expiry := v_batch.expirationdate - p_as_of;
+    -- [4d] IF / ELSE: אם התוקף פג בתוך התקופה, מחשבים כמה יישאר וייזרק
     IF v_days_to_expiry <= p_horizon_days THEN
         v_result.expected_waste :=
             greatest(v_batch.quantityinstock - ceil(v_result.avg_daily_use * greatest(v_days_to_expiry, 0)), 0)::integer;
@@ -299,6 +375,12 @@ BEGIN
     END IF;
 
     -- Status, from the most urgent to the least.
+    -- [4d] IF / ELSIF: קביעת הסטטוס, מהדחוף ביותר לפחות דחוף
+    -- Expired: התוקף פג
+    -- Critical: מתחת למינימום, או פחות מ-14 ימי כיסוי
+    -- Reorder: בסוף התקופה המלאי יהיה מתחת למינימום
+    -- ExpiringSoon: חלק מהמלאי יפוג לפני שישתמשו בו
+    -- Available: הכול תקין
     IF v_days_to_expiry <= 0 THEN
         v_result.status := 'Expired';
     ELSIF v_batch.quantityinstock < v_batch.minimumthreshold
@@ -313,6 +395,8 @@ BEGIN
     END IF;
 
     -- Order quantity: enough for the horizon plus the safety threshold, rounded up to tens.
+    -- [4d] IF: מחשבים כמות להזמנה רק לסטטוסים שדורשים הזמנה
+    -- הכמות: הצריכה בתקופה ועוד המינימום, פחות מה שיש, מעוגל למעלה לעשרות
     IF v_result.status IN ('Critical', 'Reorder', 'Expired') THEN
         v_need := v_result.avg_daily_use * p_horizon_days + v_batch.minimumthreshold
                   - CASE WHEN v_result.status = 'Expired' THEN 0 ELSE v_batch.quantityinstock END;
@@ -321,6 +405,7 @@ BEGIN
         v_result.suggested_order_qty := 0;
     END IF;
 
+    -- RETURN: מחזיר את הרשומה עם כל התוצאות
     RETURN v_result;
 END;
 $$;
@@ -342,6 +427,9 @@ CREATE PROCEDURE public.pr_generate_monitoring_orders(IN p_as_of date DEFAULT '2
     AS $$
 DECLARE
     -- Explicit cursor: one row per prescription, with the missing test types as an array.
+    -- [4a] CURSOR: סמן מפורש עם פרמטרים
+    -- כל שורה שלו היא מרשם אחד עם כל הבדיקות שחסרות לו
+    -- array_agg: אוסף את סוגי הבדיקות למערך אחד
     c_due CURSOR (c_as_of date, c_ward varchar) FOR
         SELECT d.prescriptioncode,
                d.patientid,
@@ -350,20 +438,26 @@ DECLARE
                array_agg(d.testtypeid ORDER BY d.testcode)      AS testtypes,
                string_agg(d.testcode, ', ' ORDER BY d.testcode) AS testcodes,
                min(d.ingredientname)                            AS ingredientname
+        -- [4] קורא מפונקציית העזר, שמחברת בין בית המרקחת למעבדה
         FROM fn_monitoring_due(c_as_of, 7) d
         WHERE d.order_state = 'NotOrdered'
           AND (c_ward IS NULL OR d.wardtype = c_ward)
         GROUP BY d.prescriptioncode, d.patientid, d.doctorid
+        -- המרשם עם האיחור הגדול ביותר יטופל ראשון
         ORDER BY worst_overdue DESC, d.prescriptioncode;
 
+    -- [4g] record: רשומה שמחזיקה את המרשם הנוכחי
     v_rx         record;
     v_testtypeid integer;
     v_orderid    integer;
     v_priority   varchar(20);
     v_runid      integer;
     v_stale      integer;
+    -- jsonb: מונה של כמה הזמנות נפתחו בכל עדיפות
     v_by_priority jsonb := '{"STAT": 0, "Urgent": 0, "Routine": 0}';
 BEGIN
+    -- [4d] IF: בדיקת פרמטרים
+    -- [4f] RAISE EXCEPTION: חריגה אם פרמטר חסר או לא תקין
     IF p_as_of IS NULL THEN
         RAISE EXCEPTION 'p_as_of must not be NULL' USING ERRCODE = 'null_value_not_allowed';
     END IF;
@@ -373,15 +467,19 @@ BEGIN
                   HINT = 'Example: CALL pr_generate_monitoring_orders(DATE ''2026-12-01'', 50, NULL, NULL, NULL, NULL);';
     END IF;
 
+    -- איפוס המונים לפני שמתחילים
     p_orders_created := 0;
     p_tests_created  := 0;
     p_skipped        := 0;
 
+    -- [4c] INSERT: פותח שורה ביומן ההרצות
+    -- RETURNING ... INTO: מחזיר את המספר של השורה החדשה אל משתנה
     INSERT INTO program_run_log (programname, asofdate)
     VALUES ('pr_generate_monitoring_orders', p_as_of)
     RETURNING runid INTO v_runid;
 
     -- Housekeeping: automatic tests that waited more than 30 days and never started are cancelled.
+    -- [4c] UPDATE: מבטל בדיקות אוטומטיות שחיכו יותר מ-30 יום ולא התחילו
     UPDATE labtest l
     SET status = 'Cancelled'
     FROM testorder o
@@ -389,24 +487,38 @@ BEGIN
       AND o.ordersource = 'AutoMonitoring'
       AND l.status = 'Scheduled'
       AND l.scheduledat < p_as_of - 30;
+    -- GET DIAGNOSTICS: בודק כמה שורות הפקודה האחרונה שינתה
     GET DIAGNOSTICS v_stale = ROW_COUNT;
+    -- [4d] IF: מדפיס הודעה רק אם באמת בוטלו בדיקות
     IF v_stale > 0 THEN
         RAISE NOTICE 'Cancelled % stale automatic test(s)', v_stale;
     END IF;
 
+    -- [4a] OPEN: פותחים את הסמן המפורש
     OPEN c_due(p_as_of, p_ward_type);
+    -- [4e] LOOP: לולאה שרצה פעם אחת לכל מרשם
     LOOP
+        -- [4a] FETCH: קורא את המרשם הבא אל הרשומה
         FETCH c_due INTO v_rx;
+        -- [4e] EXIT WHEN: שני תנאי יציאה מהלולאה
+        -- נגמרו המרשמים, או שהגענו למספר ההזמנות המותר
         EXIT WHEN NOT FOUND;
         EXIT WHEN p_orders_created >= p_max_orders;
 
+        -- [4d] CASE: קובע עדיפות לפי ימי האיחור
+        -- STAT: יותר מ-60 ימים
+        -- Urgent: יש איחור
+        -- Routine: המועד עוד לא עבר
         v_priority := CASE
                           WHEN v_rx.worst_overdue > 60 THEN 'STAT'
                           WHEN v_rx.worst_overdue > 0  THEN 'Urgent'
                           ELSE 'Routine'
                       END;
 
+        -- [4f] BEGIN ... EXCEPTION: בלוק נפרד לכל מרשם
+        -- אם מרשם אחד נכשל, רק הוא מתבטל וההרצה ממשיכה לבא אחריו
         BEGIN   -- one subtransaction per prescription
+            -- [4c] INSERT: פותח הזמנת בדיקה חדשה שמקושרת למרשם
             INSERT INTO testorder (orderedat, priority, notes, patientid, doctorid, prescriptioncode, ordersource)
             VALUES (p_as_of + time '07:00',
                     v_priority,
@@ -416,9 +528,13 @@ BEGIN
                     v_rx.doctorid,
                     v_rx.prescriptioncode,
                     'AutoMonitoring')
+            -- RETURNING ... INTO: שומר את מספר ההזמנה, כי הבדיקות צריכות אותו
             RETURNING orderid INTO v_orderid;
 
+            -- [4e] FOREACH: לולאה פנימית שעוברת על מערך הבדיקות של המרשם
             FOREACH v_testtypeid IN ARRAY v_rx.testtypes LOOP
+                -- [4c] INSERT: מתזמן בדיקה אחת למחר
+                -- שעת הבדיקה נקבעת לפי העדיפות, הדחוף ביותר ראשון
                 INSERT INTO labtest (status, performedlocation, scheduledat, orderid, testtypeid)
                 VALUES ('Scheduled',
                         'Central Laboratory',
@@ -430,17 +546,25 @@ BEGIN
                 p_tests_created := p_tests_created + 1;
             END LOOP;
 
+            -- מעדכנים את המונה הכללי ואת המונה של העדיפות
             p_orders_created := p_orders_created + 1;
             v_by_priority := jsonb_set(v_by_priority, ARRAY[v_priority],
                                        to_jsonb((v_by_priority ->> v_priority)::integer + 1));
+        -- [4f] EXCEPTION WHEN: תופס שלושה סוגי שגיאות של נתונים לא תקינים
+        -- foreign_key_violation: הפניה לשורה שלא קיימת
+        -- check_violation: ערך שלא עומד באילוץ
+        -- not_null_violation: ערך חובה חסר
         EXCEPTION
             WHEN foreign_key_violation OR check_violation OR not_null_violation THEN
+                -- סופרים את הדילוג ומדפיסים את הודעת השגיאה והקוד שלה
                 p_skipped := p_skipped + 1;
                 RAISE NOTICE 'Skipped prescription %: % (%)', v_rx.prescriptioncode, SQLERRM, SQLSTATE;
         END;
     END LOOP;
+    -- [4a] CLOSE: סוגרים את הסמן המפורש
     CLOSE c_due;
 
+    -- [4c] UPDATE: משלים ביומן את שעת הסיום ואת סיכום ההרצה
     UPDATE program_run_log
     SET finishedat   = clock_timestamp(),
         rowsaffected = p_orders_created + p_tests_created + v_stale,
@@ -449,6 +573,7 @@ BEGIN
                               p_skipped, v_stale, v_by_priority)
     WHERE runid = v_runid;
 
+    -- הדפסת סיכום ללשונית ההודעות
     RAISE NOTICE 'pr_generate_monitoring_orders: % order(s), % test(s), % skipped, priorities %',
         p_orders_created, p_tests_created, p_skipped, v_by_priority;
 END;
@@ -470,62 +595,86 @@ CREATE PROCEDURE public.pr_pharmacy_stock_maintenance(IN p_as_of date DEFAULT '2
     LANGUAGE plpgsql
     AS $$
 DECLARE
+    -- [4a] CURSOR ... FOR UPDATE: סמן מפורש שגם נועל כל שורה שהוא מגיע אליה
+    -- כך אף אחד אחר לא יכול לשנות את האצווה באמצע הבדיקה
     c_batches CURSOR FOR
         SELECT * FROM medwarehouse ORDER BY inventoryid FOR UPDATE;
 
+    -- [4g] %ROWTYPE: רשומה במבנה של שורה בטבלת המלאי
     v_batch     medwarehouse%ROWTYPE;
+    -- [4g] stock_forecast: רשומה שתקבל את התוצאה של פונקציה 2
     v_forecast  stock_forecast;
     v_runid     integer;
     v_updated   integer := 0;
     v_withdrawn integer := 0;
 BEGIN
+    -- [4d] IF: בדיקת פרמטרים
+    -- [4f] RAISE EXCEPTION: חריגה אם הם לא תקינים
     IF p_as_of IS NULL OR p_horizon_days IS NULL OR p_horizon_days NOT BETWEEN 1 AND 365 THEN
         RAISE EXCEPTION 'p_as_of is required and p_horizon_days must be 1..365 (got %, %)', p_as_of, p_horizon_days
             USING ERRCODE = 'invalid_parameter_value';
     END IF;
 
+    -- איפוס המונים
     p_checked := 0; p_flagged := 0; p_reorders := 0; p_written_off := 0;
 
+    -- [4c] INSERT: פותח שורה ביומן ההרצות
     INSERT INTO program_run_log (programname, asofdate)
     VALUES ('pr_pharmacy_stock_maintenance', p_as_of)
     RETURNING runid INTO v_runid;
 
+    -- [4a] OPEN: פותחים את הסמן
     OPEN c_batches;
+    -- [4e] LOOP: לולאה שרצה פעם אחת לכל אצווה
     LOOP
+        -- [4a] FETCH: קורא את האצווה הבאה
         FETCH c_batches INTO v_batch;
+        -- [4e] EXIT WHEN NOT FOUND: יוצא כשנגמרו האצוות
         EXIT WHEN NOT FOUND;
         p_checked := p_checked + 1;
 
+        -- קריאה לפונקציה 2, והתוצאה נשמרת ברשומה
         v_forecast := fn_stock_forecast(v_batch.inventoryid, p_as_of, p_horizon_days);
 
+        -- [4d] CASE: הסתעפות לפי הסטטוס שהפונקציה החזירה
         CASE v_forecast.status
             WHEN 'Expired' THEN
+                -- אם פג התוקף ויש עוד מלאי, רושמים שהוא נמחק
                 IF v_batch.quantityinstock > 0 THEN
+                    -- [4c] INSERT: רישום בטבלת תנועות המלאי
                     INSERT INTO stock_movement (inventoryid, movementtype, quantity, movedon, note)
                     VALUES (v_batch.inventoryid, 'WriteOff', v_batch.quantityinstock, p_as_of,
                             format('Batch %s expired on %s', v_batch.batchnumber, v_batch.expirationdate));
                     p_written_off := p_written_off + v_batch.quantityinstock;
                 END IF;
+                -- [4c] UPDATE: מאפס את הכמות ומסמן שפג התוקף
+                -- WHERE CURRENT OF: מעדכן בדיוק את השורה שהסמן עומד עליה
                 UPDATE medwarehouse
                 SET quantityinstock = 0, batchstatus = 'Expired', lastcheckedon = p_as_of
                 WHERE CURRENT OF c_batches;
             WHEN 'Available' THEN
+                -- [4c] UPDATE: האצווה תקינה, מעדכנים סטטוס ותאריך בדיקה
                 UPDATE medwarehouse
                 SET batchstatus = 'Available', lastcheckedon = p_as_of
                 WHERE CURRENT OF c_batches;
             ELSE   -- Critical, Reorder, ExpiringSoon
+                -- [4c] UPDATE: כל שאר המצבים, שומרים את הסטטוס שחושב
                 UPDATE medwarehouse
                 SET batchstatus = v_forecast.status, lastcheckedon = p_as_of
                 WHERE CURRENT OF c_batches;
         END CASE;
         v_updated := v_updated + 1;
 
+        -- [4d] IF: סופר אצוות שלא במצב תקין
         IF v_forecast.status <> 'Available' THEN
             p_flagged := p_flagged + 1;
         END IF;
 
+        -- [4d] IF: רק הסטטוסים האלה דורשים בקשת רכש
         IF v_forecast.status IN ('Critical', 'Reorder', 'Expired') THEN
+            -- [4f] BEGIN ... EXCEPTION: בלוק פנימי, כי אולי כבר יש בקשה פתוחה
             BEGIN
+                -- [4c] INSERT: פותח בקשת רכש חדשה
                 INSERT INTO reorder_request (inventoryid, requestedqty, reason, createdon, note)
                 VALUES (v_batch.inventoryid, v_forecast.suggested_order_qty, v_forecast.status, p_as_of,
                         format('%s: %s in stock, %s per day, %s days of cover',
@@ -533,8 +682,12 @@ BEGIN
                                v_forecast.avg_daily_use, coalesce(v_forecast.days_of_cover::text, 'no use')));
                 p_reorders := p_reorders + 1;
             EXCEPTION
+                -- [4f] unique_violation: כבר קיימת בקשה פתוחה לאצווה הזו
+                -- האינדקס הייחודי מנע כפילות, ולכן מעדכנים את הבקשה הקיימת
                 WHEN unique_violation THEN
                     -- uq_reorder_request_open allows one open request per batch.
+                    -- [4c] UPDATE: מעדכן את הבקשה הקיימת
+                    -- greatest: שומר את הכמות הגדולה מבין השתיים
                     UPDATE reorder_request
                     SET requestedqty = greatest(requestedqty, v_forecast.suggested_order_qty),
                         note = note || format(' | rechecked %s', p_as_of)
@@ -544,16 +697,20 @@ BEGIN
             END;
         END IF;
     END LOOP;
+    -- [4a] CLOSE: סוגרים את הסמן
     CLOSE c_batches;
 
     -- Requests for batches that recovered are withdrawn.
+    -- [4c] DELETE: מוחק בקשות פתוחות שכבר לא צריך, כי המלאי הסתדר
     DELETE FROM reorder_request r
     USING medwarehouse w
     WHERE r.inventoryid = w.inventoryid
       AND r.status = 'Open'
       AND w.batchstatus IN ('Available', 'ExpiringSoon');
+    -- GET DIAGNOSTICS: סופר כמה בקשות נמחקו
     GET DIAGNOSTICS v_withdrawn = ROW_COUNT;
 
+    -- [4c] UPDATE: משלים ביומן את שעת הסיום והסיכום
     UPDATE program_run_log
     SET finishedat   = clock_timestamp(),
         rowsaffected = v_updated + p_reorders + v_withdrawn,
@@ -561,6 +718,7 @@ BEGIN
                               p_horizon_days, p_checked, p_flagged, p_reorders, v_withdrawn, p_written_off)
     WHERE runid = v_runid;
 
+    -- הדפסת סיכום ללשונית ההודעות
     RAISE NOTICE 'pr_pharmacy_stock_maintenance: % batch(es) checked, % flagged, % new request(s), % withdrawn, % unit(s) written off',
         p_checked, p_flagged, p_reorders, v_withdrawn, p_written_off;
 END;
@@ -582,17 +740,21 @@ CREATE FUNCTION public.trg_fn_monitoring_result_alert() RETURNS trigger
     LANGUAGE plpgsql
     AS $$
 DECLARE
+    -- [4g] record: רשומה שתחזיק את כל הפרטים על הבדיקה, המרשם והתרופה
     v_ctx      record;
     v_severity varchar(20);
     v_alertid  integer;
     v_resolved integer := 0;
 BEGIN
+    -- [4a] SELECT ... INTO: סמן מרומז שממלא את הרשומה
+    -- [4] מחבר טבלאות משני האגפים, המעבדה ובית המרקחת
     SELECT o.prescriptioncode,
            pr.status AS rx_status,
            t.testcode,
            coalesce(NEW.unit, t.defaultunit) AS unit,
            a.ingredientname,
            m.medname,
+           -- [4d] CASE: קובע את סוג התרופה, מיוחדת, בקירור או רגילה
            CASE WHEN s.medicationcode IS NOT NULL THEN 'Special'
                 WHEN f.medicationcode IS NOT NULL THEN 'Fridge'
                 ELSE 'Regular' END AS medication_type
@@ -607,23 +769,32 @@ BEGIN
     LEFT JOIN fridgemed f    ON f.medicationcode = m.medicationcode
     WHERE l.labtestid = NEW.labtestid;
 
+    -- [4d] IF NOT FOUND: לא נמצאה שורה, כלומר הבדיקה לא קשורה למרשם
+    -- במקרה כזה הטריגר לא עושה כלום
     IF NOT FOUND THEN
         RETURN NULL;                         -- not a monitoring test
     END IF;
 
+    -- [4d] IF: התוצאה חריגה, והיא חדשה או שקודם היא הייתה תקינה
+    -- TG_OP: משתנה שאומר איזו פעולה הפעילה את הטריגר
     IF NEW.isabnormal AND (TG_OP = 'INSERT' OR NOT OLD.isabnormal) THEN
+        -- [4d] CASE: חומרת ההתראה לפי סוג התרופה
         v_severity := CASE v_ctx.medication_type
                           WHEN 'Special' THEN 'Critical'
                           WHEN 'Fridge'  THEN 'High'
                           ELSE 'Medium'
                       END;
+        -- אם המטופל עדיין לוקח את התרופה, החומרה עולה
         IF v_ctx.rx_status = 'Active' AND v_severity = 'Medium' THEN
             v_severity := 'High';            -- the patient is still taking the drug
         END IF;
 
+        -- בודק שאין כבר התראה פתוחה על אותה תוצאה
         IF EXISTS (SELECT 1 FROM labalert WHERE resultid = NEW.resultid AND status <> 'Resolved') THEN
             RAISE NOTICE 'Result % already has an open alert', NEW.resultid;
         ELSE
+            -- [4c] INSERT: פותח התראה חדשה שמצביעה על התוצאה ועל המרשם
+            -- RETURNING ... INTO: שומר את מספר ההתראה כדי להדפיס אותו
             INSERT INTO labalert (severity, message, status, resultid, prescriptioncode)
             VALUES (v_severity,
                     format('Monitoring of %s (%s), prescription %s: %s = %s %s is abnormal. Review the dose.',
@@ -635,20 +806,26 @@ BEGIN
         END IF;
 
         IF v_ctx.rx_status = 'Active' THEN
+            -- [4c] UPDATE: מסמן שהרוקח צריך לבדוק את המרשם
             UPDATE prescription
             SET reviewrequired = true
             WHERE prescriptioncode = v_ctx.prescriptioncode
               AND NOT reviewrequired;
         END IF;
 
+    -- [4d] ELSIF: התוצאה עודכנה מחריגה לתקינה
     ELSIF TG_OP = 'UPDATE' AND OLD.isabnormal AND NOT NEW.isabnormal THEN
+        -- [4c] UPDATE: סוגר את ההתראות של התוצאה הזו
         UPDATE labalert
         SET status = 'Resolved',
             acknowledgedat = greatest(clock_timestamp()::timestamp, createdat)
         WHERE resultid = NEW.resultid
           AND status <> 'Resolved';
+        -- GET DIAGNOSTICS: סופר כמה התראות נסגרו
         GET DIAGNOSTICS v_resolved = ROW_COUNT;
 
+        -- [4c] UPDATE: מוריד את הסימון של הרוקח
+        -- רק אם לא נשארה למרשם עוד התראה פתוחה
         UPDATE prescription pr
         SET reviewrequired = false
         WHERE pr.prescriptioncode = v_ctx.prescriptioncode
@@ -660,6 +837,7 @@ BEGIN
         RAISE NOTICE 'Result % corrected to normal: % alert(s) resolved', NEW.resultid, v_resolved;
     END IF;
 
+    -- בטריגר שרץ אחרי השמירה אין משמעות לערך שחוזר
     RETURN NULL;                             -- AFTER trigger: the return value is ignored
 END;
 $$;
@@ -678,19 +856,30 @@ DECLARE
     v_is_legal  boolean := false;
     v_cancelled integer := 0;
 BEGIN
+    -- [4d] CASE: לפי הסטטוס הישן, לאילו סטטוסים מותר לעבור
+    -- [4g] OLD: רשומה עם הערכים הישנים של השורה
+    -- Pending: מותר להפעיל או לבטל
+    -- Active: מותר להשלים או לבטל
+    -- Completed / Cancelled: סטטוס סופי, אסור לשנות
     v_allowed := CASE OLD.status
                      WHEN 'Pending' THEN ARRAY['Active', 'Cancelled']
                      WHEN 'Active'  THEN ARRAY['Completed', 'Cancelled']
                      ELSE ARRAY[]::text[]          -- Completed and Cancelled are final
                  END;
 
+    -- [4e] FOREACH: לולאה שעוברת על הסטטוסים המותרים
+    -- [4g] NEW: רשומה עם הערכים החדשים של השורה
     FOREACH v_next IN ARRAY v_allowed LOOP
+        -- [4d] IF: אם הסטטוס החדש נמצא ברשימה, השינוי חוקי ויוצאים מהלולאה
         IF v_next = NEW.status THEN
             v_is_legal := true;
             EXIT;
         END IF;
     END LOOP;
 
+    -- [4f] RAISE EXCEPTION: השינוי לא חוקי, זורקים חריגה והעדכון מתבטל
+    -- HS001: קוד שגיאה שהמצאנו בעצמנו, כדי שיהיה אפשר לזהות דווקא אותה
+    -- HINT: מסביר למשתמש מה כן מותר
     IF NOT v_is_legal THEN
         RAISE EXCEPTION 'Illegal status change for prescription %: % -> %',
                         OLD.prescriptioncode, OLD.status, NEW.status
@@ -701,21 +890,29 @@ BEGIN
                          END;
     END IF;
 
+    -- שומר בשורה עצמה מתי הסטטוס השתנה
+    -- אפשר לשנות את השורה החדשה רק בטריגר שרץ לפני השמירה
     NEW.statuschangedat := clock_timestamp();
 
+    -- [4c] INSERT: רושם את השינוי בטבלת ההיסטוריה
     INSERT INTO prescription_status_history (prescriptioncode, oldstatus, newstatus, note)
     VALUES (OLD.prescriptioncode, OLD.status, NEW.status,
             format('%s by %s', TG_OP, current_user));
 
+    -- [4d] IF: טיפול מיוחד במקרה שהמרשם בוטל
     IF NEW.status = 'Cancelled' THEN
+        -- [4c] UPDATE: מבטל את בדיקות המעבדה שתוזמנו למרשם ועוד לא התחילו
+        -- שימו לב: זו פעולה שהטריגר מבצע, ולא מה שמפעיל אותו
         UPDATE labtest l
         SET status = 'Cancelled'
         FROM testorder o
         WHERE l.orderid = o.orderid
           AND o.prescriptioncode = OLD.prescriptioncode
           AND l.status = 'Scheduled';
+        -- GET DIAGNOSTICS: סופר כמה בדיקות בוטלו
         GET DIAGNOSTICS v_cancelled = ROW_COUNT;
 
+        -- מרשם מבוטל כבר לא צריך בדיקת רוקח
         NEW.reviewrequired := false;
         IF v_cancelled > 0 THEN
             RAISE NOTICE 'Prescription % cancelled: % scheduled monitoring test(s) cancelled too',
@@ -723,6 +920,7 @@ BEGIN
         END IF;
     END IF;
 
+    -- RETURN NEW: מאשר את העדכון, והשורה החדשה נשמרת
     RETURN NEW;
 END;
 $$;
@@ -27099,7 +27297,8 @@ COPY public.labalert (alertid, severity, message, createdat, status, acknowledge
 3880	Medium	Stage C simulated abnormal result	2026-10-03 10:30:00	Open	\N	27635	\N
 3881	High	Stage C simulated abnormal result	2026-04-15 10:30:00	Open	\N	27640	\N
 3882	Medium	Stage C simulated abnormal result	2026-02-22 10:30:00	Open	\N	27645	\N
-3883	High	Monitoring of amoxicillin (Amoxicillin 51), prescription 69888: CRP = 62.500 mg/L is abnormal. Review the dose.	2026-12-19 20:28:53.83332	Resolved	2026-12-19 20:28:54.377713	27648	69888
+3883	High	Monitoring of semaglutide (Ozempic 109), prescription 52760: GLU = 210.000 mg/dL is abnormal. Review the dose.	2026-12-28 13:41:44.045468	Open	\N	27648	52760
+3884	High	Monitoring of amoxicillin (Amoxicillin 51), prescription 69888: CRP = 62.500 mg/L is abnormal. Review the dose.	2026-12-28 13:41:44.64337	Resolved	2026-12-28 13:41:44.803854	27649	69888
 \.
 
 
@@ -61998,7 +62197,7 @@ COPY public.labtest (labtestid, status, performedlocation, scheduledat, starteda
 34384	Scheduled	Central Laboratory	2026-12-02 09:00:00	\N	\N	6950	3	\N
 34385	Scheduled	Central Laboratory	2026-12-02 11:00:00	\N	\N	6951	5	\N
 34386	Scheduled	Central Laboratory	2026-12-02 11:00:00	\N	\N	6951	2	\N
-34387	Scheduled	Central Laboratory	2026-12-02 11:00:00	\N	\N	6952	1	\N
+34387	Completed	Central Laboratory	2026-12-01 12:00:00	2026-12-01 12:00:00	2026-12-01 13:00:00	6952	1	1
 34367	Cancelled	Central Laboratory	2026-12-02 09:00:00	\N	\N	6941	9	\N
 34368	Cancelled	Central Laboratory	2026-12-02 09:00:00	\N	\N	6941	11	\N
 34369	Cancelled	Central Laboratory	2026-12-02 09:00:00	\N	\N	6941	3	\N
@@ -67266,7 +67465,6 @@ COPY public.prescription (prescriptioncode, dateissued, doseinstructions, quanti
 50662	2026-08-01	Take 1 tablet twice a day with food	20	Urgent	Cancelled	6317	1024	3178	961	\N	f
 50663	2026-08-09	Inject 10 units subcutaneously before bedtime	15	Emergency	Cancelled	\N	1194	3027	573	\N	f
 50664	2026-02-04	Take 1 tablet as needed for pain	16	Urgent	Pending	9031	1411	3224	534	\N	f
-50665	2026-12-01	Apply thin layer on affected area 3 times daily	24	Emergency	Pending	\N	1375	3427	905	\N	f
 50666	2026-09-15	Apply thin layer on affected area 3 times daily	16	Routine	Pending	19053	1193	3040	657	\N	f
 50667	2026-10-09	Take 1 tablet twice a day with food	23	Urgent	Pending	\N	1355	3353	804	\N	f
 50668	2026-04-01	Take 1 tablet twice a day with food	5	Emergency	Pending	\N	1146	3455	584	\N	f
@@ -69355,7 +69553,6 @@ COPY public.prescription (prescriptioncode, dateissued, doseinstructions, quanti
 52757	2026-03-21	Inject 10 units subcutaneously before bedtime	20	Emergency	Cancelled	\N	1326	3185	983	\N	f
 52758	2026-11-13	Apply thin layer on affected area 3 times daily	19	Emergency	Completed	\N	1093	3472	597	\N	f
 52759	2026-07-11	Inject 10 units subcutaneously before bedtime	9	Emergency	Completed	\N	1391	3123	891	\N	f
-52760	2026-11-08	Take 1 capsule every 8 hours	30	Routine	Active	11821	1308	3481	915	\N	f
 52761	2026-07-01	Take 1 capsule every 8 hours	20	Routine	Completed	\N	1129	3400	763	\N	f
 52762	2026-11-20	Inject 10 units subcutaneously before bedtime	12	Urgent	Completed	14423	1381	3331	929	\N	f
 52763	2026-07-04	Take 1 tablet as needed for pain	19	Emergency	Pending	1408	1119	3258	516	\N	f
@@ -86570,7 +86767,9 @@ COPY public.prescription (prescriptioncode, dateissued, doseinstructions, quanti
 50003	2026-11-24	Take 1 tablet as needed for pain	10	Urgent	Active	\N	1005	3076	739	\N	f
 50005	2026-06-26	Inject 10 units subcutaneously before bedtime	18	Routine	Active	\N	1008	3303	609	\N	f
 50028	2026-05-11	Inject 10 units subcutaneously before bedtime	14	Emergency	Active	13612	1228	3328	857	\N	f
-50472	2026-09-05	Take 1 tablet twice a day with food	5	Urgent	Cancelled	\N	1284	3313	944	2026-12-19 20:28:53.628319	f
+52760	2026-11-08	Take 1 capsule every 8 hours	30	Routine	Active	11821	1308	3481	915	\N	t
+50665	2026-12-01	Apply thin layer on affected area 3 times daily	24	Emergency	Active	\N	1375	3427	905	2026-12-28 13:41:44.61246	f
+50472	2026-09-05	Take 1 tablet twice a day with food	5	Urgent	Cancelled	\N	1284	3313	944	2026-12-28 13:41:44.627835	f
 69888	2026-01-19	Take 1 capsule every 8 hours	9	Routine	Active	\N	1050	3126	622	\N	f
 \.
 
@@ -86580,7 +86779,8 @@ COPY public.prescription (prescriptioncode, dateissued, doseinstructions, quanti
 --
 
 COPY public.prescription_status_history (historyid, prescriptioncode, oldstatus, newstatus, changedat, changedby, note) FROM stdin;
-1	50472	Active	Cancelled	2026-12-19 20:28:53.625578	staged	UPDATE by staged
+1	50665	Pending	Active	2026-12-28 13:41:44.421045	staged	UPDATE by staged
+2	50472	Active	Cancelled	2026-12-28 13:41:44.626512	staged	UPDATE by staged
 \.
 
 
@@ -86589,9 +86789,9 @@ COPY public.prescription_status_history (historyid, prescriptioncode, oldstatus,
 --
 
 COPY public.program_run_log (runid, programname, asofdate, startedat, finishedat, rowsaffected, details) FROM stdin;
-1	pr_generate_monitoring_orders	2026-12-01	2026-12-19 20:28:52.321912	2026-12-19 20:28:52.48842	305	ward=Cardiology orders=95 tests=210 skipped=0 stale_cancelled=0 by_priority={"STAT": 75, "Urgent": 18, "Routine": 2}
-2	pr_pharmacy_stock_maintenance	2026-12-01	2026-12-19 20:28:53.236147	2026-12-19 20:28:53.404476	522	horizon=60 checked=500 flagged=51 new_requests=22 withdrawn=0 written_off=0
-3	pr_pharmacy_stock_maintenance	2026-12-01	2026-12-19 20:28:54.609062	2026-12-19 20:28:54.959528	500	horizon=60 checked=500 flagged=51 new_requests=0 withdrawn=0 written_off=0
+1	pr_generate_monitoring_orders	2026-12-01	2026-12-28 13:41:44.185536	2026-12-28 13:41:44.265763	305	ward=Cardiology orders=95 tests=210 skipped=0 stale_cancelled=0 by_priority={"STAT": 75, "Urgent": 18, "Routine": 2}
+2	pr_pharmacy_stock_maintenance	2026-12-01	2026-12-28 13:41:44.508483	2026-12-28 13:41:44.605121	522	horizon=60 checked=500 flagged=51 new_requests=22 withdrawn=0 written_off=0
+3	pr_pharmacy_stock_maintenance	2026-12-01	2026-12-28 13:41:44.817243	2026-12-28 13:41:44.919958	500	horizon=60 checked=500 flagged=51 new_requests=0 withdrawn=0 written_off=0
 \.
 
 
@@ -121611,7 +121811,8 @@ COPY public.testresult (resultid, numericvalue, textvalue, unit, resultedat, isa
 27645	22.000	\N	mg/L	2026-02-22 10:30:00	t	34175
 27646	95.000	\N	mg/dL	2026-08-23 10:30:00	f	34176
 27647	4.100	\N	mmol/L	2026-08-23 10:30:00	f	34177
-27648	6.000	\N	\N	2026-12-02 10:30:00	f	34184
+27648	210.000	\N	\N	2026-12-01 14:00:00	t	34387
+27649	6.000	\N	\N	2026-12-02 10:30:00	f	34184
 \.
 
 
@@ -122169,7 +122370,7 @@ SELECT pg_catalog.setval('public.doctor_doctorid_seq', 1000, true);
 -- Name: labalert_alertid_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.labalert_alertid_seq', 3883, true);
+SELECT pg_catalog.setval('public.labalert_alertid_seq', 3884, true);
 
 
 --
@@ -122197,7 +122398,7 @@ SELECT pg_catalog.setval('public.patient_patientid_seq', 3500, true);
 -- Name: prescription_status_history_historyid_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.prescription_status_history_historyid_seq', 1, true);
+SELECT pg_catalog.setval('public.prescription_status_history_historyid_seq', 2, true);
 
 
 --
@@ -122232,7 +122433,7 @@ SELECT pg_catalog.setval('public.testorder_orderid_seq', 6952, true);
 -- Name: testresult_resultid_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.testresult_resultid_seq', 27648, true);
+SELECT pg_catalog.setval('public.testresult_resultid_seq', 27649, true);
 
 
 --
@@ -122837,5 +123038,5 @@ ALTER TABLE ONLY public.testorder
 -- PostgreSQL database dump complete
 --
 
-\unrestrict aGQdoBVWcknPLw0Afc0dfmrOh7h0RDupot57W7TCSz86DiXz7ZOzCZ4waLKQEza
+\unrestrict 6uI7LgJtZf3H6pmwXrMF7kZHCgMHbd0FYJpWjuLVIxMjIlbMWIbZ9d5ohKm748n
 

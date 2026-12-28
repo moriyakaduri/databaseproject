@@ -1,33 +1,33 @@
-psql:Proof_Exceptions.sql:13: NOTICE:  Function 1 rejected the call. SQLSTATE 22023: Unknown ward type "Kardiology" | HINT: Valid ward types: Cardiology, Dialysis, Emergency, Gastroenterology, Geriatrics, ICU, Imaging and Radiology, Internal Medicine A, Internal Medicine B, Laboratories, Maternity, Neurology, Oncology, Ophthalmology, Orthopedics, Pediatrics, Plastic Surgery, Psychiatry, Rehabilitation, Surgery
+psql:Proof_Exceptions.sql:25: NOTICE:  Function 1 rejected the call. SQLSTATE 22023: Unknown ward type "Kardiology" | HINT: Valid ward types: Cardiology, Dialysis, Emergency, Gastroenterology, Geriatrics, ICU, Imaging and Radiology, Internal Medicine A, Internal Medicine B, Laboratories, Maternity, Neurology, Oncology, Ophthalmology, Orthopedics, Pediatrics, Plastic Surgery, Psychiatry, Rehabilitation, Surgery
 DO
-psql:Proof_Exceptions.sql:23: NOTICE:  Function 2 rejected the call. SQLSTATE P0002: Stock batch 99999 does not exist
+psql:Proof_Exceptions.sql:36: NOTICE:  Function 2 rejected the call. SQLSTATE P0002: Stock batch 99999 does not exist
 DO
-psql:Proof_Exceptions.sql:33: NOTICE:  Procedure 1 rejected the call: p_max_orders must be a positive number, got 0 | HINT: Example: CALL pr_generate_monitoring_orders(DATE '2026-12-01', 50, NULL, NULL, NULL, NULL);
+psql:Proof_Exceptions.sql:47: NOTICE:  Procedure 1 rejected the call: p_max_orders must be a positive number, got 0 | HINT: Example: CALL pr_generate_monitoring_orders(DATE '2026-12-01', 50, NULL, NULL, NULL, NULL);
 DO
-psql:Proof_Exceptions.sql:42: NOTICE:  Batch 58: an open request already exists, quantity kept at the larger value
-psql:Proof_Exceptions.sql:42: NOTICE:  Batch 65: an open request already exists, quantity kept at the larger value
-psql:Proof_Exceptions.sql:42: NOTICE:  Batch 79: an open request already exists, quantity kept at the larger value
-psql:Proof_Exceptions.sql:42: NOTICE:  Batch 83: an open request already exists, quantity kept at the larger value
-psql:Proof_Exceptions.sql:42: NOTICE:  Batch 86: an open request already exists, quantity kept at the larger value
-psql:Proof_Exceptions.sql:42: NOTICE:  Batch 124: an open request already exists, quantity kept at the larger value
-psql:Proof_Exceptions.sql:42: NOTICE:  Batch 129: an open request already exists, quantity kept at the larger value
-psql:Proof_Exceptions.sql:42: NOTICE:  Batch 145: an open request already exists, quantity kept at the larger value
-psql:Proof_Exceptions.sql:42: NOTICE:  Batch 154: an open request already exists, quantity kept at the larger value
-psql:Proof_Exceptions.sql:42: NOTICE:  Batch 162: an open request already exists, quantity kept at the larger value
-psql:Proof_Exceptions.sql:42: NOTICE:  Batch 170: an open request already exists, quantity kept at the larger value
-psql:Proof_Exceptions.sql:42: NOTICE:  Batch 180: an open request already exists, quantity kept at the larger value
-psql:Proof_Exceptions.sql:42: NOTICE:  Batch 213: an open request already exists, quantity kept at the larger value
-psql:Proof_Exceptions.sql:42: NOTICE:  Batch 273: an open request already exists, quantity kept at the larger value
-psql:Proof_Exceptions.sql:42: NOTICE:  Batch 328: an open request already exists, quantity kept at the larger value
-psql:Proof_Exceptions.sql:42: NOTICE:  Batch 349: an open request already exists, quantity kept at the larger value
-psql:Proof_Exceptions.sql:42: NOTICE:  Batch 357: an open request already exists, quantity kept at the larger value
-psql:Proof_Exceptions.sql:42: NOTICE:  Batch 421: an open request already exists, quantity kept at the larger value
-psql:Proof_Exceptions.sql:42: NOTICE:  Batch 425: an open request already exists, quantity kept at the larger value
-psql:Proof_Exceptions.sql:42: NOTICE:  Batch 441: an open request already exists, quantity kept at the larger value
-psql:Proof_Exceptions.sql:42: NOTICE:  Batch 470: an open request already exists, quantity kept at the larger value
-psql:Proof_Exceptions.sql:42: NOTICE:  Batch 500: an open request already exists, quantity kept at the larger value
-psql:Proof_Exceptions.sql:42: NOTICE:  pr_pharmacy_stock_maintenance: 500 batch(es) checked, 51 flagged, 0 new request(s), 0 withdrawn, 0 unit(s) written off
-psql:Proof_Exceptions.sql:42: NOTICE:  Second run: 0 new request(s) (expected 0, duplicates were caught)
+psql:Proof_Exceptions.sql:58: NOTICE:  Batch 58: an open request already exists, quantity kept at the larger value
+psql:Proof_Exceptions.sql:58: NOTICE:  Batch 65: an open request already exists, quantity kept at the larger value
+psql:Proof_Exceptions.sql:58: NOTICE:  Batch 79: an open request already exists, quantity kept at the larger value
+psql:Proof_Exceptions.sql:58: NOTICE:  Batch 83: an open request already exists, quantity kept at the larger value
+psql:Proof_Exceptions.sql:58: NOTICE:  Batch 86: an open request already exists, quantity kept at the larger value
+psql:Proof_Exceptions.sql:58: NOTICE:  Batch 124: an open request already exists, quantity kept at the larger value
+psql:Proof_Exceptions.sql:58: NOTICE:  Batch 129: an open request already exists, quantity kept at the larger value
+psql:Proof_Exceptions.sql:58: NOTICE:  Batch 145: an open request already exists, quantity kept at the larger value
+psql:Proof_Exceptions.sql:58: NOTICE:  Batch 154: an open request already exists, quantity kept at the larger value
+psql:Proof_Exceptions.sql:58: NOTICE:  Batch 162: an open request already exists, quantity kept at the larger value
+psql:Proof_Exceptions.sql:58: NOTICE:  Batch 170: an open request already exists, quantity kept at the larger value
+psql:Proof_Exceptions.sql:58: NOTICE:  Batch 180: an open request already exists, quantity kept at the larger value
+psql:Proof_Exceptions.sql:58: NOTICE:  Batch 213: an open request already exists, quantity kept at the larger value
+psql:Proof_Exceptions.sql:58: NOTICE:  Batch 273: an open request already exists, quantity kept at the larger value
+psql:Proof_Exceptions.sql:58: NOTICE:  Batch 328: an open request already exists, quantity kept at the larger value
+psql:Proof_Exceptions.sql:58: NOTICE:  Batch 349: an open request already exists, quantity kept at the larger value
+psql:Proof_Exceptions.sql:58: NOTICE:  Batch 357: an open request already exists, quantity kept at the larger value
+psql:Proof_Exceptions.sql:58: NOTICE:  Batch 421: an open request already exists, quantity kept at the larger value
+psql:Proof_Exceptions.sql:58: NOTICE:  Batch 425: an open request already exists, quantity kept at the larger value
+psql:Proof_Exceptions.sql:58: NOTICE:  Batch 441: an open request already exists, quantity kept at the larger value
+psql:Proof_Exceptions.sql:58: NOTICE:  Batch 470: an open request already exists, quantity kept at the larger value
+psql:Proof_Exceptions.sql:58: NOTICE:  Batch 500: an open request already exists, quantity kept at the larger value
+psql:Proof_Exceptions.sql:58: NOTICE:  pr_pharmacy_stock_maintenance: 500 batch(es) checked, 51 flagged, 0 new request(s), 0 withdrawn, 0 unit(s) written off
+psql:Proof_Exceptions.sql:58: NOTICE:  Second run: 0 new request(s) (expected 0, duplicates were caught)
 DO
  open_requests | rechecked_requests 
 ---------------+--------------------

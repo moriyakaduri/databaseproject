@@ -1,24 +1,26 @@
-psql:Main1_LabMonitoringRun.sql:63: NOTICE:  === Main 1: lab monitoring run for Cardiology as of 2026-12-01 ===
-psql:Main1_LabMonitoringRun.sql:63: NOTICE:    Due within horizon / NotOrdered: 3 test(s)
-psql:Main1_LabMonitoringRun.sql:63: NOTICE:    Overdue / NotOrdered: 207 test(s)
-psql:Main1_LabMonitoringRun.sql:63: NOTICE:  Monitoring worklist as of 2026-12-01 (Cardiology): 210 test(s) to order, 0 already ordered
-psql:Main1_LabMonitoringRun.sql:63: NOTICE:  1. prescription 65641 | Nitzan Tzur | epinephrine -> GLU | due 2026-01-10 | 325 days late | STAT
-psql:Main1_LabMonitoringRun.sql:63: NOTICE:  2. prescription 65641 | Nitzan Tzur | epinephrine -> K | due 2026-01-10 | 325 days late | STAT
-psql:Main1_LabMonitoringRun.sql:63: NOTICE:  3. prescription 51996 | Ron Mizrahi | epinephrine -> GLU | due 2026-01-21 | 314 days late | STAT
-psql:Main1_LabMonitoringRun.sql:63: NOTICE:  4. prescription 51996 | Ron Mizrahi | epinephrine -> K | due 2026-01-21 | 314 days late | STAT
-psql:Main1_LabMonitoringRun.sql:63: NOTICE:  5. prescription 68059 | Nofar Kadosh | epinephrine -> GLU | due 2026-01-24 | 311 days late | STAT
-psql:Main1_LabMonitoringRun.sql:63: NOTICE:  6. prescription 68059 | Nofar Kadosh | epinephrine -> K | due 2026-01-24 | 311 days late | STAT
-psql:Main1_LabMonitoringRun.sql:63: NOTICE:  7. prescription 69888 | Noa Shneor | amoxicillin -> CRP | due 2026-02-02 | 302 days late | STAT
-psql:Main1_LabMonitoringRun.sql:63: NOTICE:  8. prescription 69888 | Noa Shneor | amoxicillin -> WBC | due 2026-02-02 | 302 days late | STAT
-psql:Main1_LabMonitoringRun.sql:63: NOTICE:  9. prescription 61780 | Yarden Eliyahu | epinephrine -> GLU | due 2026-02-04 | 300 days late | STAT
-psql:Main1_LabMonitoringRun.sql:63: NOTICE:  10. prescription 61780 | Yarden Eliyahu | epinephrine -> K | due 2026-02-04 | 300 days late | STAT
-psql:Main1_LabMonitoringRun.sql:63: NOTICE:  Tests waiting to be ordered: 210
-psql:Main1_LabMonitoringRun.sql:63: NOTICE:  pr_generate_monitoring_orders: 95 order(s), 210 test(s), 0 skipped, priorities {"STAT": 75, "Urgent": 18, "Routine": 2}
-psql:Main1_LabMonitoringRun.sql:63: NOTICE:    Due within horizon / Ordered: 3 test(s)
-psql:Main1_LabMonitoringRun.sql:63: NOTICE:    Overdue / Ordered: 207 test(s)
-psql:Main1_LabMonitoringRun.sql:63: NOTICE:  Monitoring worklist as of 2026-12-01 (Cardiology): 0 test(s) to order, 210 already ordered
-psql:Main1_LabMonitoringRun.sql:63: NOTICE:  Before: 210 | orders opened: 95 | tests scheduled: 210 | skipped: 0 | after: 0
-psql:Main1_LabMonitoringRun.sql:63: NOTICE:  Check passed: the worklist shrank by exactly the number of scheduled tests.
+psql:Main1_LabMonitoringRun.sql:182: NOTICE:  === Main 1: lab monitoring run for Cardiology as of 2026-12-01 ===
+psql:Main1_LabMonitoringRun.sql:182: NOTICE:    Due within horizon / NotOrdered: 3 test(s)
+psql:Main1_LabMonitoringRun.sql:182: NOTICE:    Overdue / NotOrdered: 207 test(s)
+psql:Main1_LabMonitoringRun.sql:182: NOTICE:  Monitoring worklist as of 2026-12-01 (Cardiology): 210 test(s) to order, 0 already ordered
+psql:Main1_LabMonitoringRun.sql:182: NOTICE:  1. prescription 65641 | Nitzan Tzur | epinephrine -> GLU | due 2026-01-10 | 325 days late | STAT
+psql:Main1_LabMonitoringRun.sql:182: NOTICE:  2. prescription 65641 | Nitzan Tzur | epinephrine -> K | due 2026-01-10 | 325 days late | STAT
+psql:Main1_LabMonitoringRun.sql:182: NOTICE:  3. prescription 51996 | Ron Mizrahi | epinephrine -> GLU | due 2026-01-21 | 314 days late | STAT
+psql:Main1_LabMonitoringRun.sql:182: NOTICE:  4. prescription 51996 | Ron Mizrahi | epinephrine -> K | due 2026-01-21 | 314 days late | STAT
+psql:Main1_LabMonitoringRun.sql:182: NOTICE:  5. prescription 68059 | Nofar Kadosh | epinephrine -> GLU | due 2026-01-24 | 311 days late | STAT
+psql:Main1_LabMonitoringRun.sql:182: NOTICE:  6. prescription 68059 | Nofar Kadosh | epinephrine -> K | due 2026-01-24 | 311 days late | STAT
+psql:Main1_LabMonitoringRun.sql:182: NOTICE:  7. prescription 69888 | Noa Shneor | amoxicillin -> CRP | due 2026-02-02 | 302 days late | STAT
+psql:Main1_LabMonitoringRun.sql:182: NOTICE:  8. prescription 69888 | Noa Shneor | amoxicillin -> WBC | due 2026-02-02 | 302 days late | STAT
+psql:Main1_LabMonitoringRun.sql:182: NOTICE:  9. prescription 61780 | Yarden Eliyahu | epinephrine -> GLU | due 2026-02-04 | 300 days late | STAT
+psql:Main1_LabMonitoringRun.sql:182: NOTICE:  10. prescription 61780 | Yarden Eliyahu | epinephrine -> K | due 2026-02-04 | 300 days late | STAT
+psql:Main1_LabMonitoringRun.sql:182: NOTICE:  Tests waiting to be ordered: 210
+psql:Main1_LabMonitoringRun.sql:182: NOTICE:  pr_generate_monitoring_orders: 95 order(s), 210 test(s), 0 skipped, priorities {"STAT": 75, "Urgent": 18, "Routine": 2}
+psql:Main1_LabMonitoringRun.sql:182: NOTICE:    Due within horizon / Ordered: 3 test(s)
+psql:Main1_LabMonitoringRun.sql:182: NOTICE:    Overdue / Ordered: 207 test(s)
+psql:Main1_LabMonitoringRun.sql:182: NOTICE:  Monitoring worklist as of 2026-12-01 (Cardiology): 0 test(s) to order, 210 already ordered
+psql:Main1_LabMonitoringRun.sql:182: NOTICE:  Before: 210 | orders opened: 95 | tests scheduled: 210 | skipped: 0 | after: 0
+psql:Main1_LabMonitoringRun.sql:182: NOTICE:  Check passed: the worklist shrank by exactly the number of scheduled tests.
+psql:Main1_LabMonitoringRun.sql:182: NOTICE:  Alert 3883 (High) opened for prescription 52760
+psql:Main1_LabMonitoringRun.sql:182: NOTICE:  Trigger 2 fired: alert 3883 | High | Open | Monitoring of semaglutide (Ozempic 109), prescription 52760: GLU = 210.000 mg/dL is abnormal. Review the dose.
 DO
  orderid | priority | prescriptioncode | patientid |        tests        |    scheduled_for    |                                                 notes                                                  
 ---------+----------+------------------+-----------+---------------------+---------------------+--------------------------------------------------------------------------------------------------------

@@ -1,17 +1,17 @@
 BEGIN
-psql:Proof_ExpiredStock.sql:6: NOTICE:  Batch 58: an open request already exists, quantity kept at the larger value
-psql:Proof_ExpiredStock.sql:6: NOTICE:  Batch 65: an open request already exists, quantity kept at the larger value
-psql:Proof_ExpiredStock.sql:6: NOTICE:  Batch 86: an open request already exists, quantity kept at the larger value
-psql:Proof_ExpiredStock.sql:6: NOTICE:  Batch 124: an open request already exists, quantity kept at the larger value
-psql:Proof_ExpiredStock.sql:6: NOTICE:  Batch 129: an open request already exists, quantity kept at the larger value
-psql:Proof_ExpiredStock.sql:6: NOTICE:  Batch 145: an open request already exists, quantity kept at the larger value
-psql:Proof_ExpiredStock.sql:6: NOTICE:  Batch 162: an open request already exists, quantity kept at the larger value
-psql:Proof_ExpiredStock.sql:6: NOTICE:  Batch 170: an open request already exists, quantity kept at the larger value
-psql:Proof_ExpiredStock.sql:6: NOTICE:  Batch 328: an open request already exists, quantity kept at the larger value
-psql:Proof_ExpiredStock.sql:6: NOTICE:  Batch 349: an open request already exists, quantity kept at the larger value
-psql:Proof_ExpiredStock.sql:6: NOTICE:  Batch 357: an open request already exists, quantity kept at the larger value
-psql:Proof_ExpiredStock.sql:6: NOTICE:  Batch 441: an open request already exists, quantity kept at the larger value
-psql:Proof_ExpiredStock.sql:6: NOTICE:  pr_pharmacy_stock_maintenance: 500 batch(es) checked, 73 flagged, 22 new request(s), 10 withdrawn, 5024 unit(s) written off
+psql:Proof_ExpiredStock.sql:16: NOTICE:  Batch 58: an open request already exists, quantity kept at the larger value
+psql:Proof_ExpiredStock.sql:16: NOTICE:  Batch 65: an open request already exists, quantity kept at the larger value
+psql:Proof_ExpiredStock.sql:16: NOTICE:  Batch 86: an open request already exists, quantity kept at the larger value
+psql:Proof_ExpiredStock.sql:16: NOTICE:  Batch 124: an open request already exists, quantity kept at the larger value
+psql:Proof_ExpiredStock.sql:16: NOTICE:  Batch 129: an open request already exists, quantity kept at the larger value
+psql:Proof_ExpiredStock.sql:16: NOTICE:  Batch 145: an open request already exists, quantity kept at the larger value
+psql:Proof_ExpiredStock.sql:16: NOTICE:  Batch 162: an open request already exists, quantity kept at the larger value
+psql:Proof_ExpiredStock.sql:16: NOTICE:  Batch 170: an open request already exists, quantity kept at the larger value
+psql:Proof_ExpiredStock.sql:16: NOTICE:  Batch 328: an open request already exists, quantity kept at the larger value
+psql:Proof_ExpiredStock.sql:16: NOTICE:  Batch 349: an open request already exists, quantity kept at the larger value
+psql:Proof_ExpiredStock.sql:16: NOTICE:  Batch 357: an open request already exists, quantity kept at the larger value
+psql:Proof_ExpiredStock.sql:16: NOTICE:  Batch 441: an open request already exists, quantity kept at the larger value
+psql:Proof_ExpiredStock.sql:16: NOTICE:  pr_pharmacy_stock_maintenance: 500 batch(es) checked, 73 flagged, 22 new request(s), 10 withdrawn, 5024 unit(s) written off
  p_checked | p_flagged | p_reorders | p_written_off 
 -----------+-----------+------------+---------------
        500 |        73 |         22 |          5024

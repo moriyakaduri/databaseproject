@@ -14,4 +14,4 @@
 == Proof_ExpiredStock.sql
 (12 rows)
 
-psql:TestPrograms.sql:123: NOTICE:  PASS: 12 of 12 Stage D checks
+psql:TestPrograms.sql:171: NOTICE:  PASS: 12 of 12 Stage D checks

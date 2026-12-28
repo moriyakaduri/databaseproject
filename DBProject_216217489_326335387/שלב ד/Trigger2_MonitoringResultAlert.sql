@@ -1,3 +1,21 @@
+-- ====================================================================
+-- [2] Trigger2_MonitoringResultAlert.sql: טריגר שני
+-- ====================================================================
+-- AFTER INSERT OR UPDATE: רץ אחרי הוספה וגם אחרי עדכון של תוצאת בדיקה
+-- מה הוא עושה
+--   אם הגיעה תוצאה חריגה לבדיקה של מרשם
+--   הוא פותח התראה ומסמן שהרוקח צריך לבדוק את המרשם
+--   אם התוצאה תוקנה לתקינה, הוא סוגר את ההתראה ומוריד את הסימון
+-- מבנה הקובץ
+--   CREATE FUNCTION: פונקציית הטריגר, מה לעשות
+--   CREATE TRIGGER: הטריגר עצמו, מתי לעשות (בסוף הקובץ)
+-- אילו דרישות יש כאן (אפשר לחפש את הסימון בקובץ)
+--   [4a]: סמן מרומז
+--   [4c]: פקודות שמשנות נתונים
+--   [4d]: הסתעפויות
+--   [4g]: רשומות
+-- ====================================================================
+
 -- Trigger 2 (AFTER INSERT OR UPDATE): trg_monitoring_result_alert on testresult
 -- A cross-wing trigger. When a lab result arrives for a test that monitors a
 -- prescription (testorder.prescriptioncode is set):
@@ -15,17 +33,21 @@ RETURNS trigger
 LANGUAGE plpgsql
 AS $$
 DECLARE
+    -- [4g] record: רשומה שתחזיק את כל הפרטים על הבדיקה, המרשם והתרופה
     v_ctx      record;
     v_severity varchar(20);
     v_alertid  integer;
     v_resolved integer := 0;
 BEGIN
+    -- [4a] SELECT ... INTO: סמן מרומז שממלא את הרשומה
+    -- [4] מחבר טבלאות משני האגפים, המעבדה ובית המרקחת
     SELECT o.prescriptioncode,
            pr.status AS rx_status,
            t.testcode,
            coalesce(NEW.unit, t.defaultunit) AS unit,
            a.ingredientname,
            m.medname,
+           -- [4d] CASE: קובע את סוג התרופה, מיוחדת, בקירור או רגילה
            CASE WHEN s.medicationcode IS NOT NULL THEN 'Special'
                 WHEN f.medicationcode IS NOT NULL THEN 'Fridge'
                 ELSE 'Regular' END AS medication_type
@@ -40,23 +62,32 @@ BEGIN
     LEFT JOIN fridgemed f    ON f.medicationcode = m.medicationcode
     WHERE l.labtestid = NEW.labtestid;
 
+    -- [4d] IF NOT FOUND: לא נמצאה שורה, כלומר הבדיקה לא קשורה למרשם
+    -- במקרה כזה הטריגר לא עושה כלום
     IF NOT FOUND THEN
         RETURN NULL;                         -- not a monitoring test
     END IF;
 
+    -- [4d] IF: התוצאה חריגה, והיא חדשה או שקודם היא הייתה תקינה
+    -- TG_OP: משתנה שאומר איזו פעולה הפעילה את הטריגר
     IF NEW.isabnormal AND (TG_OP = 'INSERT' OR NOT OLD.isabnormal) THEN
+        -- [4d] CASE: חומרת ההתראה לפי סוג התרופה
         v_severity := CASE v_ctx.medication_type
                           WHEN 'Special' THEN 'Critical'
                           WHEN 'Fridge'  THEN 'High'
                           ELSE 'Medium'
                       END;
+        -- אם המטופל עדיין לוקח את התרופה, החומרה עולה
         IF v_ctx.rx_status = 'Active' AND v_severity = 'Medium' THEN
             v_severity := 'High';            -- the patient is still taking the drug
         END IF;
 
+        -- בודק שאין כבר התראה פתוחה על אותה תוצאה
         IF EXISTS (SELECT 1 FROM labalert WHERE resultid = NEW.resultid AND status <> 'Resolved') THEN
             RAISE NOTICE 'Result % already has an open alert', NEW.resultid;
         ELSE
+            -- [4c] INSERT: פותח התראה חדשה שמצביעה על התוצאה ועל המרשם
+            -- RETURNING ... INTO: שומר את מספר ההתראה כדי להדפיס אותו
             INSERT INTO labalert (severity, message, status, resultid, prescriptioncode)
             VALUES (v_severity,
                     format('Monitoring of %s (%s), prescription %s: %s = %s %s is abnormal. Review the dose.',
@@ -68,20 +99,26 @@ BEGIN
         END IF;
 
         IF v_ctx.rx_status = 'Active' THEN
+            -- [4c] UPDATE: מסמן שהרוקח צריך לבדוק את המרשם
             UPDATE prescription
             SET reviewrequired = true
             WHERE prescriptioncode = v_ctx.prescriptioncode
               AND NOT reviewrequired;
         END IF;
 
+    -- [4d] ELSIF: התוצאה עודכנה מחריגה לתקינה
     ELSIF TG_OP = 'UPDATE' AND OLD.isabnormal AND NOT NEW.isabnormal THEN
+        -- [4c] UPDATE: סוגר את ההתראות של התוצאה הזו
         UPDATE labalert
         SET status = 'Resolved',
             acknowledgedat = greatest(clock_timestamp()::timestamp, createdat)
         WHERE resultid = NEW.resultid
           AND status <> 'Resolved';
+        -- GET DIAGNOSTICS: סופר כמה התראות נסגרו
         GET DIAGNOSTICS v_resolved = ROW_COUNT;
 
+        -- [4c] UPDATE: מוריד את הסימון של הרוקח
+        -- רק אם לא נשארה למרשם עוד התראה פתוחה
         UPDATE prescription pr
         SET reviewrequired = false
         WHERE pr.prescriptioncode = v_ctx.prescriptioncode
@@ -93,11 +130,18 @@ BEGIN
         RAISE NOTICE 'Result % corrected to normal: % alert(s) resolved', NEW.resultid, v_resolved;
     END IF;
 
+    -- בטריגר שרץ אחרי השמירה אין משמעות לערך שחוזר
     RETURN NULL;                             -- AFTER trigger: the return value is ignored
 END;
 $$;
 
+-- מוחק את הטריגר אם הוא קיים, כדי שאפשר יהיה להריץ את הקובץ שוב
 DROP TRIGGER IF EXISTS trg_monitoring_result_alert ON testresult;
+-- CREATE TRIGGER: כאן מגדירים מתי הטריגר רץ
+-- AFTER INSERT: אחרי שנוספה תוצאה חדשה
+-- OR UPDATE OF isabnormal: או אחרי עדכון של העמודה שאומרת אם התוצאה חריגה
+-- למה אחרי ולא לפני: ההתראה מצביעה על התוצאה, ולכן היא חייבת להישמר קודם
+-- FOR EACH ROW: פעם אחת לכל שורה
 CREATE TRIGGER trg_monitoring_result_alert
     AFTER INSERT OR UPDATE OF isabnormal ON testresult
     FOR EACH ROW

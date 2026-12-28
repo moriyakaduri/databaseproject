@@ -1,15 +1,16 @@
-psql:Main2_PharmacyStockRun.sql:59: NOTICE:  === Main 2: pharmacy stock run as of 2026-12-01, horizon 60 days ===
-psql:Main2_PharmacyStockRun.sql:59: NOTICE:  1. batch 86 (Cetirizine 100 500mg, Lorazepam 45 1g, Ozempic 137 500mg) | stock 21 / min 14 | 1.19 per day | 17.6 days of cover | in 60 days: 0 | Reorder | order 70
-psql:Main2_PharmacyStockRun.sql:59: NOTICE:  2. batch 441 (Infliximab 111 250mg, Optalgin 48 50mg) | stock 36 / min 23 | 1.14 per day | 31.6 days of cover | in 60 days: 0 | Reorder | order 60
-psql:Main2_PharmacyStockRun.sql:59: NOTICE:  3. batch 421 (Oxycodone 17 10mg, Ritalin 145 1g) | stock 70 / min 18 | 2.01 per day | 34.8 days of cover | in 60 days: 0 | Reorder | order 70
-psql:Main2_PharmacyStockRun.sql:59: NOTICE:  4. batch 162 (Epinephrine 76 1g, Ibuprofen 190 1g, Ozempic 93 250mg) | stock 54 / min 31 | 1.33 per day | 40.6 days of cover | in 60 days: 0 | Reorder | order 60
-psql:Main2_PharmacyStockRun.sql:59: NOTICE:  5. batch 124 (Hepatitis B Vaccine 1 10mg, Trastuzumab 18 20mg) | stock 34 / min 35 | 0.81 per day | 42.0 days of cover | in 60 days: 0 | Critical | order 50
-psql:Main2_PharmacyStockRun.sql:59: NOTICE:  pr_pharmacy_stock_maintenance: 500 batch(es) checked, 51 flagged, 22 new request(s), 0 withdrawn, 0 unit(s) written off
-psql:Main2_PharmacyStockRun.sql:59: NOTICE:    Available   : 449 batch(es), 124030 unit(s)
-psql:Main2_PharmacyStockRun.sql:59: NOTICE:    ExpiringSoon: 29 batch(es), 7159 unit(s)
-psql:Main2_PharmacyStockRun.sql:59: NOTICE:    Reorder     : 18 batch(es), 884 unit(s)
-psql:Main2_PharmacyStockRun.sql:59: NOTICE:    Critical    : 4 batch(es), 123 unit(s)
-psql:Main2_PharmacyStockRun.sql:59: NOTICE:  Checked 500, flagged 51, new purchase requests 22, units written off 0
+psql:Main2_PharmacyStockRun.sql:160: NOTICE:  === Main 2: pharmacy stock run as of 2026-12-01, horizon 60 days ===
+psql:Main2_PharmacyStockRun.sql:160: NOTICE:  1. batch 86 (Cetirizine 100 500mg, Lorazepam 45 1g, Ozempic 137 500mg) | stock 21 / min 14 | 1.19 per day | 17.6 days of cover | in 60 days: 0 | Reorder | order 70
+psql:Main2_PharmacyStockRun.sql:160: NOTICE:  2. batch 441 (Infliximab 111 250mg, Optalgin 48 50mg) | stock 36 / min 23 | 1.14 per day | 31.6 days of cover | in 60 days: 0 | Reorder | order 60
+psql:Main2_PharmacyStockRun.sql:160: NOTICE:  3. batch 421 (Oxycodone 17 10mg, Ritalin 145 1g) | stock 70 / min 18 | 2.01 per day | 34.8 days of cover | in 60 days: 0 | Reorder | order 70
+psql:Main2_PharmacyStockRun.sql:160: NOTICE:  4. batch 162 (Epinephrine 76 1g, Ibuprofen 190 1g, Ozempic 93 250mg) | stock 54 / min 31 | 1.33 per day | 40.6 days of cover | in 60 days: 0 | Reorder | order 60
+psql:Main2_PharmacyStockRun.sql:160: NOTICE:  5. batch 124 (Hepatitis B Vaccine 1 10mg, Trastuzumab 18 20mg) | stock 34 / min 35 | 0.81 per day | 42.0 days of cover | in 60 days: 0 | Critical | order 50
+psql:Main2_PharmacyStockRun.sql:160: NOTICE:  pr_pharmacy_stock_maintenance: 500 batch(es) checked, 51 flagged, 22 new request(s), 0 withdrawn, 0 unit(s) written off
+psql:Main2_PharmacyStockRun.sql:160: NOTICE:    Available   : 449 batch(es), 124030 unit(s)
+psql:Main2_PharmacyStockRun.sql:160: NOTICE:    ExpiringSoon: 29 batch(es), 7159 unit(s)
+psql:Main2_PharmacyStockRun.sql:160: NOTICE:    Reorder     : 18 batch(es), 884 unit(s)
+psql:Main2_PharmacyStockRun.sql:160: NOTICE:    Critical    : 4 batch(es), 123 unit(s)
+psql:Main2_PharmacyStockRun.sql:160: NOTICE:  Checked 500, flagged 51, new purchase requests 22, units written off 0
+psql:Main2_PharmacyStockRun.sql:160: NOTICE:  Trigger 1 fired: prescription 50665 (Morphine 26) changed from Pending to Active, saved in the history table
 DO
  requestid | inventoryid |   batchnumber   | batchstatus | quantityinstock | minimumthreshold | requestedqty |  reason  | createdon  |                                                     note                                                      
 -----------+-------------+-----------------+-------------+-----------------+------------------+--------------+----------+------------+---------------------------------------------------------------------------------------------------------------

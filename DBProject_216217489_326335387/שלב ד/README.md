@@ -4,6 +4,18 @@
 
 [דוח הפרויקט המלא](../../README.md#stage-d)
 
+## מה כל תוכנית עושה
+
+- **פונקציה 1** (`fn_monitoring_worklist`) מחזירה למעבדה רשימה של בדיקות שמטופלים צריכים ואף אחד עוד לא הזמין, מהמאחרת ביותר.
+- **פונקציה 2** (`fn_stock_forecast`) מקבלת מספר של ארגז תרופות (אצווה) ומחשבת לכמה ימים הוא יספיק וכמה צריך להזמין.
+- **פרוצדורה 1** (`pr_generate_monitoring_orders`) עוברת על המרשמים שחסרות להם בדיקות ומזמינה אותן, הדחופות קודם.
+- **פרוצדורה 2** (`pr_pharmacy_stock_maintenance`) עוברת על כל מלאי התרופות, מעדכנת את המצב של כל ארגז ופותחת בקשת רכש למה שעומד להיגמר.
+- **טריגר 1** (`trg_prescription_status_guard`) בודק כל שינוי סטטוס של מרשם. אם הוא מותר, הוא רושם אותו בהיסטוריה, ואם לא, הוא חוסם אותו.
+- **טריגר 2** (`trg_monitoring_result_alert`) פותח התראה כשמגיעה תוצאה חריגה של מטופל שמקבל תרופה, וסוגר אותה כשהתוצאה מתוקנת.
+- **תוכנית ראשית 1** (`Main1`) מציגה אילו בדיקות חסרות בקרדיולוגיה, מזמינה אותן, ובסוף מכניסה תוצאה חריגה אחת שמפעילה את טריגר 2.
+- **תוכנית ראשית 2** (`Main2`) מציגה את 5 הארגזים שייגמרו ראשונים, בודקת את כל המלאי, ובסוף מפעילה מרשם שחיכה. זה מפעיל את טריגר 1.
+- **תוכנית עזר** (`fn_monitoring_due`) קובעת מהי "בדיקה חסרה". פונקציה 1 ופרוצדורה 1 משתמשות בה.
+
 <a name="contents"></a>
 
 ## תוכן עניינים
@@ -39,7 +51,7 @@
 
 ## פונקציות, פרוצדורות, טריגרים ותוכניות PL/pgSQL
 
-התוכניות רצות על hospital_stage4, בסיס שנבנה מגיבוי הבסיס המשולב ועליו שינויי AlterTable.sql. הבדיקות בסביבה זו נערכו ב־19.12.2026 במחשב של מוריה. סדרה ראשונה להצגה כוללת F1, P1, T1 ו־M1, והסדרה השנייה כוללת F2, P2, T2 ו־M2.
+התוכניות רצות על hospital_stage4, בסיס שנבנה מגיבוי הבסיס המשולב ועליו שינויי AlterTable.sql. הבדיקות בסביבה זו נערכו ב־19.12.2026 במחשב של מוריה. ב־28.12.2026 נוסף שלב 4 לשתי התוכניות הראשיות, והכול נבנה ונבדק מחדש מ־`backup3`. סדרה ראשונה להצגה כוללת F1, P1, T1 ו־M1, והסדרה השנייה כוללת F2, P2, T2 ו־M2.
 
 <a name="program-overview"></a>
 
@@ -55,11 +67,11 @@
 | P2 | `pr_pharmacy_stock_maintenance` | פרוצדורה | בית מרקחת | בדיקת המלאי הלילית: מעדכנת סטטוס לכל אצווה, מוחקת מלאי שפג תוקפו ופותחת בקשות רכש | [Procedure2_PharmacyStockMaintenance.sql](Procedure2_PharmacyStockMaintenance.sql) |
 | T1 | `trg_prescription_status_guard` | טריגר **BEFORE UPDATE** | בית מרקחת | שומר על מחזור החיים של מרשם, רושם היסטוריה, ומבטל בדיקות ניטור של מרשם שבוטל | [Trigger1_PrescriptionStatusGuard.sql](Trigger1_PrescriptionStatusGuard.sql) |
 | T2 | `trg_monitoring_result_alert` | טריגר AFTER INSERT OR UPDATE | שני האגפים | תוצאת ניטור חריגה פותחת התראה שמצביעה על המרשם ומסמנת אותו לבדיקת רוקח. תיקון התוצאה סוגר את ההתראה | [Trigger2_MonitoringResultAlert.sql](Trigger2_MonitoringResultAlert.sql) |
-| M1 | ריצת הניטור | תוכנית ראשית | מעבדה | קוראת ל־F1 ול־P1: מציגה את רשימת העבודה של קרדיולוגיה, מזמינה את הבדיקות ומראה שהרשימה התרוקנה | [Main1_LabMonitoringRun.sql](Main1_LabMonitoringRun.sql) |
-| M2 | ריצת המלאי | תוכנית ראשית | בית מרקחת | קוראת ל־F2 ול־P2: מציגה את 5 האצוות הדחוקות, מריצה את בדיקת המלאי ומסכמת לפי סטטוס | [Main2_PharmacyStockRun.sql](Main2_PharmacyStockRun.sql) |
+| M1 | ריצת הניטור | תוכנית ראשית | מעבדה | קוראת ל־F1 ול־P1: מציגה את רשימת העבודה של קרדיולוגיה, מזמינה את הבדיקות ומראה שהרשימה התרוקנה. בסוף מכניסה תוצאה חריגה, וזה מפעיל את T2 | [Main1_LabMonitoringRun.sql](Main1_LabMonitoringRun.sql) |
+| M2 | ריצת המלאי | תוכנית ראשית | בית מרקחת | קוראת ל־F2 ול־P2: מציגה את 5 האצוות הדחוקות, מריצה את בדיקת המלאי ומסכמת לפי סטטוס. בסוף הופכת מרשם ממתין לפעיל, וזה מפעיל את T1 | [Main2_PharmacyStockRun.sql](Main2_PharmacyStockRun.sql) |
 | H | `fn_monitoring_due` | פונקציית עזר (SQL) | שני האגפים | הכלל "איזו בדיקה נדרשת ועוד לא בוצעה", כתוב פעם אחת. F1 ו־P1 קוראות ממנה | [Helper_MonitoringDue.sql](Helper_MonitoringDue.sql) |
 
-**התוצאות בריצה:** Main 1 פתח 95 הזמנות עם 210 בדיקות (75 STAT, 18 Urgent, 2 Routine), ורשימת העבודה של קרדיולוגיה ירדה מ־210 ל־0. Main 2 בדק 500 אצוות, סימן 51 ופתח 22 בקשות רכש.
+**התוצאות בריצה:** Main 1 פתח 95 הזמנות עם 210 בדיקות (75 STAT, 18 Urgent, 2 Routine), ורשימת העבודה של קרדיולוגיה ירדה מ־210 ל־0. Main 2 בדק 500 אצוות, סימן 51 ופתח 22 בקשות רכש. בשלב 4 Main 1 הפעיל את Trigger 2, שפתח התראה 3883, ו־Main 2 הפעיל את Trigger 1, שרשם בהיסטוריה את המעבר של מרשם 50665 מ־Pending ל־Active.
 
 [פונקציית רשימת עבודת ניטור](#monitoring-worklist) · [פונקציית תחזית מלאי](#stock-forecast) · [פרוצדורת יצירת הזמנות ניטור](#monitoring-orders) · [פרוצדורת תחזוקת מלאי](#stock-maintenance) · [טריגר לשמירה על מעברי סטטוס של מרשמים](#status-trigger) · [טריגר ליצירת התראה מתוצאת ניטור](#result-trigger) · [תוכנית ראשית לניטור המעבדה](#monitoring-run) · [תוכנית ראשית למלאי בית המרקחת](#stock-run)
 
@@ -73,7 +85,7 @@
 | [Function1_MonitoringWorklist.sql](Function1_MonitoringWorklist.sql), [Function2_StockForecast.sql](Function2_StockForecast.sql) | שתי הפונקציות | "2 פונקציות", "קובץ נפרד לכל תוכנית" |
 | [Procedure1_GenerateMonitoringOrders.sql](Procedure1_GenerateMonitoringOrders.sql), [Procedure2_PharmacyStockMaintenance.sql](Procedure2_PharmacyStockMaintenance.sql) | שתי הפרוצדורות | "2 פרוצדורות" |
 | [Trigger1_PrescriptionStatusGuard.sql](Trigger1_PrescriptionStatusGuard.sql), [Trigger2_MonitoringResultAlert.sql](Trigger2_MonitoringResultAlert.sql) | שני הטריגרים ופונקציות הטריגר שלהם | "2 טריגרים, אחד לפחות בזמן UPDATE" |
-| [Main1_LabMonitoringRun.sql](Main1_LabMonitoringRun.sql), [Main2_PharmacyStockRun.sql](Main2_PharmacyStockRun.sql) | שתי התוכניות הראשיות | "2 תוכניות ראשיות, כל אחת מזמנת פונקציה אחת ופרוצדורה אחת" |
+| [Main1_LabMonitoringRun.sql](Main1_LabMonitoringRun.sql), [Main2_PharmacyStockRun.sql](Main2_PharmacyStockRun.sql) | שתי התוכניות הראשיות | "2 תוכניות ראשיות, כל אחת מזמנת פונקציה אחת ופרוצדורה אחת", ומשהו בתוכנית מפעיל את הטריגר |
 | [Helper_MonitoringDue.sql](Helper_MonitoringDue.sql) | פונקציית עזר | "ניתן להוסיף תוכניות פשוטות נוספות" |
 | `Proof_*.sql` | קבצי ההוכחה: טריגרים, חריגות, ענף התפוגה | "הוכחה שהתוכנית אכן עבדה" |
 | [TestPrograms.sql](TestPrograms.sql) | 12 בדיקות אוטומטיות | אימות |
@@ -1169,6 +1181,7 @@ COMMENT ON TRIGGER trg_monitoring_result_alert ON testresult IS
 1. קוראת ל־`fn_monitoring_worklist`, מקבלת REF CURSOR, קוראת ממנו ב־`FETCH` בלולאה ומדפיסה את 10 הבדיקות המאחרות ביותר.
 2. קוראת ל־`pr_generate_monitoring_orders`, ומקבלת בחזרה את מספר ההזמנות, הבדיקות והדילוגים דרך פרמטרי ה־INOUT.
 3. קוראת שוב לפונקציה, סופרת מה נשאר, ובודקת שהרשימה קטנה בדיוק במספר הבדיקות שתוזמנו.
+4. מסמנת שבדיקה אחת מהבדיקות שהוזמנו בוצעה, ומכניסה לה תוצאה חריגה להדגמה. ה־`INSERT` ל־`testresult` מפעיל את **Trigger 2**, והתוכנית קוראת מ־`labalert` את ההתראה שהוא פתח ומדפיסה אותה.
 
 בלוק `EXCEPTION WHEN OTHERS` מדפיס את השגיאה ואת ה־SQLSTATE וזורק אותה הלאה, כדי שכישלון לא יעבור בשקט. אחרי הבלוק, `SELECT` מראה את ההזמנות החדשות.
 
@@ -1177,7 +1190,8 @@ COMMENT ON TRIGGER trg_monitoring_result_alert ON testresult IS
 -- Calls Function 1 (fn_monitoring_worklist) and Procedure 1 (pr_generate_monitoring_orders):
 --   step 1  the function returns a REF CURSOR; the program reads it and prints the 10 most overdue tests,
 --   step 2  the procedure opens lab orders for up to 150 prescriptions of the ward,
---   step 3  the function is called again to show how much of the worklist is left.
+--   step 3  the function is called again to show how much of the worklist is left,
+--   step 4  the lab performs one of the ordered tests; its abnormal result fires Trigger 2.
 -- In pgAdmin: run the whole file (F5). The printout is in the Messages tab,
 -- and the SELECT at the end shows the new orders in Data Output.
 DO $$
@@ -1192,6 +1206,8 @@ DECLARE
     v_orders  integer;
     v_tests   integer;
     v_skipped integer;
+    v_test    record;
+    v_alert   record;
 BEGIN
     RAISE NOTICE '=== Main 1: lab monitoring run for % as of % ===', c_ward, c_as_of;
 
@@ -1230,6 +1246,42 @@ BEGIN
     ELSE
         RAISE NOTICE 'Check passed: the worklist shrank by exactly the number of scheduled tests.';
     END IF;
+
+    -- Step 4: an abnormal result arrives -> Trigger 2
+    SELECT l.labtestid, l.testtypeid, o.prescriptioncode
+    INTO v_test
+    FROM labtest l
+    JOIN testorder o ON o.orderid = l.orderid
+    WHERE o.ordersource = 'AutoMonitoring' AND l.status = 'Scheduled'
+    ORDER BY l.labtestid DESC
+    LIMIT 1;
+
+    IF NOT FOUND THEN
+        RAISE NOTICE 'No scheduled test is waiting, so Trigger 2 was not fired.';
+    ELSE
+        UPDATE labtest
+        SET status = 'Completed',
+            scheduledat = c_as_of + time '12:00',
+            startedat   = c_as_of + time '12:00',
+            completedat = c_as_of + time '13:00',
+            technicianid = (SELECT min(technicianid) FROM labtechnician)
+        WHERE labtestid = v_test.labtestid;
+
+        INSERT INTO testresult (numericvalue, resultedat, isabnormal, labtestid)
+        SELECT 1.25 * max(r.numericvalue), c_as_of + time '14:00', true, v_test.labtestid
+        FROM testresult r
+        JOIN labtest l ON l.labtestid = r.labtestid
+        WHERE l.testtypeid = v_test.testtypeid;
+
+        SELECT a.alertid, a.severity, a.status, a.message
+        INTO v_alert
+        FROM labalert a
+        WHERE a.prescriptioncode = v_test.prescriptioncode
+        ORDER BY a.alertid DESC
+        LIMIT 1;
+        RAISE NOTICE 'Trigger 2 fired: alert % | % | % | %',
+            v_alert.alertid, v_alert.severity, v_alert.status, v_alert.message;
+    END IF;
 EXCEPTION
     WHEN OTHERS THEN
         RAISE NOTICE 'Main 1 stopped: % (SQLSTATE %)', SQLERRM, SQLSTATE;
@@ -1258,6 +1310,13 @@ LIMIT 20;
 
 ![Main 1 — ההזמנות שנוצרו](screenshots/03-main1-data.jpg)
 
+שלב 4: התוצאה החריגה הפעילה את Trigger 2, והוא פתח התראה. שני הצילומים למעלה הם מ־19.12, לפני שנוסף שלב 4, ולכן זה הפלט שלו מהבנייה של 28.12:
+
+```text
+Alert 3883 (High) opened for prescription 52760
+Trigger 2 fired: alert 3883 | High | Open | Monitoring of semaglutide (Ozempic 109), prescription 52760: GLU = 210.000 mg/dL is abnormal. Review the dose.
+```
+
 [הפלט המלא](audit/Main1_LabMonitoringRun.log)
 
 <a name="stock-run"></a>
@@ -1269,13 +1328,15 @@ LIMIT 20;
 1. מריצה את `fn_stock_forecast` על כל האצוות, ממיינת לפי ימי כיסוי ומדפיסה את 5 האצוות שייגמרו ראשונות.
 2. קוראת ל־`pr_pharmacy_stock_maintenance` לאופק של 60 יום.
 3. מסכמת את המלאי לפי `batchstatus` בלולאת `FOR`.
+4. בוחרת מרשם ממתין שהתרופה שלו במלאי תקין והופכת אותו לפעיל. ה־`UPDATE` ל־`prescription.status` מפעיל את **Trigger 1**, והתוכנית קוראת את השורה שהוא כתב ב־`prescription_status_history` ומדפיסה אותה.
 
 ```sql
 -- Main program 2: the pharmacy's nightly stock run.
 -- Calls Function 2 (fn_stock_forecast) and Procedure 2 (pr_pharmacy_stock_maintenance):
 --   step 1  forecasts every batch with the function and prints the 5 with the fewest days of cover,
 --   step 2  the procedure updates every batch and opens purchase requests,
---   step 3  prints the result of the run by batch status.
+--   step 3  prints the result of the run by batch status,
+--   step 4  activates one waiting prescription whose medicine is in stock; this fires Trigger 1.
 -- In pgAdmin: run the whole file (F5). The printout is in the Messages tab,
 -- and the SELECT at the end shows the purchase requests in Data Output.
 DO $$
@@ -1290,6 +1351,8 @@ DECLARE
     v_flagged  integer;
     v_reorders integer;
     v_written  integer;
+    v_rx       record;
+    v_history  record;
 BEGIN
     RAISE NOTICE '=== Main 2: pharmacy stock run as of %, horizon % days ===', c_as_of, c_horizon;
 
@@ -1324,6 +1387,33 @@ BEGIN
 
     RAISE NOTICE 'Checked %, flagged %, new purchase requests %, units written off %',
         v_checked, v_flagged, v_reorders, v_written;
+
+    -- Step 4: a waiting prescription becomes active -> Trigger 1
+    SELECT pr.prescriptioncode, m.medname
+    INTO v_rx
+    FROM prescription pr
+    JOIN medication m   ON m.medicationcode = pr.medicationcode
+    JOIN medwarehouse w ON w.inventoryid = m.inventoryid
+    WHERE pr.status = 'Pending' AND pr.dateissued <= c_as_of AND w.batchstatus = 'Available'
+    ORDER BY pr.dateissued DESC, pr.prescriptioncode
+    LIMIT 1;
+
+    IF NOT FOUND THEN
+        RAISE NOTICE 'No waiting prescription was found, so Trigger 1 was not fired.';
+    ELSE
+        UPDATE prescription
+        SET status = 'Active'
+        WHERE prescriptioncode = v_rx.prescriptioncode;
+
+        SELECT h.oldstatus, h.newstatus
+        INTO v_history
+        FROM prescription_status_history h
+        WHERE h.prescriptioncode = v_rx.prescriptioncode
+        ORDER BY h.historyid DESC
+        LIMIT 1;
+        RAISE NOTICE 'Trigger 1 fired: prescription % (%) changed from % to %, saved in the history table',
+            v_rx.prescriptioncode, v_rx.medname, v_history.oldstatus, v_history.newstatus;
+    END IF;
 EXCEPTION
     WHEN OTHERS THEN
         RAISE NOTICE 'Main 2 stopped: % (SQLSTATE %)', SQLERRM, SQLSTATE;
@@ -1348,6 +1438,12 @@ ORDER BY r.reason, r.inventoryid;
 
 ![Main 2 — בקשות הרכש](screenshots/05-main2-data.jpg)
 
+שלב 4: הפעלת המרשם הפעילה את Trigger 1, והוא רשם את השינוי בהיסטוריה. גם כאן הצילומים הם מ־19.12, וזה הפלט מהבנייה של 28.12:
+
+```text
+Trigger 1 fired: prescription 50665 (Morphine 26) changed from Pending to Active, saved in the history table
+```
+
 [הפלט המלא](audit/Main2_PharmacyStockRun.log)
 
 <a name="programming-elements"></a>
@@ -1356,10 +1452,10 @@ ORDER BY r.reason, r.inventoryid;
 
 | אלמנט שהמרצה ביקשה | איפה בדיוק |
 |---|---|
-| **Cursor מרומז** | F1: `FOR v_bucket IN SELECT …` ו־`SELECT … INTO`. F2: `SELECT … INTO STRICT`. M2: `FOR v_batch IN SELECT …`. T2: `SELECT … INTO` עם `IF NOT FOUND` |
+| **Cursor מרומז** | F1: `FOR v_bucket IN SELECT …` ו־`SELECT … INTO`. F2: `SELECT … INTO STRICT`. M2: `FOR v_batch IN SELECT …`. M1 ו־M2, שלב 4: `SELECT … INTO` עם `IF NOT FOUND`. T2: `SELECT … INTO` עם `IF NOT FOUND` |
 | **Cursor מפורש** | F2: `c_weeks` עם פרמטרים, `OPEN / FETCH / CLOSE`. P1: `c_due` עם פרמטרים. P2: `c_batches … FOR UPDATE` עם `WHERE CURRENT OF` |
 | **החזרת Ref Cursor** | F1 מחזירה `refcursor` שנפתח ב־`OPEN … FOR EXECUTE … USING`. M1 קוראת ממנו ב־`FETCH` |
-| **פקודות DML** | P1: `INSERT` ×3, `UPDATE` ×2. P2: `INSERT` ×3, `UPDATE` ×5, `DELETE`. T1: `INSERT`, `UPDATE`. T2: `INSERT`, `UPDATE` ×3 |
+| **פקודות DML** | P1: `INSERT` ×3, `UPDATE` ×2. P2: `INSERT` ×3, `UPDATE` ×5, `DELETE`. T1: `INSERT`, `UPDATE`. T2: `INSERT`, `UPDATE` ×3. M1: `INSERT`, `UPDATE`. M2: `UPDATE` |
 | **הסתעפויות** | `IF / ELSIF` בכל התוכניות. משפט `CASE` ב־F1 וב־P2. ביטוי `CASE` ב־P1, T1 ו־T2 |
 | **לולאות** | `LOOP … EXIT WHEN` (F2, P1, P2, M1), `FOR … IN query` (F1, M2), `FOREACH … IN ARRAY` (P1, T1) |
 | **Exception** | ראו [בדיקות חריגות](#exceptions): תשעה מקרים, כולל קוד משלנו `HS001`, `GET STACKED DIAGNOSTICS` ובלוקים מקוננים |
@@ -1393,10 +1489,10 @@ ORDER BY r.reason, r.inventoryid;
 
 | קובץ | פורמט | גודל | SHA-256 |
 |---|---|---|---|
-| [backup4.dump](backup4.dump) | Custom (`pg_dump -Fc -O -x`) | 1.4 MB | `82d41323…297810ef` |
-| [backup4.sql](backup4.sql) | SQL רגיל (`pg_dump -Fp -O -x`) | 9.0 MB | `8e66b53e…71ac6dff4` |
+| [backup4.dump](backup4.dump) | Custom (`pg_dump -Fc -O -x`) | 1.4 MB | `4a2f6906…4d36d849` |
+| [backup4.sql](backup4.sql) | SQL רגיל (`pg_dump -Fp -O -x`) | 9.0 MB | `645efcfd…ddc4eca7` |
 
-השחזור נבדק פעמיים: ב־Docker ‏(`restore-test`, 12 מתוך 12), ובשחזור נפרד של `backup4.dump` ב־PostgreSQL 16.15 (12 מתוך 12). [הטביעות המלאות](audit/backup4_sha256.txt).
+הגיבוי נוצר מחדש ב־28.12.2026, אחרי הוספת שלב 4, ושוחזר לבסיס ריק ב־PostgreSQL 16.16 (12 מתוך 12). ה־CI משחזר אותו שוב ב־Docker ‏(`restore-test`) בכל push. [הטביעות המלאות](audit/backup4_sha256.txt).
 
 ```powershell
 # שחזור ידני במחשב אחר
@@ -1442,8 +1538,8 @@ psql -d hospital_stage4 -f TestPrograms.sql
 | 1–2 | 2 פונקציות, 2 פרוצדורות, 2 טריגרים, ואחד מהם על UPDATE (נבדק ב־`pg_trigger.tgtype`) |
 | 3 | רשימת העבודה של קרדיולוגיה ריקה אחרי Main 1 |
 | 4 | לכל הזמנה אוטומטית יש מרשם ולפחות בדיקה אחת |
-| 5–6 | Trigger 1 רשם היסטוריה, ביטל את הבדיקות, ודוחה Active → Pending |
-| 7 | Trigger 2 פתח וסגר התראה אחת חוצת אגפים |
+| 5–6 | Trigger 1 רשם היסטוריה, גם למרשם ש־Main 2 הפעיל, ביטל את הבדיקות, ודוחה Active → Pending |
+| 7 | Trigger 2 פתח התראה ב־Main 1, סגר את ההתראה של קובץ ההוכחה, והדגל `reviewrequired` דולק רק כשנשארה התראה פתוחה |
 | 8 | הסטטוס של כל 500 האצוות זהה למה ש־Function 2 מחשבת |
 | 9 | לכל אצווה Reorder או Critical יש בדיוק בקשה פתוחה אחת |
 | 10 | הדגמת התפוגה בוטלה ולא השאירה שינוי |
@@ -1452,7 +1548,7 @@ psql -d hospital_stage4 -f TestPrograms.sql
 
 ![12 מתוך 12](screenshots/17-test-programs.jpg)
 
-הבדיקות עברו שלוש פעמים: בבנייה ב־Docker, על השחזור של `backup4` (`stage_d_restore_test`), וב־pgAdmin על בסיס שהוקם מחדש מ־`backup3` (`hospital_stage4_demo`), שבו צולמו כל הצילומים. הפלט של הבנייה: [audit/TestPrograms.log](audit/TestPrograms.log).
+אחרי הוספת שלב 4 הבדיקות עברו שוב בבנייה מלאה מ־`backup3`, על השחזור של `backup4`, ואחרי הרצה חוזרת של שתי התוכניות הראשיות. הצילומים נעשו ב־19.12 ב־pgAdmin, על `hospital_stage4_demo`, לפני שנוסף שלב 4. הפלט של הבנייה: [audit/TestPrograms.log](audit/TestPrograms.log).
 
 [לתוכן העניינים](#contents)
 
@@ -1469,7 +1565,7 @@ psql -d hospital_stage4 -f TestPrograms.sql
 | 2 פונקציות | F1, F2 | הושלם |
 | 2 פרוצדורות | P1, P2 | הושלם |
 | 2 טריגרים, אחד לפחות על UPDATE | T1 (BEFORE UPDATE), T2 (AFTER INSERT OR UPDATE) | הושלם |
-| 2 תוכניות ראשיות, כל אחת מזמנת פונקציה ופרוצדורה | M1 (F1 + P1), M2 (F2 + P2) | הושלם |
+| 2 תוכניות ראשיות, כל אחת מזמנת פונקציה ופרוצדורה ומפעילה טריגר | M1 (F1 + P1, מפעילה את T2), M2 (F2 + P2, מפעילה את T1) | הושלם |
 | מתייחסות לבסיס המורחב משלב ג׳ | כל התוכניות עובדות על הטבלאות של שני האגפים ועל הקשרים שנוצרו באינטגרציה | הושלם |
 | Cursor מרומז ומפורש, Ref Cursor, DML, הסתעפויות, לולאות, Exception, רשומות | [אלמנטים של PL/pgSQL בתוכניות](#programming-elements) | הושלם |
 | AlterTable.sql | [AlterTable.sql](AlterTable.sql) | הושלם |
@@ -1495,6 +1591,9 @@ psql -d hospital_stage4 -f TestPrograms.sql
 
 **למה בלוק `BEGIN … EXCEPTION` לכל מרשם ב־P1?**
 כל בלוק כזה הוא נקודת שמירה (savepoint). אם מרשם אחד נכשל, רק ההזמנה שלו מתבטלת, והשאר נשמרים. בלי זה, שגיאה אחת הייתה מבטלת את כל ההרצה.
+
+**איך התוכניות הראשיות מפעילות את הטריגרים?**
+אף תוכנית לא קוראת לטריגר בשם. Main 1 מכניסה תוצאה חריגה ל־`testresult`, ו־Trigger 2 פועל לבד. Main 2 משנה סטטוס של מרשם ב־`prescription`, ו־Trigger 1 פועל לבד.
 
 **למה Trigger 1 הוא BEFORE ו־Trigger 2 הוא AFTER?**
 T1 צריך לעצור שינוי לא חוקי לפני שהוא נכתב, ולשנות את השורה עצמה (`NEW.statuschangedat`), ואת שני הדברים אפשר לעשות רק ב־BEFORE. T2 צריך שהתוצאה כבר תהיה שמורה, כי ההתראה מצביעה עליה במפתח זר (`labalert.resultid`), ולכן הוא AFTER.
