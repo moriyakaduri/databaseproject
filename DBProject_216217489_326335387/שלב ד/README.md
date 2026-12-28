@@ -1573,7 +1573,7 @@ psql -d hospital_stage4 -f TestPrograms.sql
 | backup4 | [backup4.dump](backup4.dump), [backup4.sql](backup4.sql) | הושלם, שוחזר ונבדק |
 | דוח: תיאור, קוד והוכחה לכל תוכנית | [פונקציות, פרוצדורות, טריגרים ותוכניות ראשיות](#programs) | הושלם |
 | הצגה למרצה של תוכנית אחת מכל סוג | סדרה א׳: F1, P1, T1, M1 | ממתין לשיעור |
-| תג הגשה | [stage-d-final](https://github.com/moriyakaduri/databaseproject/tree/stage-d-final) | כולל את קובצי שלב ד׳ והדוח |
+| תג הגשה | [stage-d-submission](https://github.com/moriyakaduri/databaseproject/tree/stage-d-submission) | כולל את קובצי שלב ד׳ והדוח |
 
 
 <a name="program-defense"></a>
