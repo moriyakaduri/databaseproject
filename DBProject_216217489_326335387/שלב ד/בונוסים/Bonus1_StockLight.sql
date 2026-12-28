@@ -45,3 +45,4 @@ SELECT fn_stock_light(batchstatus) AS light,
 FROM medwarehouse
 GROUP BY fn_stock_light(batchstatus)
 ORDER BY batches;
+

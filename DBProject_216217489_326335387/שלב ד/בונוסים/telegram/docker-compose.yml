@@ -1,0 +1,18 @@
+# The Telegram sender runs next to the Stage D database, on the same Docker network.
+name: hospital_stage_d_telegram
+services:
+  telegram:
+    build: .
+    environment:
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:?Set TELEGRAM_BOT_TOKEN in telegram/.env}
+      TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID:?Set TELEGRAM_CHAT_ID in telegram/.env}
+      PGHOST: db
+      PGDATABASE: ${TELEGRAM_DB:-hospital_stage4}
+      PGUSER: ${POSTGRES_USER:-staged}
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in the Stage D .env}
+    networks: [stage_d]
+
+networks:
+  stage_d:
+    name: hospital_stage_d_default
+    external: true

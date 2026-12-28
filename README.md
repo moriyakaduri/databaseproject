@@ -5312,7 +5312,8 @@ psql -d hospital_stage4 -f TestPrograms.sql
 | backup4 | [backup4.dump](DBProject_216217489_326335387/שלב%20ד/backup4.dump), [backup4.sql](DBProject_216217489_326335387/שלב%20ד/backup4.sql) | הושלם, שוחזר ונבדק |
 | דוח: תיאור, קוד והוכחה לכל תוכנית | [פונקציות, פרוצדורות, טריגרים ותוכניות ראשיות](#programs) | הושלם |
 | הצגה למרצה של תוכנית אחת מכל סוג | סדרה א׳: F1, P1, T1, M1 | ממתין לשיעור |
-| תג הגשה | [stage-d-submission](https://github.com/moriyakaduri/databaseproject/tree/stage-d-submission) | כולל את קובצי שלב ד׳ והדוח |
+| בונוסים | [שישה בונוסים](DBProject_216217489_326335387/שלב%20ד/בונוסים/README.md), [קובץ עם כל ההרצות של שלב ג׳ ושלב ד׳](DBProject_216217489_326335387/שלב%20ד/בונוסים/בונוסים%20שלב%20ג%20ושלב%20ד.pdf) | הושלם |
+| תג הגשה | [stage-d-bonuses](https://github.com/moriyakaduri/databaseproject/tree/stage-d-bonuses) | כולל את קובצי שלב ד׳, הדוח והבונוסים |
 
 
 <a name="program-defense"></a>
@@ -5364,4 +5365,4 @@ T2 מעדכן ב־`prescription` רק את `reviewrequired`, ו־T1 מוגדר `
 | א׳ | [סכמה ואכלוס](#schema) | [stage-a-2026-11-08](https://github.com/moriyakaduri/databaseproject/tree/stage-a-2026-11-08) · הוגש והוצג בהגנה |
 | ב׳ | [שאילתות ואילוצים](#queries) | [stage-b-final](https://github.com/moriyakaduri/databaseproject/tree/stage-b-final) · הוגש והוצג בהגנה |
 | ג׳ | [אינטגרציה ומבטים](#integration) | [stage-c-final](https://github.com/moriyakaduri/databaseproject/tree/stage-c-final) · פרטי האישור מופיעים ב[רשימת דרישות ההגשה](#integration-delivery) |
-| ד׳ | [תוכניות PL/pgSQL](#programs) | [stage-d-submission](https://github.com/moriyakaduri/databaseproject/tree/stage-d-submission) · התוכניות והבדיקות הושלמו, ממתינות להצגה למרצה |
+| ד׳ | [תוכניות PL/pgSQL](#programs) | [stage-d-bonuses](https://github.com/moriyakaduri/databaseproject/tree/stage-d-bonuses) · התוכניות והבדיקות הושלמו, ממתינות להצגה למרצה |
